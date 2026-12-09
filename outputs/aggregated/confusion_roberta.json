@@ -1,0 +1,81 @@
+{
+  "model": "RoBERTa-base",
+  "seed": 1024,
+  "created_at": "2026-10-26T11:45:33.295605",
+  "label": "RoBERTa-base",
+  "source": "outputs/predictions/roberta_seed1024_test.json",
+  "confusion": {
+    "rows": [
+      "MALWARE",
+      "GROUP",
+      "ORG",
+      "LOC",
+      "missed"
+    ],
+    "cols": [
+      "MALWARE",
+      "GROUP",
+      "ORG",
+      "LOC",
+      "spurious"
+    ],
+    "matrix": {
+      "MALWARE": {
+        "MALWARE": 336,
+        "GROUP": 37,
+        "ORG": 0,
+        "LOC": 0,
+        "spurious": 127
+      },
+      "GROUP": {
+        "MALWARE": 22,
+        "GROUP": 87,
+        "ORG": 0,
+        "LOC": 0,
+        "spurious": 37
+      },
+      "ORG": {
+        "MALWARE": 1,
+        "GROUP": 4,
+        "ORG": 325,
+        "LOC": 1,
+        "spurious": 100
+      },
+      "LOC": {
+        "MALWARE": 0,
+        "GROUP": 0,
+        "ORG": 2,
+        "LOC": 161,
+        "spurious": 36
+      },
+      "missed": {
+        "MALWARE": 62,
+        "GROUP": 85,
+        "ORG": 45,
+        "LOC": 27,
+        "spurious": 0
+      }
+    }
+  },
+  "breakdown": {
+    "counts": {
+      "correct": 909,
+      "type": 67,
+      "boundary": 78,
+      "missed": 138,
+      "spurious": 222,
+      "total_errors": 505
+    },
+    "pct_of_errors": {
+      "type": 13.27,
+      "boundary": 15.45,
+      "missed": 27.33,
+      "spurious": 43.96
+    }
+  },
+  "totals": {
+    "gold_entities": 1195,
+    "pred_entities": 1276,
+    "correct": 909
+  }
+}

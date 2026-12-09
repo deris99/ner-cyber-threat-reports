@@ -1,0 +1,743 @@
+{
+  "_meta": {
+    "description": "Post-hoc measurement on the three AnnoCTR .bio files, supporting three statements of the report: the lexical nature of the SECTOR class, the overlap between TOOL and MALWARE annotations, and the entity counts per raw column of the BIO format.",
+    "evidence_for": {
+      "4.2": "support_per_class.train.TOOL = 137 and support_per_class.test.TOOL = 52; tool_vs_malware_detail.ambiguous contains a single surface form, 'remcos', with both labels and in a single document (test:27)",
+      "5.4": "support_per_class.train.ORG = 940 and .LOC = 733, from which the report derives 928 and 732 after the cyber precedence policy; support_per_class.dev.ORG = 266 against 257, i.e. the 9 NanoCore conflicts; the test set matches the final counts, i.e. no conflict",
+      "6.4": "orphan_i_labels empty on all three splits: the gold annotations contain no orphan I- labels, so on them the strict and lenient modes of entity extraction coincide"
+    },
+    "method": {
+      "input": [
+        "AnnoCTR/ner_bio/train.bio",
+        "AnnoCTR/ner_bio/dev.bio",
+        "AnnoCTR/ner_bio/test.bio"
+      ],
+      "columns_read": {
+        "general": 0,
+        "cysec": 3
+      },
+      "counting": "Complete entities per column, without applying the precedence policy of the loader: the counts are therefore the raw ones of the format, which is what explains the gap with respect to Section 5.1.",
+      "casing_SECTOR": "Evaluated on the original forms, not lowercased."
+    },
+    "provenance": "Produced by an ad hoc analysis script run on the .bio files of AnnoCTR commit d510b6949e1938d47c93a43eedd562dc538439dc. The script is not part of the project pipeline and is not included in the submitted folder: the measurement is a post-hoc check, not a pipeline stage, and its results are frozen in this file. The counts can be recomputed from the .bio files alone with the definition given above.",
+    "date": "2026-10-15"
+  },
+  "sector_casing": {
+    "n_occurrences": 552,
+    "n_distinct_forms": 304,
+    "n_forms_lowercase_initial": 183,
+    "n_occurrences_lowercase_initial": 372,
+    "n_forms_capitalized_initial": 121,
+    "n_occurrences_capitalized_initial": 180,
+    "capitalized_forms": [
+      [
+        "FIs",
+        10
+      ],
+      [
+        "Financial Institutions",
+        7
+      ],
+      [
+        "German chemical company",
+        6
+      ],
+      [
+        "RedBanc",
+        6
+      ],
+      [
+        "European financial system",
+        4
+      ],
+      [
+        "Banking",
+        4
+      ],
+      [
+        "Manufacturing",
+        4
+      ],
+      [
+        "South Korean video game company",
+        3
+      ],
+      [
+        "Business Services",
+        3
+      ],
+      [
+        "Energy",
+        3
+      ],
+      [
+        "Finance",
+        3
+      ],
+      [
+        "Magento",
+        2
+      ],
+      [
+        "FSB",
+        2
+      ],
+      [
+        "IT",
+        2
+      ],
+      [
+        "Redbanc",
+        2
+      ],
+      [
+        "Pakistani banks",
+        2
+      ],
+      [
+        "BankIslami",
+        2
+      ],
+      [
+        "Gaming sector",
+        2
+      ],
+      [
+        "IT sector",
+        2
+      ],
+      [
+        "Supply Chain",
+        2
+      ],
+      [
+        "Supply chain",
+        2
+      ],
+      [
+        "Pharmaceutical",
+        2
+      ],
+      [
+        "Shipping",
+        2
+      ],
+      [
+        "Logistics",
+        2
+      ],
+      [
+        "Military",
+        2
+      ],
+      [
+        "Transportation companies",
+        2
+      ],
+      [
+        "Metropolitan Police Department",
+        2
+      ],
+      [
+        "IT service provider",
+        2
+      ],
+      [
+        "Critical Infrastrucutre",
+        1
+      ],
+      [
+        "European economy",
+        1
+      ],
+      [
+        "Security Forces",
+        1
+      ],
+      [
+        "Ministry of Defense",
+        1
+      ],
+      [
+        "Military Unit",
+        1
+      ],
+      [
+        "Defense",
+        1
+      ],
+      [
+        "IT company",
+        1
+      ],
+      [
+        "The Meteorological Service of New Zealand",
+        1
+      ],
+      [
+        "Australian bank Westpac Banking Corp",
+        1
+      ],
+      [
+        "South Korean gaming company",
+        1
+      ],
+      [
+        "German Chemical Company",
+        1
+      ],
+      [
+        "South Korean Gaming Company",
+        1
+      ],
+      [
+        "Chinese intelligence",
+        1
+      ],
+      [
+        "Pemex",
+        1
+      ],
+      [
+        "IT contractor",
+        1
+      ],
+      [
+        "German financial institutions",
+        1
+      ],
+      [
+        "OXO",
+        1
+      ],
+      [
+        "U.S . enterprise information management company",
+        1
+      ],
+      [
+        "U.S . cable and satellite TV company",
+        1
+      ],
+      [
+        "Information technology companies",
+        1
+      ],
+      [
+        "U.S . - based healthcare provider",
+        1
+      ],
+      [
+        "THE ENERGY SECTOR",
+        1
+      ],
+      [
+        "BBC",
+        1
+      ],
+      [
+        "NBC",
+        1
+      ],
+      [
+        "Oil and Gas Supply Chain Industries",
+        1
+      ],
+      [
+        "Oil and Gas sector",
+        1
+      ],
+      [
+        "US   and EU banks",
+        1
+      ],
+      [
+        "Pakistani financial service provider ’ s",
+        1
+      ],
+      [
+        "Chilean interbank network",
+        1
+      ],
+      [
+        "Pakistani financial institutions",
+        1
+      ],
+      [
+        "Chilean financial institution",
+        1
+      ],
+      [
+        "Chilean bank",
+        1
+      ],
+      [
+        "Healthcare",
+        1
+      ],
+      [
+        "German-based hosting service",
+        1
+      ],
+      [
+        "IT infrastructures",
+        1
+      ],
+      [
+        "US electronic voting system",
+        1
+      ],
+      [
+        "Global Gaming Market",
+        1
+      ],
+      [
+        "Thailand ’ s gaming sector",
+        1
+      ],
+      [
+        "Thai gaming industry",
+        1
+      ],
+      [
+        "Gaming industry",
+        1
+      ],
+      [
+        "Global Games Market",
+        1
+      ],
+      [
+        "Global Game Services",
+        1
+      ],
+      [
+        "Asia Game Markets",
+        1
+      ],
+      [
+        "LAI Global Game Services .",
+        1
+      ],
+      [
+        "Global Game Industries",
+        1
+      ],
+      [
+        "Indian diplomatic and military resources",
+        1
+      ],
+      [
+        "Indian financial institutions",
+        1
+      ],
+      [
+        "Supply chains",
+        1
+      ],
+      [
+        "Gas Pipeline",
+        1
+      ],
+      [
+        "Financial institutions",
+        1
+      ],
+      [
+        "Spanish financial institution",
+        1
+      ],
+      [
+        "French bank",
+        1
+      ],
+      [
+        "Shipping / Logistics",
+        1
+      ],
+      [
+        "Energy entities",
+        1
+      ],
+      [
+        "Transportation",
+        1
+      ],
+      [
+        "Construction",
+        1
+      ],
+      [
+        "Industry",
+        1
+      ],
+      [
+        "Energy sectors",
+        1
+      ],
+      [
+        "Treasury",
+        1
+      ],
+      [
+        "Agricultural",
+        1
+      ],
+      [
+        "Chemicals",
+        1
+      ],
+      [
+        "Educational",
+        1
+      ],
+      [
+        "Telecommunication",
+        1
+      ],
+      [
+        "Financial Sectors",
+        1
+      ],
+      [
+        "Internet of Things",
+        1
+      ],
+      [
+        "IoT",
+        1
+      ],
+      [
+        "ICS-CERT)",
+        1
+      ],
+      [
+        "CTV)",
+        1
+      ],
+      [
+        "International Military Conferences",
+        1
+      ],
+      [
+        "International military conferences",
+        1
+      ],
+      [
+        "AT & T",
+        1
+      ],
+      [
+        "Hospitals",
+        1
+      ],
+      [
+        "Oil and gas industry",
+        1
+      ],
+      [
+        "Educational unit",
+        1
+      ],
+      [
+        "Non-profit companies",
+        1
+      ],
+      [
+        "Brazilian Pharmaceutical company",
+        1
+      ],
+      [
+        "Iranian-based airline",
+        1
+      ],
+      [
+        "European-based cargo airline",
+        1
+      ],
+      [
+        "U.S . - based commercial airline",
+        1
+      ],
+      [
+        "Spirit Airlines",
+        1
+      ],
+      [
+        "Kazakh intelligence agency",
+        1
+      ],
+      [
+        "Washington D.C . ’ s Metropolitan Police Department",
+        1
+      ],
+      [
+        "Russian law enforcement agencies",
+        1
+      ],
+      [
+        "Japanese container transportation and shipping company",
+        1
+      ],
+      [
+        "U.S . - based transportation management and trucking software supplier",
+        1
+      ],
+      [
+        "U.S . - based commodity transportation services company",
+        1
+      ],
+      [
+        "U.K . - based logistics company",
+        1
+      ],
+      [
+        "Bangladesh-based shipping and logistics company",
+        1
+      ],
+      [
+        "U.S . - based freight forwarding company",
+        1
+      ],
+      [
+        "Malaysian logistics company",
+        1
+      ],
+      [
+        "Loanabank",
+        1
+      ],
+      [
+        "Russian technology companies",
+        1
+      ],
+      [
+        "Russian Intelligence services",
+        1
+      ]
+    ],
+    "top_forms": [
+      [
+        "banking",
+        44
+      ],
+      [
+        "defense",
+        15
+      ],
+      [
+        "supply chains",
+        11
+      ],
+      [
+        "FIs",
+        10
+      ],
+      [
+        "e-commerce",
+        10
+      ],
+      [
+        "financial services",
+        8
+      ],
+      [
+        "Financial Institutions",
+        7
+      ],
+      [
+        "financial institutions",
+        7
+      ],
+      [
+        "manufacturing",
+        7
+      ],
+      [
+        "technology",
+        6
+      ],
+      [
+        "military",
+        6
+      ],
+      [
+        "German chemical company",
+        6
+      ],
+      [
+        "energy",
+        6
+      ],
+      [
+        "supply chain",
+        6
+      ],
+      [
+        "RedBanc",
+        6
+      ],
+      [
+        "gaming sector",
+        6
+      ],
+      [
+        "financial",
+        5
+      ],
+      [
+        "energy sector",
+        5
+      ],
+      [
+        "transportation companies",
+        5
+      ],
+      [
+        "European financial system",
+        4
+      ],
+      [
+        "aerospace",
+        4
+      ],
+      [
+        "Banking",
+        4
+      ],
+      [
+        "government",
+        4
+      ],
+      [
+        "public sector",
+        4
+      ],
+      [
+        "telecommunications",
+        4
+      ],
+      [
+        "finance",
+        4
+      ],
+      [
+        "Manufacturing",
+        4
+      ],
+      [
+        "diplomatic government bodies",
+        3
+      ],
+      [
+        "defense industrial base",
+        3
+      ],
+      [
+        "government body",
+        3
+      ],
+      [
+        "transportation",
+        3
+      ],
+      [
+        "South Korean video game company",
+        3
+      ],
+      [
+        "law enforcement agencies",
+        3
+      ],
+      [
+        "insurance",
+        3
+      ],
+      [
+        "critical infrastructure",
+        3
+      ],
+      [
+        "government sectors",
+        3
+      ],
+      [
+        "healthcare",
+        3
+      ],
+      [
+        "gas pipeline",
+        3
+      ],
+      [
+        "Business Services",
+        3
+      ],
+      [
+        "Energy",
+        3
+      ]
+    ]
+  },
+  "tool_vs_malware_detail": {
+    "ambiguous": {
+      "remcos": {
+        "TOOL_occurrences": 10,
+        "MALWARE_occurrences": 23,
+        "n_docs_TOOL": 2,
+        "n_docs_MALWARE": 5,
+        "docs_with_both_labels": [
+          "test:27"
+        ]
+      }
+    },
+    "support_per_class": {
+      "train": {
+        "SECTOR": 287,
+        "ORG": 940,
+        "LOC": 733,
+        "TOOL": 137,
+        "CON": 915,
+        "MALWARE": 1034,
+        "TECHNIQUE": 638,
+        "TACTIC": 435,
+        "GROUP": 401
+      },
+      "dev": {
+        "TECHNIQUE": 103,
+        "CON": 204,
+        "GROUP": 99,
+        "SECTOR": 124,
+        "ORG": 266,
+        "LOC": 233,
+        "TACTIC": 73,
+        "TOOL": 31,
+        "MALWARE": 214
+      },
+      "test": {
+        "MALWARE": 421,
+        "TACTIC": 188,
+        "CON": 449,
+        "TECHNIQUE": 357,
+        "ORG": 372,
+        "SECTOR": 141,
+        "LOC": 189,
+        "TOOL": 52,
+        "GROUP": 213
+      }
+    }
+  },
+  "orphan_i_labels": {
+    "train": {
+      "general": {},
+      "cysec": {}
+    },
+    "dev": {
+      "general": {},
+      "cysec": {}
+    },
+    "test": {
+      "general": {},
+      "cysec": {}
+    }
+  }
+}

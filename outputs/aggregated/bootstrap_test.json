@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "reference_model": "RoBERTa-base",
+    "candidate_model": "SecureBERT",
+    "difference_orientation": "candidate \u2212 reference (SecureBERT \u2212 RoBERTa)",
+    "n_documents": 34,
+    "n_bootstrap": 1000,
+    "confidence_level": 0.95,
+    "rng_seed": 12345,
+    "reference_seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "candidate_seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "created_at": "2026-10-26T11:45:33.099328",
+    "method": "Paired bootstrap at document level. On each resample the F1 of a model is the mean of the F1 of its seeds on those documents; the difference is candidate \u2212 reference. The 95% interval is read from the 2.5 and 97.5 percentiles of the distribution of the differences. 'significant_at_ci' is true only if zero lies outside the interval."
+  },
+  "results": {
+    "micro": {
+      "reference_mean_f1": 74.36,
+      "candidate_mean_f1": 68.59,
+      "observed_diff_points": -5.77,
+      "ci_low_points": -12.32,
+      "ci_high_points": -0.14,
+      "significant_at_ci": true,
+      "boot_mean_diff_points": -6.04
+    },
+    "MALWARE": {
+      "reference_mean_f1": 72.92,
+      "candidate_mean_f1": 67.51,
+      "observed_diff_points": -5.41,
+      "ci_low_points": -17.21,
+      "ci_high_points": 4.48,
+      "significant_at_ci": false,
+      "boot_mean_diff_points": -5.29
+    },
+    "GROUP": {
+      "reference_mean_f1": 46.11,
+      "candidate_mean_f1": 54.56,
+      "observed_diff_points": 8.44,
+      "ci_low_points": -5.67,
+      "ci_high_points": 18.05,
+      "significant_at_ci": false,
+      "boot_mean_diff_points": 7.13
+    },
+    "ORG": {
+      "reference_mean_f1": 82.92,
+      "candidate_mean_f1": 75.92,
+      "observed_diff_points": -7.0,
+      "ci_low_points": -12.52,
+      "ci_high_points": -2.25,
+      "significant_at_ci": true,
+      "boot_mean_diff_points": -7.02
+    },
+    "LOC": {
+      "reference_mean_f1": 84.83,
+      "candidate_mean_f1": 68.39,
+      "observed_diff_points": -16.44,
+      "ci_low_points": -33.81,
+      "ci_high_points": -7.18,
+      "significant_at_ci": true,
+      "boot_mean_diff_points": -17.53
+    }
+  }
+}

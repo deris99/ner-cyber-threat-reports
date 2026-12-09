@@ -1,0 +1,7 @@
+
+=== Round-trip test for ehsanaghaei/SecureBERT ===
+  train: OK on all 70 documents
+  dev: OK on all 16 documents
+  test: OK on all 34 documents
+
+Round-trip OK on all splits.

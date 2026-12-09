@@ -1,0 +1,104 @@
+Training budget: 8 epochs (main runs) vs 16 epochs (runs *_e16)
+Seeds 42 123 456 789 1024. Same code, hyperparameters and checkpoint selection on dev: only the number of epochs changes.
+
+=== DEV, document level, F1 mean ± std over 5 seeds ===
+model         budget           micro          macro        MALWARE          GROUP            ORG            LOC
+RoBERTa-base  8 ep      69.89 ± 1.79   71.34 ± 1.85   57.51 ± 7.50   80.74 ± 3.18   68.47 ± 2.17   78.63 ± 0.52
+RoBERTa-base  16 ep     74.00 ± 1.32   75.77 ± 1.32   64.80 ± 5.34   85.90 ± 0.71   71.26 ± 1.26   81.13 ± 0.39
+SecureBERT    8 ep      64.70 ± 2.17   67.25 ± 1.84   62.69 ± 2.51   81.55 ± 1.26   60.77 ± 6.67   64.00 ± 1.04
+SecureBERT    16 ep     74.74 ± 1.34   76.37 ± 1.27   67.06 ± 2.22   86.86 ± 1.42   74.14 ± 1.89   77.42 ± 1.08
+
+Seeds where SecureBERT > RoBERTa on dev micro-F1, 8 epochs: 0/5
+Seeds where SecureBERT > RoBERTa on dev micro-F1, 16 epochs: 4/5
+
+Epoch of the checkpoint selected on dev, per seed:
+  RoBERTa-base   8 ep:  8  8  8  8  7
+  RoBERTa-base  16 ep: 10 14 11 12  8
+  SecureBERT     8 ep:  8  8  8  8  8
+  SecureBERT    16 ep: 14 15 16 12 15
+
+I- labels predicted on dev (gold: I-MALWARE 20, I-GROUP 5, I-ORG 246, I-LOC 54)
+  model         budget  seed   I-MALWARE    I-GROUP      I-ORG      I-LOC
+  RoBERTa-base  8 ep    42            19          0        176         31
+  RoBERTa-base  8 ep    123            9          0        159         31
+  RoBERTa-base  8 ep    456           12          0        155         30
+  RoBERTa-base  8 ep    789           12          4        172         37
+  RoBERTa-base  8 ep    1024          12          7        179         28
+  RoBERTa-base  16 ep   42            23          4        179         37
+  RoBERTa-base  16 ep   123           18          4        166         32
+  RoBERTa-base  16 ep   456           17          5        156         42
+  RoBERTa-base  16 ep   789           14          5        159         36
+  RoBERTa-base  16 ep   1024          24          5        164         48
+  SecureBERT    8 ep    42             0          0        161          0
+  SecureBERT    8 ep    123            0          0        156          0
+  SecureBERT    8 ep    456            0          0        126          0
+  SecureBERT    8 ep    789            0          0        153          3
+  SecureBERT    8 ep    1024           0          0        152          0
+  SecureBERT    16 ep   42            11          3        152         33
+  SecureBERT    16 ep   123           11          4        155         30
+  SecureBERT    16 ep   456           11          4        158         33
+  SecureBERT    16 ep   789           12          4        167         33
+  SecureBERT    16 ep   1024          10          4        155         32
+
+=== TEST ===
+F1 mean ± std over 5 seeds (document level):
+model         budget           micro          macro        MALWARE          GROUP            ORG            LOC
+RoBERTa-base  8 ep      74.36 ± 0.81   71.70 ± 0.83   72.92 ± 0.30   46.11 ± 2.79   82.92 ± 1.85   84.83 ± 1.27
+RoBERTa-base  16 ep     75.71 ± 0.91   73.50 ± 0.80   73.37 ± 1.29   49.85 ± 3.40   84.17 ± 1.39   86.59 ± 0.91
+SecureBERT    8 ep      68.59 ± 1.97   66.59 ± 1.91   67.51 ± 1.78   54.56 ± 3.19   75.92 ± 5.53   68.39 ± 1.20
+SecureBERT    16 ep     79.33 ± 1.20   78.67 ± 1.47   76.09 ± 1.78   69.69 ± 4.18   84.82 ± 0.55   84.09 ± 0.90
+
+Paired bootstrap, 1000 document resamples, 95% CI, differences in points (candidate − reference):
+  comparison                         metric       ref    cand    diff                 CI  signif
+  SecureBERT − RoBERTa, 16 epochs    micro      75.71   79.33   +3.62     [-0.66, +8.00]      no
+  SecureBERT − RoBERTa, 16 epochs    MALWARE    73.37   76.09   +2.72     [-3.93, +9.83]      no
+  SecureBERT − RoBERTa, 16 epochs    GROUP      49.85   69.69  +19.84    [+9.08, +31.71]     yes
+  SecureBERT − RoBERTa, 16 epochs    ORG        84.17   84.82   +0.65     [-2.56, +3.50]      no
+  SecureBERT − RoBERTa, 16 epochs    LOC        86.59   84.09   -2.50     [-8.46, +0.97]      no
+
+  RoBERTa, 16 − 8 epochs             micro      74.36   75.71   +1.35     [+0.25, +2.46]     yes
+  RoBERTa, 16 − 8 epochs             MALWARE    72.92   73.37   +0.45     [-1.07, +2.45]      no
+  RoBERTa, 16 − 8 epochs             GROUP      46.11   49.85   +3.73     [+0.39, +8.08]     yes
+  RoBERTa, 16 − 8 epochs             ORG        82.92   84.17   +1.25     [+0.19, +2.19]     yes
+  RoBERTa, 16 − 8 epochs             LOC        84.83   86.59   +1.76     [+0.37, +3.23]     yes
+
+  SecureBERT, 16 − 8 epochs          micro      68.59   79.33  +10.74    [+7.37, +14.35]     yes
+  SecureBERT, 16 − 8 epochs          MALWARE    67.51   76.09   +8.58    [+2.02, +14.01]     yes
+  SecureBERT, 16 − 8 epochs          GROUP      54.56   69.69  +15.13    [+7.20, +28.88]     yes
+  SecureBERT, 16 − 8 epochs          ORG        75.92   84.82   +8.90    [+4.88, +13.66]     yes
+  SecureBERT, 16 − 8 epochs          LOC        68.39   84.09  +15.71    [+6.06, +32.97]     yes
+
+Multi-word gold entities recognized exactly, and I- labels predicted (test):
+  RoBERTa-base  8 ep   42    MALWARE 21/51  GROUP 8/33  ORG 42/59  LOC 23/25   | I-MALWARE 37 I-GROUP 14 I-ORG 125 I-LOC 41
+  RoBERTa-base  8 ep   123   MALWARE 17/51  GROUP 3/33  ORG 42/59  LOC 23/25   | I-MALWARE 34 I-GROUP 4 I-ORG 111 I-LOC 37
+  RoBERTa-base  8 ep   456   MALWARE 20/51  GROUP 9/33  ORG 43/59  LOC 23/25   | I-MALWARE 39 I-GROUP 15 I-ORG 124 I-LOC 35
+  RoBERTa-base  8 ep   789   MALWARE 20/51  GROUP 6/33  ORG 41/59  LOC 23/25   | I-MALWARE 39 I-GROUP 12 I-ORG 128 I-LOC 40
+  RoBERTa-base  8 ep   1024  MALWARE 19/51  GROUP 9/33  ORG 42/59  LOC 21/25   | I-MALWARE 33 I-GROUP 12 I-ORG 135 I-LOC 41
+  RoBERTa-base  16 ep  42    MALWARE 19/51  GROUP 16/33  ORG 46/59  LOC 23/25   | I-MALWARE 36 I-GROUP 21 I-ORG 131 I-LOC 46
+  RoBERTa-base  16 ep  123   MALWARE 21/51  GROUP 12/33  ORG 45/59  LOC 23/25   | I-MALWARE 37 I-GROUP 17 I-ORG 116 I-LOC 42
+  RoBERTa-base  16 ep  456   MALWARE 19/51  GROUP 14/33  ORG 44/59  LOC 23/25   | I-MALWARE 33 I-GROUP 36 I-ORG 123 I-LOC 44
+  RoBERTa-base  16 ep  789   MALWARE 20/51  GROUP 10/33  ORG 45/59  LOC 25/25   | I-MALWARE 37 I-GROUP 15 I-ORG 111 I-LOC 41
+  RoBERTa-base  16 ep  1024  MALWARE 22/51  GROUP 14/33  ORG 43/59  LOC 23/25   | I-MALWARE 34 I-GROUP 23 I-ORG 125 I-LOC 51
+  SecureBERT    8 ep   42    MALWARE 0/51  GROUP 0/33  ORG 35/59  LOC 0/25   | I-MALWARE 0 I-GROUP 0 I-ORG 120 I-LOC 0
+  SecureBERT    8 ep   123   MALWARE 0/51  GROUP 0/33  ORG 35/59  LOC 0/25   | I-MALWARE 0 I-GROUP 0 I-ORG 115 I-LOC 0
+  SecureBERT    8 ep   456   MALWARE 0/51  GROUP 0/33  ORG 1/59  LOC 0/25   | I-MALWARE 0 I-GROUP 0 I-ORG 78 I-LOC 0
+  SecureBERT    8 ep   789   MALWARE 0/51  GROUP 0/33  ORG 20/59  LOC 5/25   | I-MALWARE 0 I-GROUP 0 I-ORG 116 I-LOC 7
+  SecureBERT    8 ep   1024  MALWARE 0/51  GROUP 0/33  ORG 4/59  LOC 0/25   | I-MALWARE 0 I-GROUP 0 I-ORG 82 I-LOC 0
+  SecureBERT    16 ep  42    MALWARE 24/51  GROUP 21/33  ORG 41/59  LOC 23/25   | I-MALWARE 36 I-GROUP 24 I-ORG 113 I-LOC 44
+  SecureBERT    16 ep  123   MALWARE 21/51  GROUP 13/33  ORG 44/59  LOC 24/25   | I-MALWARE 34 I-GROUP 17 I-ORG 115 I-LOC 44
+  SecureBERT    16 ep  456   MALWARE 20/51  GROUP 19/33  ORG 41/59  LOC 23/25   | I-MALWARE 34 I-GROUP 31 I-ORG 113 I-LOC 42
+  SecureBERT    16 ep  789   MALWARE 21/51  GROUP 9/33  ORG 43/59  LOC 21/25   | I-MALWARE 41 I-GROUP 24 I-ORG 125 I-LOC 43
+  SecureBERT    16 ep  1024  MALWARE 24/51  GROUP 18/33  ORG 42/59  LOC 24/25   | I-MALWARE 36 I-GROUP 22 I-ORG 120 I-LOC 40
+
+Merge rule of continuation_labels.py (diagnostic), test F1 mean ± std:
+model         budget           micro          macro        MALWARE          GROUP            ORG            LOC
+RoBERTa-base  8 ep      74.44 ± 0.92   71.79 ± 0.96   72.96 ± 0.36   46.17 ± 2.80   83.05 ± 1.96   85.00 ± 1.38
+RoBERTa-base  16 ep     75.72 ± 0.88   73.51 ± 0.82   73.43 ± 1.25   49.85 ± 3.40   84.12 ± 1.45   86.65 ± 0.84
+SecureBERT    8 ep      76.14 ± 1.05   74.50 ± 1.75   74.14 ± 1.64   59.43 ± 5.78   82.27 ± 0.90   82.15 ± 0.83
+SecureBERT    16 ep     79.30 ± 1.18   78.62 ± 1.45   76.06 ± 1.78   69.73 ± 4.14   84.89 ± 0.63   83.81 ± 0.91
+
+=== Checks ===
+  8-epoch dev means match roberta_dev.json and securebert_dev.json: OK
+  recomputed test F1 matches metrics_test.json, 8-epoch runs: OK
+  8-epoch bootstrap reproduces bootstrap_test.json: OK
+  recomputed test F1 matches metrics_test.json, 16-epoch runs: OK

@@ -1,0 +1,932 @@
+{
+  "run": {
+    "name": "roberta_seed123_e16",
+    "model_name": "roberta-base",
+    "seed": 123,
+    "started_at": "2026-12-07T03:06:23.975937",
+    "finished_at": "2026-12-07T03:22:47.594789",
+    "duration_seconds_total": 983.6,
+    "duration_seconds_training": 968.5,
+    "output_dir": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-e16/outputs/runs/roberta_seed123_e16"
+  },
+  "hyperparameters": {
+    "learning_rate": 2e-05,
+    "batch_size_per_device": 8,
+    "gradient_accumulation_steps": 2,
+    "effective_batch_size": 16,
+    "num_epochs": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_length": 512,
+    "stride": 128
+  },
+  "environment": {
+    "python_version": "3.11.15",
+    "platform": "Linux-7.2.6-76070206-generic-x86_64-with-glibc2.39",
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "5.5.4",
+    "datasets_version": "4.8.4",
+    "seqeval_version": "1.2.2",
+    "accelerate_version": "1.13.0",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "gpu_vram_total_gb": 7.62,
+    "vram_peak_mb": 4547.5
+  },
+  "epoch_log": [
+    {
+      "loss": 2.668035670689174,
+      "grad_norm": 2.869624137878418,
+      "learning_rate": 1.2142857142857142e-05,
+      "epoch": 1.0,
+      "step": 35
+    },
+    {
+      "eval_loss": 0.07168962061405182,
+      "eval_precision": 0.0,
+      "eval_recall": 0.0,
+      "eval_f1": 0.0,
+      "eval_precision_macro": 0.0,
+      "eval_recall_macro": 0.0,
+      "eval_f1_macro": 0.0,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.7937,
+      "eval_samples_per_second": 40.88,
+      "eval_steps_per_second": 5.159,
+      "epoch": 1.0,
+      "step": 35
+    },
+    {
+      "loss": 0.2574163164411272,
+      "grad_norm": 3.827529191970825,
+      "learning_rate": 1.9484126984126985e-05,
+      "epoch": 2.0,
+      "step": 70
+    },
+    {
+      "eval_loss": 0.031115548685193062,
+      "eval_precision": 0.25680933852140075,
+      "eval_recall": 0.19373776908023482,
+      "eval_f1": 0.22085889570552145,
+      "eval_precision_macro": 0.2250556393040677,
+      "eval_recall_macro": 0.171855448196405,
+      "eval_f1_macro": 0.1734392341475892,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.2123015873015873,
+          "recall": 0.38489208633093525,
+          "f1": 0.27365728900255754,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.17647058823529413,
+          "recall": 0.07228915662650602,
+          "f1": 0.10256410256410257,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.5114503816793893,
+          "recall": 0.23024054982817868,
+          "f1": 0.3175355450236967,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8088,
+      "eval_samples_per_second": 40.831,
+      "eval_steps_per_second": 5.153,
+      "epoch": 2.0,
+      "step": 70
+    },
+    {
+      "loss": 0.12198468617030553,
+      "grad_norm": 0.7180554866790771,
+      "learning_rate": 1.8095238095238097e-05,
+      "epoch": 3.0,
+      "step": 105
+    },
+    {
+      "eval_loss": 0.022477256134152412,
+      "eval_precision": 0.5018050541516246,
+      "eval_recall": 0.5440313111545988,
+      "eval_f1": 0.5220657276995304,
+      "eval_precision_macro": 0.6459803204647021,
+      "eval_recall_macro": 0.520107359431603,
+      "eval_f1_macro": 0.5252031769349873,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.32490272373540857,
+          "recall": 0.6007194244604317,
+          "f1": 0.42171717171717177,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9130434782608695,
+          "recall": 0.34710743801652894,
+          "f1": 0.5029940119760479,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7877094972067039,
+          "recall": 0.4246987951807229,
+          "f1": 0.5518590998043053,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.5582655826558266,
+          "recall": 0.7079037800687286,
+          "f1": 0.6242424242424243,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8221,
+      "eval_samples_per_second": 40.789,
+      "eval_steps_per_second": 5.147,
+      "epoch": 3.0,
+      "step": 105
+    },
+    {
+      "loss": 0.06608514785766602,
+      "grad_norm": 1.0208348035812378,
+      "learning_rate": 1.6706349206349207e-05,
+      "epoch": 4.0,
+      "step": 140
+    },
+    {
+      "eval_loss": 0.021781891584396362,
+      "eval_precision": 0.6644067796610169,
+      "eval_recall": 0.5753424657534246,
+      "eval_f1": 0.616675406397483,
+      "eval_precision_macro": 0.7101171065035524,
+      "eval_recall_macro": 0.5926368607619932,
+      "eval_f1_macro": 0.6417117792558068,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5021834061135371,
+          "recall": 0.4136690647482014,
+          "f1": 0.4536489151873767,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9550561797752809,
+          "recall": 0.7024793388429752,
+          "f1": 0.8095238095238095,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.75,
+          "recall": 0.5602409638554217,
+          "f1": 0.6413793103448276,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.6332288401253918,
+          "recall": 0.6941580756013745,
+          "f1": 0.6622950819672131,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8331,
+      "eval_samples_per_second": 40.754,
+      "eval_steps_per_second": 5.143,
+      "epoch": 4.0,
+      "step": 140
+    },
+    {
+      "loss": 0.04143432889665876,
+      "grad_norm": 0.8533695340156555,
+      "learning_rate": 1.531746031746032e-05,
+      "epoch": 5.0,
+      "step": 175
+    },
+    {
+      "eval_loss": 0.019449982792139053,
+      "eval_precision": 0.6717635066258919,
+      "eval_recall": 0.6448140900195695,
+      "eval_f1": 0.6580129805292061,
+      "eval_precision_macro": 0.678477920509189,
+      "eval_recall_macro": 0.6636857289816365,
+      "eval_f1_macro": 0.6696844367664798,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5179856115107914,
+          "recall": 0.5179856115107914,
+          "f1": 0.5179856115107914,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.7089552238805971,
+          "recall": 0.7851239669421488,
+          "f1": 0.7450980392156863,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.6900958466453674,
+          "recall": 0.6506024096385542,
+          "f1": 0.6697674418604651,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.796875,
+          "recall": 0.7010309278350515,
+          "f1": 0.7458866544789763,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8433,
+      "eval_samples_per_second": 40.722,
+      "eval_steps_per_second": 5.139,
+      "epoch": 5.0,
+      "step": 175
+    },
+    {
+      "loss": 0.028238064902169364,
+      "grad_norm": 0.5452229976654053,
+      "learning_rate": 1.3928571428571429e-05,
+      "epoch": 6.0,
+      "step": 210
+    },
+    {
+      "eval_loss": 0.021252889186143875,
+      "eval_precision": 0.7190635451505016,
+      "eval_recall": 0.6311154598825832,
+      "eval_f1": 0.6722251172485669,
+      "eval_precision_macro": 0.7305956708937337,
+      "eval_recall_macro": 0.6501780157136717,
+      "eval_f1_macro": 0.6873997336091312,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5189873417721519,
+          "recall": 0.44244604316546765,
+          "f1": 0.47766990291262135,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.8189655172413793,
+          "recall": 0.7851239669421488,
+          "f1": 0.8016877637130801,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7302631578947368,
+          "recall": 0.6686746987951807,
+          "f1": 0.6981132075471699,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8541666666666666,
+          "recall": 0.7044673539518901,
+          "f1": 0.7721280602636534,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8496,
+      "eval_samples_per_second": 40.702,
+      "eval_steps_per_second": 5.136,
+      "epoch": 6.0,
+      "step": 210
+    },
+    {
+      "loss": 0.02112453154155186,
+      "grad_norm": 0.2016495317220688,
+      "learning_rate": 1.253968253968254e-05,
+      "epoch": 7.0,
+      "step": 245
+    },
+    {
+      "eval_loss": 0.02397090010344982,
+      "eval_precision": 0.7334070796460177,
+      "eval_recall": 0.6487279843444227,
+      "eval_f1": 0.6884735202492211,
+      "eval_precision_macro": 0.7664476704947002,
+      "eval_recall_macro": 0.6645649771521778,
+      "eval_f1_macro": 0.7103801570661984,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5490909090909091,
+          "recall": 0.5431654676258992,
+          "f1": 0.5461121157323688,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.8942307692307693,
+          "recall": 0.768595041322314,
+          "f1": 0.8266666666666667,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7260726072607261,
+          "recall": 0.6626506024096386,
+          "f1": 0.6929133858267716,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8963963963963963,
+          "recall": 0.6838487972508591,
+          "f1": 0.7758284600389864,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8448,
+      "eval_samples_per_second": 40.717,
+      "eval_steps_per_second": 5.138,
+      "epoch": 7.0,
+      "step": 245
+    },
+    {
+      "loss": 0.016301197665078298,
+      "grad_norm": 0.32904529571533203,
+      "learning_rate": 1.1150793650793653e-05,
+      "epoch": 8.0,
+      "step": 280
+    },
+    {
+      "eval_loss": 0.02338908612728119,
+      "eval_precision": 0.744060475161987,
+      "eval_recall": 0.6741682974559687,
+      "eval_f1": 0.7073921971252567,
+      "eval_precision_macro": 0.7789055714302061,
+      "eval_recall_macro": 0.6929141553172086,
+      "eval_f1_macro": 0.7323189070765435,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.568904593639576,
+          "recall": 0.579136690647482,
+          "f1": 0.5739750445632799,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9333333333333333,
+          "recall": 0.8099173553719008,
+          "f1": 0.8672566371681415,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7441860465116279,
+          "recall": 0.6746987951807228,
+          "f1": 0.707740916271722,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.869198312236287,
+          "recall": 0.7079037800687286,
+          "f1": 0.7803030303030303,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8472,
+      "eval_samples_per_second": 40.709,
+      "eval_steps_per_second": 5.137,
+      "epoch": 8.0,
+      "step": 280
+    },
+    {
+      "loss": 0.013934846435274397,
+      "grad_norm": 0.5585221648216248,
+      "learning_rate": 9.761904761904762e-06,
+      "epoch": 9.0,
+      "step": 315
+    },
+    {
+      "eval_loss": 0.023996395990252495,
+      "eval_precision": 0.7480748074807481,
+      "eval_recall": 0.6653620352250489,
+      "eval_f1": 0.7042982910409114,
+      "eval_precision_macro": 0.7693301215558411,
+      "eval_recall_macro": 0.6848206301373525,
+      "eval_f1_macro": 0.723758256544305,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5779467680608364,
+          "recall": 0.5467625899280576,
+          "f1": 0.5619223659889094,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.8672566371681416,
+          "recall": 0.8099173553719008,
+          "f1": 0.8376068376068375,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7441860465116279,
+          "recall": 0.6746987951807228,
+          "f1": 0.707740916271722,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8879310344827587,
+          "recall": 0.7079037800687286,
+          "f1": 0.7877629063097515,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8485,
+      "eval_samples_per_second": 40.705,
+      "eval_steps_per_second": 5.137,
+      "epoch": 9.0,
+      "step": 315
+    },
+    {
+      "loss": 0.011430729287011283,
+      "grad_norm": 0.21765506267547607,
+      "learning_rate": 8.373015873015875e-06,
+      "epoch": 10.0,
+      "step": 350
+    },
+    {
+      "eval_loss": 0.025184929370880127,
+      "eval_precision": 0.7466216216216216,
+      "eval_recall": 0.6487279843444227,
+      "eval_f1": 0.694240837696335,
+      "eval_precision_macro": 0.7689816836457106,
+      "eval_recall_macro": 0.6700633327582641,
+      "eval_f1_macro": 0.715871510605883,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5465587044534413,
+          "recall": 0.4856115107913669,
+          "f1": 0.5142857142857143,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.8990825688073395,
+          "recall": 0.8099173553719008,
+          "f1": 0.8521739130434783,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7474402730375427,
+          "recall": 0.6596385542168675,
+          "f1": 0.7008,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8828451882845189,
+          "recall": 0.7250859106529209,
+          "f1": 0.7962264150943396,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.855,
+      "eval_samples_per_second": 40.685,
+      "eval_steps_per_second": 5.134,
+      "epoch": 10.0,
+      "step": 350
+    },
+    {
+      "loss": 0.010563921076910836,
+      "grad_norm": 0.2561526298522949,
+      "learning_rate": 6.984126984126984e-06,
+      "epoch": 11.0,
+      "step": 385
+    },
+    {
+      "eval_loss": 0.024795347824692726,
+      "eval_precision": 0.7569676700111483,
+      "eval_recall": 0.6643835616438356,
+      "eval_f1": 0.7076602397081813,
+      "eval_precision_macro": 0.7859321007376839,
+      "eval_recall_macro": 0.68382657381118,
+      "eval_f1_macro": 0.7309635817979458,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5637065637065637,
+          "recall": 0.5251798561151079,
+          "f1": 0.5437616387337056,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9333333333333333,
+          "recall": 0.8099173553719008,
+          "f1": 0.8672566371681415,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7559322033898305,
+          "recall": 0.6716867469879518,
+          "f1": 0.7113237639553429,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8907563025210085,
+          "recall": 0.7285223367697594,
+          "f1": 0.8015122873345936,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.857,
+      "eval_samples_per_second": 40.678,
+      "eval_steps_per_second": 5.133,
+      "epoch": 11.0,
+      "step": 385
+    },
+    {
+      "loss": 0.009247292791094099,
+      "grad_norm": 0.32275891304016113,
+      "learning_rate": 5.595238095238096e-06,
+      "epoch": 12.0,
+      "step": 420
+    },
+    {
+      "eval_loss": 0.025436075404286385,
+      "eval_precision": 0.7478070175438597,
+      "eval_recall": 0.6673189823874756,
+      "eval_f1": 0.7052740434332989,
+      "eval_precision_macro": 0.7719690146129881,
+      "eval_recall_macro": 0.6877056783227115,
+      "eval_f1_macro": 0.726596480118914,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.571969696969697,
+          "recall": 0.5431654676258992,
+          "f1": 0.5571955719557196,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.8839285714285714,
+          "recall": 0.8181818181818182,
+          "f1": 0.849785407725322,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7392739273927392,
+          "recall": 0.6746987951807228,
+          "f1": 0.7055118110236219,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8927038626609443,
+          "recall": 0.7147766323024055,
+          "f1": 0.7938931297709925,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8518,
+      "eval_samples_per_second": 40.695,
+      "eval_steps_per_second": 5.135,
+      "epoch": 12.0,
+      "step": 420
+    },
+    {
+      "loss": 0.008639754567827498,
+      "grad_norm": 0.8429073691368103,
+      "learning_rate": 4.206349206349207e-06,
+      "epoch": 13.0,
+      "step": 455
+    },
+    {
+      "eval_loss": 0.02599724754691124,
+      "eval_precision": 0.7630662020905923,
+      "eval_recall": 0.6428571428571429,
+      "eval_f1": 0.6978226234731811,
+      "eval_precision_macro": 0.7820752489925239,
+      "eval_recall_macro": 0.665410106507899,
+      "eval_f1_macro": 0.7185065628641233,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5589519650655022,
+          "recall": 0.460431654676259,
+          "f1": 0.504930966469428,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.908256880733945,
+          "recall": 0.8181818181818182,
+          "f1": 0.8608695652173914,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7610921501706485,
+          "recall": 0.6716867469879518,
+          "f1": 0.7136000000000001,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.9,
+          "recall": 0.711340206185567,
+          "f1": 0.7946257197696738,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8417,
+      "eval_samples_per_second": 40.727,
+      "eval_steps_per_second": 5.14,
+      "epoch": 13.0,
+      "step": 455
+    },
+    {
+      "loss": 0.007546247754778181,
+      "grad_norm": 0.4423120617866516,
+      "learning_rate": 2.8174603174603176e-06,
+      "epoch": 14.0,
+      "step": 490
+    },
+    {
+      "eval_loss": 0.025206735357642174,
+      "eval_precision": 0.7529923830250272,
+      "eval_recall": 0.6771037181996086,
+      "eval_f1": 0.7130345182895416,
+      "eval_precision_macro": 0.779639462995195,
+      "eval_recall_macro": 0.6959671414413732,
+      "eval_f1_macro": 0.7345412032726227,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5799256505576208,
+          "recall": 0.5611510791366906,
+          "f1": 0.5703839122486288,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9,
+          "recall": 0.8181818181818182,
+          "f1": 0.8571428571428572,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.745928338762215,
+          "recall": 0.6897590361445783,
+          "f1": 0.7167449139280125,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8927038626609443,
+          "recall": 0.7147766323024055,
+          "f1": 0.7938931297709925,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8324,
+      "eval_samples_per_second": 40.756,
+      "eval_steps_per_second": 5.143,
+      "epoch": 14.0,
+      "step": 490
+    },
+    {
+      "loss": 0.006968627231461661,
+      "grad_norm": 0.2359226495027542,
+      "learning_rate": 1.4285714285714286e-06,
+      "epoch": 15.0,
+      "step": 525
+    },
+    {
+      "eval_loss": 0.02560984157025814,
+      "eval_precision": 0.7505543237250555,
+      "eval_recall": 0.662426614481409,
+      "eval_f1": 0.7037422037422038,
+      "eval_precision_macro": 0.7775859629892725,
+      "eval_recall_macro": 0.6820424403180739,
+      "eval_f1_macro": 0.726054230715362,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5610687022900763,
+          "recall": 0.5287769784172662,
+          "f1": 0.5444444444444445,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9074074074074074,
+          "recall": 0.8099173553719008,
+          "f1": 0.8558951965065502,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7491638795986622,
+          "recall": 0.6746987951807228,
+          "f1": 0.7099841521394611,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8927038626609443,
+          "recall": 0.7147766323024055,
+          "f1": 0.7938931297709925,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8307,
+      "eval_samples_per_second": 40.762,
+      "eval_steps_per_second": 5.144,
+      "epoch": 15.0,
+      "step": 525
+    },
+    {
+      "loss": 0.006797359670911517,
+      "grad_norm": 0.14611944556236267,
+      "learning_rate": 3.9682539682539686e-08,
+      "epoch": 16.0,
+      "step": 560
+    },
+    {
+      "eval_loss": 0.025821365416049957,
+      "eval_precision": 0.7511261261261262,
+      "eval_recall": 0.6526418786692759,
+      "eval_f1": 0.6984293193717277,
+      "eval_precision_macro": 0.7736783176787227,
+      "eval_recall_macro": 0.6742164696896179,
+      "eval_f1_macro": 0.7200260271297398,
+      "eval_support": 1022,
+      "eval_per_class": {
+        "MALWARE": {
+          "precision": 0.5528455284552846,
+          "recall": 0.4892086330935252,
+          "f1": 0.5190839694656488,
+          "support": 278
+        },
+        "GROUP": {
+          "precision": 0.9,
+          "recall": 0.8181818181818182,
+          "f1": 0.8571428571428572,
+          "support": 121
+        },
+        "ORG": {
+          "precision": 0.7491638795986622,
+          "recall": 0.6746987951807228,
+          "f1": 0.7099841521394611,
+          "support": 332
+        },
+        "LOC": {
+          "precision": 0.8927038626609443,
+          "recall": 0.7147766323024055,
+          "f1": 0.7938931297709925,
+          "support": 291
+        }
+      },
+      "eval_runtime": 12.8373,
+      "eval_samples_per_second": 40.741,
+      "eval_steps_per_second": 5.141,
+      "epoch": 16.0,
+      "step": 560
+    },
+    {
+      "train_runtime": 968.2316,
+      "train_samples_per_second": 9.056,
+      "train_steps_per_second": 0.578,
+      "total_flos": 2291194955759616.0,
+      "train_loss": 0.20598429518618755,
+      "epoch": 16.0,
+      "step": 560
+    }
+  ],
+  "best_metric_for_selection": 0.7130345182895416,
+  "best_checkpoint_path": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-e16/outputs/runs/roberta_seed123_e16/checkpoint-490",
+  "eval_model_source": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-e16/outputs/runs/roberta_seed123_e16/checkpoint-490",
+  "dev_metrics_document_level": {
+    "precision": 0.7575757575757576,
+    "recall": 0.684931506849315,
+    "f1": 0.7194244604316548,
+    "precision_macro": 0.7794515821280469,
+    "recall_macro": 0.6996175005251652,
+    "f1_macro": 0.7369218481055442,
+    "support": 803,
+    "per_class": {
+      "MALWARE": {
+        "precision": 0.5700483091787439,
+        "recall": 0.5514018691588785,
+        "f1": 0.5605700712589073,
+        "support": 214
+      },
+      "GROUP": {
+        "precision": 0.898876404494382,
+        "recall": 0.8080808080808081,
+        "f1": 0.851063829787234,
+        "support": 99
+      },
+      "ORG": {
+        "precision": 0.7617021276595745,
+        "recall": 0.6964980544747081,
+        "f1": 0.7276422764227642,
+        "support": 257
+      },
+      "LOC": {
+        "precision": 0.8871794871794871,
+        "recall": 0.7424892703862661,
+        "f1": 0.808411214953271,
+        "support": 233
+      }
+    }
+  },
+  "sanity_check": {
+    "criteria": {
+      "training_loss_decreasing": true,
+      "eval_loss_minimum_late": false,
+      "f1_macro_above_threshold": true,
+      "no_class_collapsed": true,
+      "per_class_above_threshold": {
+        "MALWARE": true,
+        "GROUP": true,
+        "ORG": true,
+        "LOC": true
+      }
+    },
+    "thresholds": {
+      "f1_macro_min": 0.4,
+      "f1_per_class_min": 0.2
+    },
+    "observed": {
+      "f1_macro": 0.7369,
+      "f1_per_class": {
+        "MALWARE": 0.5606,
+        "GROUP": 0.8511,
+        "ORG": 0.7276,
+        "LOC": 0.8084
+      },
+      "train_loss_curve": [
+        2.668,
+        0.2574,
+        0.122,
+        0.0661,
+        0.0414,
+        0.0282,
+        0.0211,
+        0.0163,
+        0.0139,
+        0.0114,
+        0.0106,
+        0.0092,
+        0.0086,
+        0.0075,
+        0.007,
+        0.0068
+      ],
+      "eval_loss_curve": [
+        0.0717,
+        0.0311,
+        0.0225,
+        0.0218,
+        0.0194,
+        0.0213,
+        0.024,
+        0.0234,
+        0.024,
+        0.0252,
+        0.0248,
+        0.0254,
+        0.026,
+        0.0252,
+        0.0256,
+        0.0258
+      ]
+    },
+    "reference_paper_test_set_f1": {
+      "MALWARE": 69.3,
+      "GROUP": 48.7,
+      "ORG": 85.8,
+      "LOC": 83.9
+    },
+    "deltas_vs_paper_test_set_note": "Informative comparison with Table 11 of the AnnoCTR paper (RoBERTa cyber-only). The paper's numbers are on the test set, ours on the dev set: the difference is structural, not a failure of the pipeline. The rigorous comparison will be made on the test set at the end of the project.",
+    "deltas_vs_paper_test_set": {
+      "MALWARE": -13.24,
+      "GROUP": 36.41,
+      "ORG": -13.04,
+      "LOC": -3.06
+    },
+    "passed": true
+  }
+}

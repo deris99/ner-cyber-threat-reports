@@ -1,0 +1,447 @@
+{
+  "generated_at": "2026-10-25T16:58:26.422020",
+  "script": "src.baseline.analyze_spacy_mapping",
+  "purpose": "Empirical check of the ORG->ORG and GPE+LOC->LOC mapping used by the baseline. Measured on train and dev; the test set is not used for this choice.",
+  "splits": [
+    "train",
+    "dev"
+  ],
+  "documents_analyzed": 86,
+  "spacy_model": {
+    "name": "en_core_web_lg",
+    "version": "3.8.0",
+    "spacy_version_requirement": ">=3.8.0,<3.9.0",
+    "pipeline_declared": [
+      "tok2vec",
+      "ner"
+    ],
+    "pipeline_active": [
+      "tok2vec",
+      "ner"
+    ]
+  },
+  "spacy_label_map": {
+    "ORG": "ORG",
+    "GPE": "LOC",
+    "LOC": "LOC"
+  },
+  "gold_to_spacy": {
+    "MALWARE": {
+      "n_gold": 1248,
+      "exact": {
+        "ORG": 304,
+        "NORP": 9,
+        "PERSON": 218,
+        "GPE": 22,
+        "LOC": 5,
+        "PRODUCT": 40,
+        "FAC": 8,
+        "WORK_OF_ART": 11,
+        "ORDINAL": 5,
+        "EVENT": 1
+      },
+      "partial": {
+        "PERSON": 35,
+        "MONEY": 6,
+        "FAC": 6,
+        "ORG": 59,
+        "NORP": 1,
+        "WORK_OF_ART": 10,
+        "PRODUCT": 30,
+        "GPE": 1,
+        "CARDINAL": 1
+      },
+      "none": 476
+    },
+    "GROUP": {
+      "n_gold": 500,
+      "exact": {
+        "ORG": 147,
+        "PERSON": 69,
+        "PRODUCT": 6,
+        "WORK_OF_ART": 14,
+        "FAC": 2,
+        "LOC": 1,
+        "NORP": 3,
+        "GPE": 1
+      },
+      "partial": {
+        "ORG": 34,
+        "PERSON": 1,
+        "MONEY": 6,
+        "CARDINAL": 7,
+        "DATE": 1,
+        "WORK_OF_ART": 1,
+        "PRODUCT": 1
+      },
+      "none": 206
+    },
+    "ORG": {
+      "n_gold": 1185,
+      "exact": {
+        "ORG": 492,
+        "PERSON": 27,
+        "PRODUCT": 5,
+        "GPE": 12,
+        "LOC": 2,
+        "NORP": 1,
+        "WORK_OF_ART": 1
+      },
+      "partial": {
+        "ORG": 251,
+        "PRODUCT": 8,
+        "WORK_OF_ART": 10,
+        "NORP": 48,
+        "PERSON": 22,
+        "MONEY": 13,
+        "EVENT": 2,
+        "GPE": 20,
+        "FAC": 3
+      },
+      "none": 268
+    },
+    "LOC": {
+      "n_gold": 965,
+      "exact": {
+        "NORP": 190,
+        "GPE": 476,
+        "LANGUAGE": 7,
+        "LOC": 44,
+        "PERSON": 7,
+        "ORG": 8,
+        "PRODUCT": 1,
+        "WORK_OF_ART": 1,
+        "CARDINAL": 1
+      },
+      "partial": {
+        "NORP": 3,
+        "LOC": 45,
+        "ORG": 41,
+        "GPE": 63,
+        "FAC": 2,
+        "MONEY": 2,
+        "WORK_OF_ART": 2,
+        "PERSON": 2,
+        "DATE": 1,
+        "EVENT": 2
+      },
+      "none": 67
+    }
+  },
+  "spacy_to_gold": {
+    "DATE": {
+      "n_spans": 1486,
+      "exact": {},
+      "partial": {
+        "GROUP": 1,
+        "LOC": 1
+      },
+      "none": 1484
+    },
+    "CARDINAL": {
+      "n_spans": 2370,
+      "exact": {
+        "LOC": 1
+      },
+      "partial": {
+        "GROUP": 7,
+        "ORG": 3,
+        "MALWARE": 1
+      },
+      "none": 2358
+    },
+    "ORG": {
+      "n_spans": 3264,
+      "exact": {
+        "ORG": 492,
+        "MALWARE": 304,
+        "GROUP": 147,
+        "LOC": 8
+      },
+      "partial": {
+        "ORG": 255,
+        "GROUP": 33,
+        "LOC": 31,
+        "MALWARE": 48
+      },
+      "none": 1946
+    },
+    "NORP": {
+      "n_spans": 363,
+      "exact": {
+        "LOC": 190,
+        "MALWARE": 9,
+        "GROUP": 3,
+        "ORG": 1
+      },
+      "partial": {
+        "LOC": 3,
+        "ORG": 49,
+        "MALWARE": 1
+      },
+      "none": 107
+    },
+    "LOC": {
+      "n_spans": 123,
+      "exact": {
+        "MALWARE": 5,
+        "LOC": 44,
+        "GROUP": 1,
+        "ORG": 2
+      },
+      "partial": {
+        "LOC": 45
+      },
+      "none": 26
+    },
+    "GPE": {
+      "n_spans": 737,
+      "exact": {
+        "LOC": 476,
+        "MALWARE": 22,
+        "ORG": 12,
+        "GROUP": 1
+      },
+      "partial": {
+        "ORG": 29,
+        "LOC": 61,
+        "MALWARE": 1
+      },
+      "none": 135
+    },
+    "WORK_OF_ART": {
+      "n_spans": 202,
+      "exact": {
+        "GROUP": 14,
+        "MALWARE": 11,
+        "ORG": 1,
+        "LOC": 1
+      },
+      "partial": {
+        "ORG": 10,
+        "MALWARE": 10,
+        "LOC": 1,
+        "GROUP": 1
+      },
+      "none": 153
+    },
+    "MONEY": {
+      "n_spans": 260,
+      "exact": {},
+      "partial": {
+        "ORG": 13,
+        "MALWARE": 6,
+        "GROUP": 6,
+        "LOC": 2
+      },
+      "none": 233
+    },
+    "ORDINAL": {
+      "n_spans": 196,
+      "exact": {
+        "MALWARE": 5
+      },
+      "partial": {},
+      "none": 191
+    },
+    "PRODUCT": {
+      "n_spans": 439,
+      "exact": {
+        "MALWARE": 40,
+        "ORG": 5,
+        "GROUP": 6,
+        "LOC": 1
+      },
+      "partial": {
+        "ORG": 8,
+        "MALWARE": 28,
+        "GROUP": 1
+      },
+      "none": 350
+    },
+    "PERSON": {
+      "n_spans": 973,
+      "exact": {
+        "MALWARE": 218,
+        "ORG": 27,
+        "LOC": 7,
+        "GROUP": 69
+      },
+      "partial": {
+        "MALWARE": 32,
+        "GROUP": 1,
+        "ORG": 21,
+        "LOC": 2
+      },
+      "none": 596
+    },
+    "PERCENT": {
+      "n_spans": 193,
+      "exact": {},
+      "partial": {},
+      "none": 193
+    },
+    "QUANTITY": {
+      "n_spans": 29,
+      "exact": {},
+      "partial": {},
+      "none": 29
+    },
+    "LANGUAGE": {
+      "n_spans": 15,
+      "exact": {
+        "LOC": 7
+      },
+      "partial": {},
+      "none": 8
+    },
+    "FAC": {
+      "n_spans": 48,
+      "exact": {
+        "MALWARE": 8,
+        "GROUP": 2
+      },
+      "partial": {
+        "MALWARE": 4,
+        "LOC": 2,
+        "ORG": 3
+      },
+      "none": 29
+    },
+    "TIME": {
+      "n_spans": 33,
+      "exact": {},
+      "partial": {},
+      "none": 33
+    },
+    "EVENT": {
+      "n_spans": 45,
+      "exact": {
+        "MALWARE": 1
+      },
+      "partial": {
+        "ORG": 2,
+        "LOC": 2
+      },
+      "none": 40
+    },
+    "LAW": {
+      "n_spans": 16,
+      "exact": {},
+      "partial": {
+        "ORG": 1
+      },
+      "none": 15
+    }
+  },
+  "mapping_recall_ceiling": {
+    "MALWARE": {
+      "n_gold": 1248,
+      "exact_match_with_mapped_label": 0,
+      "rate": 0.0,
+      "top_spacy_labels_exact": [
+        [
+          "ORG",
+          304
+        ],
+        [
+          "PERSON",
+          218
+        ],
+        [
+          "PRODUCT",
+          40
+        ],
+        [
+          "GPE",
+          22
+        ],
+        [
+          "WORK_OF_ART",
+          11
+        ]
+      ]
+    },
+    "GROUP": {
+      "n_gold": 500,
+      "exact_match_with_mapped_label": 0,
+      "rate": 0.0,
+      "top_spacy_labels_exact": [
+        [
+          "ORG",
+          147
+        ],
+        [
+          "PERSON",
+          69
+        ],
+        [
+          "WORK_OF_ART",
+          14
+        ],
+        [
+          "PRODUCT",
+          6
+        ],
+        [
+          "NORP",
+          3
+        ]
+      ]
+    },
+    "ORG": {
+      "n_gold": 1185,
+      "exact_match_with_mapped_label": 492,
+      "rate": 0.4152,
+      "top_spacy_labels_exact": [
+        [
+          "ORG",
+          492
+        ],
+        [
+          "PERSON",
+          27
+        ],
+        [
+          "GPE",
+          12
+        ],
+        [
+          "PRODUCT",
+          5
+        ],
+        [
+          "LOC",
+          2
+        ]
+      ]
+    },
+    "LOC": {
+      "n_gold": 965,
+      "exact_match_with_mapped_label": 520,
+      "rate": 0.5389,
+      "top_spacy_labels_exact": [
+        [
+          "GPE",
+          476
+        ],
+        [
+          "NORP",
+          190
+        ],
+        [
+          "LOC",
+          44
+        ],
+        [
+          "ORG",
+          8
+        ],
+        [
+          "LANGUAGE",
+          7
+        ]
+      ]
+    }
+  }
+}

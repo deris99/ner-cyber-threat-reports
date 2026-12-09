@@ -1,0 +1,81 @@
+{
+  "model": "SecureBERT",
+  "seed": 42,
+  "created_at": "2026-10-26T11:45:33.388292",
+  "label": "SecureBERT",
+  "source": "outputs/predictions/securebert_seed42_test.json",
+  "confusion": {
+    "rows": [
+      "MALWARE",
+      "GROUP",
+      "ORG",
+      "LOC",
+      "missed"
+    ],
+    "cols": [
+      "MALWARE",
+      "GROUP",
+      "ORG",
+      "LOC",
+      "spurious"
+    ],
+    "matrix": {
+      "MALWARE": {
+        "MALWARE": 320,
+        "GROUP": 15,
+        "ORG": 3,
+        "LOC": 0,
+        "spurious": 166
+      },
+      "GROUP": {
+        "MALWARE": 10,
+        "GROUP": 111,
+        "ORG": 0,
+        "LOC": 0,
+        "spurious": 49
+      },
+      "ORG": {
+        "MALWARE": 0,
+        "GROUP": 19,
+        "ORG": 322,
+        "LOC": 2,
+        "spurious": 78
+      },
+      "LOC": {
+        "MALWARE": 0,
+        "GROUP": 0,
+        "ORG": 6,
+        "LOC": 157,
+        "spurious": 109
+      },
+      "missed": {
+        "MALWARE": 91,
+        "GROUP": 68,
+        "ORG": 41,
+        "LOC": 30,
+        "spurious": 0
+      }
+    }
+  },
+  "breakdown": {
+    "counts": {
+      "correct": 910,
+      "type": 55,
+      "boundary": 194,
+      "missed": 107,
+      "spurious": 208,
+      "total_errors": 564
+    },
+    "pct_of_errors": {
+      "type": 9.75,
+      "boundary": 34.4,
+      "missed": 18.97,
+      "spurious": 36.88
+    }
+  },
+  "totals": {
+    "gold_entities": 1195,
+    "pred_entities": 1367,
+    "correct": 910
+  }
+}

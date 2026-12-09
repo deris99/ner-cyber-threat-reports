@@ -1,0 +1,96 @@
+### Probe of the LayerNorm tensor naming convention in transformers 5.5.4.
+### Output of a separate probe, not included in the submission: it loads each base
+### model, saves it with save_pretrained and counts the legacy keys in memory and in
+### the saved file, in support of Appendix A.2 of the report. The related diagnostics,
+### run on the trained checkpoints, are src/training/check_checkpoint.py and
+### src/training/check_best_model_reload.py.
+###
+### The result is the two lines "legacy in memory=... , legacy in saved file=...",
+### one per model: in both cases 0 legacy keys in memory and 50 of 199 in the file
+### written by save_pretrained. This is the weight/bias -> gamma/beta rewrite described
+### in Appendix A.2, and it is the same for RoBERTa-base and SecureBERT.
+###
+### The traceback at the end of the file comes from a background thread
+### (Thread-auto_conversion) in which transformers looks for a safetensors conversion
+### PR on the Hub and gets 403, because discussions are disabled on the SecureBERT
+### repository. It starts after both result lines and does not affect them: it is not
+### an error of the probe.
+###
+### The conda environment paths were shortened to <site-packages> and <python>.
+### Apart from this header and that substitution, the file is the original output.
+
+transformers: 5.5.4
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3466.13it/s]
+[1mRobertaForTokenClassification LOAD REPORT[0m from: roberta-base
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_head.layer_norm.bias         | UNEXPECTED | 
+lm_head.dense.bias              | UNEXPECTED | 
+lm_head.dense.weight            | UNEXPECTED | 
+lm_head.bias                    | UNEXPECTED | 
+roberta.embeddings.position_ids | UNEXPECTED | 
+lm_head.layer_norm.weight       | UNEXPECTED | 
+classifier.weight               | MISSING    | 
+classifier.bias                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.26it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.26it/s]
+roberta-base: legacy in memory=0, legacy in saved file=50/199
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 34511.65it/s]
+[1mRobertaForTokenClassification LOAD REPORT[0m from: ehsanaghaei/SecureBERT
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_head.layer_norm.bias         | UNEXPECTED | 
+lm_head.dense.bias              | UNEXPECTED | 
+lm_head.dense.weight            | UNEXPECTED | 
+lm_head.bias                    | UNEXPECTED | 
+roberta.embeddings.position_ids | UNEXPECTED | 
+lm_head.layer_norm.weight       | UNEXPECTED | 
+classifier.weight               | MISSING    | 
+classifier.bias                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.55s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.55s/it]
+ehsanaghaei/SecureBERT: legacy in memory=0, legacy in saved file=50/199
+Exception in thread Thread-auto_conversion:
+Traceback (most recent call last):
+  File "<site-packages>/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "<site-packages>/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/api/models/ehsanaghaei/SecureBERT/discussions?p=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<python>/threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "<python>/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "<site-packages>/transformers/safetensors_conversion.py", line 117, in auto_conversion
+    raise e
+  File "<site-packages>/transformers/safetensors_conversion.py", line 96, in auto_conversion
+    sha = get_conversion_pr_reference(api, pretrained_model_name_or_path, **cached_file_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/safetensors_conversion.py", line 69, in get_conversion_pr_reference
+    pr = previous_pr(api, model_id, pr_title, token=token)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/safetensors_conversion.py", line 14, in previous_pr
+    for discussion in get_repo_discussions(repo_id=model_id, token=token):
+  File "<site-packages>/huggingface_hub/hf_api.py", line 6891, in get_repo_discussions
+    discussions, has_next = _fetch_discussion_page(page_index=page_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/huggingface_hub/hf_api.py", line 6880, in _fetch_discussion_page
+    hf_raise_for_status(resp)
+  File "<site-packages>/huggingface_hub/utils/_http.py", line 849, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6a58bd6d-5a1423ba7a15aff936d3f8a5;71779be0-08a3-41f6-ab10-ee524225c81c)
+
+403 Forbidden: Discussions are disabled for this repo.
+Cannot access content at: https://huggingface.co/api/models/ehsanaghaei/SecureBERT/discussions?p=0.
+Make sure your token has the correct permissions.

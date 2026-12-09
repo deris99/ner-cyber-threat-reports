@@ -1,0 +1,24 @@
+{
+  "label2id": {
+    "O": 0,
+    "B-MALWARE": 1,
+    "I-MALWARE": 2,
+    "B-GROUP": 3,
+    "I-GROUP": 4,
+    "B-ORG": 5,
+    "I-ORG": 6,
+    "B-LOC": 7,
+    "I-LOC": 8
+  },
+  "id2label": {
+    "0": "O",
+    "1": "B-MALWARE",
+    "2": "I-MALWARE",
+    "3": "B-GROUP",
+    "4": "I-GROUP",
+    "5": "B-ORG",
+    "6": "I-ORG",
+    "7": "B-LOC",
+    "8": "I-LOC"
+  }
+}

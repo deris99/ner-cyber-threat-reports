@@ -1,0 +1,1966 @@
+{
+  "run": {
+    "name": "baseline_spacy_gaz",
+    "type": "rule_based_baseline",
+    "started_at": "2026-10-25T16:58:28.931624",
+    "finished_at": "2026-10-25T16:58:40.999205",
+    "duration_seconds": 12.1,
+    "output_dir": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-consegna/outputs/runs/baseline_spacy_gaz",
+    "command": "python -m src.baseline.run_baseline",
+    "note": "System without training: no seed, no checkpoint, no hyperparameters. The schema of this file differs from the training runs because there is no model to describe, and it must not be aggregated with them."
+  },
+  "system": {
+    "components": {
+      "ORG": "spaCy en_core_web_lg (label ORG)",
+      "LOC": "spaCy en_core_web_lg (labels GPE + LOC)",
+      "MALWARE": "MITRE ATT&CK gazetteer (STIX 'malware' objects)",
+      "GROUP": "MITRE ATT&CK gazetteer (STIX 'intrusion-set' objects)"
+    },
+    "spacy_label_map": {
+      "ORG": "ORG",
+      "GPE": "LOC",
+      "LOC": "LOC"
+    },
+    "conflict_policy": "on any word overlap between a gazetteer span and a spaCy span the gazetteer wins, and the spaCy span is dropped whole (not truncated).",
+    "tokenization": "spaCy receives a Doc built on the dataset words, not on the raw text: spans come out as word indices and the alignment with the gold labels is the identity.",
+    "matching": {
+      "strategy": "leftmost-longest, non-overlapping spans",
+      "normalization": "Whole windows of normalized words (lowercase, spaces removed) are compared with keys normalized the same way: matching ignores case and spacing, and word boundaries are respected by construction.",
+      "max_span_tokens": 15
+    }
+  },
+  "gazetteers": {
+    "directory": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-consegna/data/gazetteers",
+    "n_keys": 1539,
+    "n_keys_by_label": {
+      "MALWARE": 968,
+      "GROUP": 571
+    },
+    "provenance": {
+      "generated_at": "2026-07-18T12:14:17.208159",
+      "script": "src.baseline.build_gazetteers",
+      "repository": "https://github.com/mitre/cti",
+      "commit": {
+        "requested_ref": "master",
+        "sha": "ea1adfe1a68ca3dcfe2dd883180b8cf10a988824",
+        "committed_at": "2026-06-08T14:09:39Z",
+        "api_url": "https://api.github.com/repos/mitre/cti/commits/master",
+        "resolution_error": null
+      },
+      "domains": [
+        "enterprise-attack"
+      ],
+      "sources": {
+        "enterprise-attack": {
+          "origin": "https://raw.githubusercontent.com/mitre/cti/ea1adfe1a68ca3dcfe2dd883180b8cf10a988824/enterprise-attack/enterprise-attack.json",
+          "bytes": 47450483,
+          "sha256": "fc783039f17fba646f79448f1322996457c658a9474f6d14c3bc924a2cf1c97d",
+          "bundle_id": "bundle--6a1237ca-4d75-413b-90d1-afacde81fed0",
+          "spec_version": "2.0",
+          "attack_collection": {
+            "name": null,
+            "version": null,
+            "modified": null
+          }
+        }
+      },
+      "extraction": {
+        "class_to_stix_type": {
+          "MALWARE": "malware",
+          "GROUP": "intrusion-set"
+        },
+        "alias_fields": {
+          "malware": "x_mitre_aliases",
+          "intrusion-set": "aliases"
+        },
+        "filters": [
+          "type='tool' excluded from the MALWARE gazetteer: ATT&CK keeps malware and tools apart, and the dataset annotates TOOL as a separate class that the project remaps to 'O'. Including them would produce systematic false positives.",
+          "objects with revoked=true excluded",
+          "objects with x_mitre_deprecated=true excluded",
+          "all aliases included besides the canonical name"
+        ]
+      },
+      "collisions": {
+        "policy": "A surface form found in both classes is assigned to the class where it is the canonical name, if that holds for one class only. If it is canonical in both or an alias in both, it is excluded from both gazetteers: without context a matcher cannot disambiguate it, and picking one at random would add a systematic error. The rule uses only information from the source and never looks at the dataset annotations.",
+        "n_keys_in_both": 19,
+        "n_resolved_by_canonical": 4,
+        "n_excluded_ambiguous": 15,
+        "resolved_by_canonical": [
+          {
+            "key": "ixeshe",
+            "surfaces": [
+              "IXESHE",
+              "Ixeshe"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0015"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0005"
+            ],
+            "winner": "MALWARE"
+          },
+          {
+            "key": "keyboy",
+            "surfaces": [
+              "KeyBoy"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0387"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0081"
+            ],
+            "winner": "MALWARE"
+          },
+          {
+            "key": "play",
+            "surfaces": [
+              "Play"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S1162"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G1040"
+            ],
+            "winner": "GROUP"
+          },
+          {
+            "key": "strongpity",
+            "surfaces": [
+              "StrongPity"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0491"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0056"
+            ],
+            "winner": "MALWARE"
+          }
+        ],
+        "excluded_ambiguous": [
+          {
+            "key": "akira",
+            "surfaces": [
+              "Akira"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S1129"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G1024"
+            ],
+            "winner": null
+          },
+          {
+            "key": "anunak",
+            "surfaces": [
+              "Anunak"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0030"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0008"
+            ],
+            "winner": null
+          },
+          {
+            "key": "applejeus",
+            "surfaces": [
+              "AppleJeus"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0584"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G1049"
+            ],
+            "winner": null
+          },
+          {
+            "key": "carbanak",
+            "surfaces": [
+              "Carbanak"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0030"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G0008"
+            ],
+            "winner": null
+          },
+          {
+            "key": "cozybear",
+            "surfaces": [
+              "Cozy Bear",
+              "CozyBear"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0046"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0016"
+            ],
+            "winner": null
+          },
+          {
+            "key": "cozyduke",
+            "surfaces": [
+              "CozyDuke"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0046"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0016"
+            ],
+            "winner": null
+          },
+          {
+            "key": "evilnum",
+            "surfaces": [
+              "EVILNUM",
+              "Evilnum"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0568"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G0120"
+            ],
+            "winner": null
+          },
+          {
+            "key": "machete",
+            "surfaces": [
+              "Machete"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0409"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G0095"
+            ],
+            "winner": null
+          },
+          {
+            "key": "pirpi",
+            "surfaces": [
+              "Pirpi"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0063"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0022"
+            ],
+            "winner": null
+          },
+          {
+            "key": "projectsauron",
+            "surfaces": [
+              "ProjectSauron"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0125"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0041"
+            ],
+            "winner": null
+          },
+          {
+            "key": "rtm",
+            "surfaces": [
+              "RTM"
+            ],
+            "malware_is_canonical": true,
+            "malware_attack_ids": [
+              "S0148"
+            ],
+            "group_is_canonical": true,
+            "group_attack_ids": [
+              "G0048"
+            ],
+            "winner": null
+          },
+          {
+            "key": "sednit",
+            "surfaces": [
+              "Sednit"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0044"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0007"
+            ],
+            "winner": null
+          },
+          {
+            "key": "snake",
+            "surfaces": [
+              "Snake"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0022"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0010"
+            ],
+            "winner": null
+          },
+          {
+            "key": "sofacy",
+            "surfaces": [
+              "Sofacy"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0137"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0007"
+            ],
+            "winner": null
+          },
+          {
+            "key": "whitebear",
+            "surfaces": [
+              "WhiteBear"
+            ],
+            "malware_is_canonical": false,
+            "malware_attack_ids": [
+              "S0168"
+            ],
+            "group_is_canonical": false,
+            "group_attack_ids": [
+              "G0010"
+            ],
+            "winner": null
+          }
+        ]
+      },
+      "counts": {
+        "source_objects": {
+          "MALWARE": 726,
+          "GROUP": 174
+        },
+        "keys_before_collision_resolution": {
+          "MALWARE": 984,
+          "GROUP": 589
+        },
+        "keys_after_collision_resolution": {
+          "MALWARE": 968,
+          "GROUP": 571
+        },
+        "surface_forms_written": {
+          "MALWARE": 973,
+          "GROUP": 572
+        }
+      },
+      "files": {
+        "MALWARE": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/data/gazetteers/malware.txt",
+        "GROUP": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/data/gazetteers/groups.txt",
+        "ambiguous_excluded": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/data/gazetteers/ambiguous_excluded.txt"
+      },
+      "reproducibility": {
+        "note": "ATT&CK is updated continuously: rebuilding the gazetteers from the repository tip at another time gives different dictionaries and therefore different metrics. The command below rebuilds exactly these files. The .txt files are versioned in the repository anyway, which is the definitive freeze.",
+        "rebuild_command": "python -m src.baseline.build_gazetteers --ref ea1adfe1a68ca3dcfe2dd883180b8cf10a988824 --domains enterprise-attack"
+      }
+    }
+  },
+  "environment": {
+    "python_version": "3.11.15",
+    "platform": "Linux-7.2.6-76070206-generic-x86_64-with-glibc2.39",
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "5.5.4",
+    "datasets_version": "4.8.4",
+    "seqeval_version": "1.2.2",
+    "accelerate_version": "1.13.0",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "gpu_vram_total_gb": 7.62,
+    "spacy_version": "3.8.14",
+    "spacy_model": {
+      "name": "en_core_web_lg",
+      "version": "3.8.0",
+      "spacy_version_requirement": ">=3.8.0,<3.9.0",
+      "pipeline_declared": [
+        "tok2vec",
+        "ner"
+      ],
+      "pipeline_active": [
+        "tok2vec",
+        "ner"
+      ]
+    }
+  },
+  "splits_evaluated": [
+    "dev",
+    "test"
+  ],
+  "metrics_document_level": {
+    "dev": {
+      "precision": 0.3299065420560748,
+      "recall": 0.4396014943960149,
+      "f1": 0.37693539775760815,
+      "precision_macro": 0.595841424477803,
+      "recall_macro": 0.470248430020904,
+      "f1_macro": 0.5083982991242509,
+      "support": 803,
+      "per_class": {
+        "MALWARE": {
+          "precision": 0.75,
+          "recall": 0.4766355140186916,
+          "f1": 0.5828571428571429,
+          "support": 214
+        },
+        "GROUP": {
+          "precision": 0.8970588235294118,
+          "recall": 0.6161616161616161,
+          "f1": 0.7305389221556885,
+          "support": 99
+        },
+        "ORG": {
+          "precision": 0.10089020771513353,
+          "recall": 0.26459143968871596,
+          "f1": 0.1460794844253491,
+          "support": 257
+        },
+        "LOC": {
+          "precision": 0.6354166666666666,
+          "recall": 0.5236051502145923,
+          "f1": 0.5741176470588236,
+          "support": 233
+        }
+      }
+    },
+    "test": {
+      "precision": 0.3760504201680672,
+      "recall": 0.44937238493723847,
+      "f1": 0.40945482272207395,
+      "precision_macro": 0.5891730868252865,
+      "recall_macro": 0.4220830103686336,
+      "f1_macro": 0.4414542338314484,
+      "support": 1195,
+      "per_class": {
+        "MALWARE": {
+          "precision": 0.8333333333333334,
+          "recall": 0.6294536817102138,
+          "f1": 0.7171853856562923,
+          "support": 421
+        },
+        "GROUP": {
+          "precision": 0.7209302325581395,
+          "recall": 0.14553990610328638,
+          "f1": 0.2421875,
+          "support": 213
+        },
+        "ORG": {
+          "precision": 0.15274725274725276,
+          "recall": 0.3736559139784946,
+          "f1": 0.2168486739469579,
+          "support": 372
+        },
+        "LOC": {
+          "precision": 0.6496815286624203,
+          "recall": 0.5396825396825397,
+          "f1": 0.5895953757225433,
+          "support": 189
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "dev": {
+      "n_documents": 16,
+      "n_tokens": 54657,
+      "entity_counts": {
+        "MALWARE": {
+          "gold": 214,
+          "pred": 136,
+          "match": 102,
+          "miss": 112,
+          "spurious": 34
+        },
+        "GROUP": {
+          "gold": 99,
+          "pred": 68,
+          "match": 61,
+          "miss": 38,
+          "spurious": 7
+        },
+        "ORG": {
+          "gold": 257,
+          "pred": 674,
+          "match": 68,
+          "miss": 189,
+          "spurious": 606
+        },
+        "LOC": {
+          "gold": 233,
+          "pred": 192,
+          "match": 122,
+          "miss": 111,
+          "spurious": 70
+        }
+      },
+      "spans_by_source": {
+        "spacy": 866,
+        "gazetteer": 204
+      },
+      "spans_by_source_and_label": {
+        "spacy": {
+          "ORG": 674,
+          "LOC": 192
+        },
+        "gazetteer": {
+          "GROUP": 68,
+          "MALWARE": 136
+        }
+      },
+      "spacy_label_inventory": {
+        "ORG": 721,
+        "CARDINAL": 411,
+        "DATE": 256,
+        "PERSON": 223,
+        "GPE": 169,
+        "NORP": 92,
+        "PRODUCT": 72,
+        "WORK_OF_ART": 65,
+        "MONEY": 58,
+        "PERCENT": 51,
+        "ORDINAL": 38,
+        "LOC": 30,
+        "EVENT": 19,
+        "TIME": 12,
+        "FAC": 9,
+        "QUANTITY": 9,
+        "LANGUAGE": 3,
+        "LAW": 3
+      },
+      "conflicts_resolved_for_gazetteer": {
+        "spaCy ORG -> gazetteer MALWARE": 43,
+        "spaCy LOC -> gazetteer MALWARE": 7,
+        "spaCy ORG -> gazetteer GROUP": 4
+      },
+      "gazetteer_coverage": {
+        "MALWARE": {
+          "gold_entities": 214,
+          "surface_in_gazetteer": 102,
+          "surface_in_other_class_list": 0,
+          "coverage_rate": 0.4766,
+          "note": "coverage_rate is the gazetteer's recall ceiling on this class: the share of gold entities whose exact name is in the dictionary. The actual recall cannot exceed it; the gap between the two measures what matching loses (different boundaries, or a surface form absorbed by a longer match)."
+        },
+        "GROUP": {
+          "gold_entities": 99,
+          "surface_in_gazetteer": 61,
+          "surface_in_other_class_list": 0,
+          "coverage_rate": 0.6162,
+          "note": "coverage_rate is the gazetteer's recall ceiling on this class: the share of gold entities whose exact name is in the dictionary. The actual recall cannot exceed it; the gap between the two measures what matching loses (different boundaries, or a surface form absorbed by a longer match)."
+        }
+      },
+      "top_spurious_surfaces": {
+        "MALWARE": [
+          [
+            "page",
+            10
+          ],
+          [
+            "Sodinokibi",
+            5
+          ],
+          [
+            "Avaddon",
+            3
+          ],
+          [
+            "Netwire",
+            3
+          ],
+          [
+            "NetWire",
+            3
+          ],
+          [
+            "anchor",
+            2
+          ],
+          [
+            "NETwIRe",
+            2
+          ],
+          [
+            "ServHelper",
+            2
+          ],
+          [
+            "Cuba",
+            1
+          ],
+          [
+            "Adwind",
+            1
+          ]
+        ],
+        "GROUP": [
+          [
+            "Mercury",
+            1
+          ],
+          [
+            "UNC2452",
+            1
+          ],
+          [
+            "Leviathan",
+            1
+          ],
+          [
+            "ta551",
+            1
+          ],
+          [
+            "APT33",
+            1
+          ],
+          [
+            "Elfin",
+            1
+          ],
+          [
+            "ta505",
+            1
+          ]
+        ],
+        "ORG": [
+          [
+            "REG",
+            22
+          ],
+          [
+            "Intel",
+            19
+          ],
+          [
+            "nd ",
+            19
+          ],
+          [
+            "VSA",
+            15
+          ],
+          [
+            "Microsoft",
+            11
+          ],
+          [
+            "MinVersion",
+            10
+          ],
+          [
+            "ProgramData",
+            9
+          ],
+          [
+            "C & C",
+            8
+          ],
+          [
+            "SystemDrive",
+            8
+          ],
+          [
+            "CPRS",
+            7
+          ]
+        ],
+        "LOC": [
+          [
+            "Kaseya",
+            7
+          ],
+          [
+            "China",
+            5
+          ],
+          [
+            "Artyom",
+            4
+          ],
+          [
+            "States",
+            3
+          ],
+          [
+            "the Eastern Mediterranean Sea",
+            3
+          ],
+          [
+            "the United States",
+            3
+          ],
+          [
+            "DELbbbn7l3bnchd166d2hhhv.bat",
+            3
+          ],
+          [
+            "UK",
+            2
+          ],
+          [
+            "Uyghurs",
+            2
+          ],
+          [
+            "Uyghur",
+            2
+          ]
+        ]
+      },
+      "top_missed_surfaces": {
+        "MALWARE": [
+          [
+            "MirrorBlast",
+            29
+          ],
+          [
+            "NetwireRAT",
+            23
+          ],
+          [
+            "Remcos",
+            19
+          ],
+          [
+            "Raccoon",
+            10
+          ],
+          [
+            "ReflectiveGnome",
+            7
+          ],
+          [
+            "MineBridge RAT",
+            5
+          ],
+          [
+            "Minebridge RAT",
+            4
+          ],
+          [
+            "NetwiredRC",
+            3
+          ],
+          [
+            "Beacon",
+            2
+          ],
+          [
+            "Mimikatz",
+            2
+          ]
+        ],
+        "GROUP": [
+          [
+            "DarkSide",
+            17
+          ],
+          [
+            "TA544",
+            10
+          ],
+          [
+            "TA2722",
+            6
+          ],
+          [
+            "Winnti",
+            1
+          ],
+          [
+            "Lazarus",
+            1
+          ],
+          [
+            "Sandworm",
+            1
+          ],
+          [
+            "APT33 / Elfin",
+            1
+          ],
+          [
+            "Gorgon",
+            1
+          ]
+        ],
+        "ORG": [
+          [
+            "Kaseya",
+            22
+          ],
+          [
+            "Zscaler",
+            21
+          ],
+          [
+            "Intel 471",
+            19
+          ],
+          [
+            "lab52",
+            15
+          ],
+          [
+            "Proofpoint",
+            11
+          ],
+          [
+            "Bureau of Customs",
+            7
+          ],
+          [
+            "Microsoft",
+            5
+          ],
+          [
+            "Philippine government",
+            5
+          ],
+          [
+            "Department of Health",
+            5
+          ],
+          [
+            "POEA",
+            4
+          ]
+        ],
+        "LOC": [
+          [
+            "Turkish",
+            13
+          ],
+          [
+            "Italian",
+            11
+          ],
+          [
+            "hinese ",
+            8
+          ],
+          [
+            "United States",
+            4
+          ],
+          [
+            "Eastern Mediterranean",
+            4
+          ],
+          [
+            "CH",
+            4
+          ],
+          [
+            "Chinese",
+            3
+          ],
+          [
+            "Philippines",
+            3
+          ],
+          [
+            "Philippine",
+            3
+          ],
+          [
+            "Kingdom of Saudi Arabia",
+            3
+          ]
+        ]
+      }
+    },
+    "test": {
+      "n_documents": 34,
+      "n_tokens": 64822,
+      "entity_counts": {
+        "MALWARE": {
+          "gold": 421,
+          "pred": 318,
+          "match": 265,
+          "miss": 156,
+          "spurious": 53
+        },
+        "GROUP": {
+          "gold": 213,
+          "pred": 43,
+          "match": 31,
+          "miss": 182,
+          "spurious": 12
+        },
+        "ORG": {
+          "gold": 372,
+          "pred": 910,
+          "match": 139,
+          "miss": 233,
+          "spurious": 771
+        },
+        "LOC": {
+          "gold": 189,
+          "pred": 157,
+          "match": 102,
+          "miss": 87,
+          "spurious": 55
+        }
+      },
+      "spans_by_source": {
+        "gazetteer": 361,
+        "spacy": 1067
+      },
+      "spans_by_source_and_label": {
+        "gazetteer": {
+          "MALWARE": 318,
+          "GROUP": 43
+        },
+        "spacy": {
+          "ORG": 910,
+          "LOC": 157
+        }
+      },
+      "spacy_label_inventory": {
+        "ORG": 1056,
+        "CARDINAL": 855,
+        "DATE": 559,
+        "PERSON": 292,
+        "PRODUCT": 137,
+        "GPE": 137,
+        "MONEY": 114,
+        "NORP": 110,
+        "ORDINAL": 96,
+        "PERCENT": 62,
+        "WORK_OF_ART": 59,
+        "LOC": 21,
+        "FAC": 13,
+        "LAW": 11,
+        "EVENT": 9,
+        "TIME": 7,
+        "LANGUAGE": 7,
+        "QUANTITY": 3
+      },
+      "conflicts_resolved_for_gazetteer": {
+        "spaCy ORG -> gazetteer MALWARE": 138,
+        "spaCy ORG -> gazetteer GROUP": 8,
+        "spaCy LOC -> gazetteer GROUP": 1
+      },
+      "gazetteer_coverage": {
+        "MALWARE": {
+          "gold_entities": 421,
+          "surface_in_gazetteer": 265,
+          "surface_in_other_class_list": 0,
+          "coverage_rate": 0.6295,
+          "note": "coverage_rate is the gazetteer's recall ceiling on this class: the share of gold entities whose exact name is in the dictionary. The actual recall cannot exceed it; the gap between the two measures what matching loses (different boundaries, or a surface form absorbed by a longer match)."
+        },
+        "GROUP": {
+          "gold_entities": 213,
+          "surface_in_gazetteer": 31,
+          "surface_in_other_class_list": 0,
+          "coverage_rate": 0.1455,
+          "note": "coverage_rate is the gazetteer's recall ceiling on this class: the share of gold entities whose exact name is in the dictionary. The actual recall cannot exceed it; the gap between the two measures what matching loses (different boundaries, or a surface form absorbed by a longer match)."
+        }
+      },
+      "top_spurious_surfaces": {
+        "MALWARE": [
+          [
+            "page",
+            20
+          ],
+          [
+            "Cobalt Strike",
+            10
+          ],
+          [
+            "Babuk",
+            8
+          ],
+          [
+            "Remote CMD",
+            3
+          ],
+          [
+            "Trickbot",
+            2
+          ],
+          [
+            "photo",
+            2
+          ],
+          [
+            "havoc",
+            2
+          ],
+          [
+            "SquirrelWaffle",
+            2
+          ],
+          [
+            "Umbreon",
+            1
+          ],
+          [
+            "web C2",
+            1
+          ]
+        ],
+        "GROUP": [
+          [
+            "play",
+            4
+          ],
+          [
+            "CloudAtlas",
+            3
+          ],
+          [
+            "apt28",
+            3
+          ],
+          [
+            "Shathak",
+            1
+          ],
+          [
+            "TA551",
+            1
+          ]
+        ],
+        "ORG": [
+          [
+            "Intel",
+            32
+          ],
+          [
+            "DoH",
+            24
+          ],
+          [
+            "DNS",
+            24
+          ],
+          [
+            "Microsoft",
+            19
+          ],
+          [
+            "MFA",
+            19
+          ],
+          [
+            "DanaBot",
+            18
+          ],
+          [
+            "MitM",
+            14
+          ],
+          [
+            "IP",
+            13
+          ],
+          [
+            "BazarLoader",
+            11
+          ],
+          [
+            "OAuth",
+            11
+          ]
+        ],
+        "LOC": [
+          [
+            "U.S",
+            8
+          ],
+          [
+            "C2C",
+            7
+          ],
+          [
+            "US",
+            6
+          ],
+          [
+            "the United States",
+            4
+          ],
+          [
+            "name-and-shame",
+            3
+          ],
+          [
+            "the Zscaler Cloud Sandbox",
+            2
+          ],
+          [
+            "tokyo",
+            2
+          ],
+          [
+            "GB",
+            2
+          ],
+          [
+            "Proofpoint",
+            2
+          ],
+          [
+            "Orange",
+            2
+          ]
+        ]
+      },
+      "top_missed_surfaces": {
+        "MALWARE": [
+          [
+            "TinyNuke",
+            45
+          ],
+          [
+            "AtomSilo",
+            17
+          ],
+          [
+            "BazarLoader",
+            15
+          ],
+          [
+            "TokyoX",
+            11
+          ],
+          [
+            "Cobalt Strike beacon",
+            10
+          ],
+          [
+            "Origin Logger",
+            10
+          ],
+          [
+            "OwlProxy",
+            9
+          ],
+          [
+            "GandCrab",
+            7
+          ],
+          [
+            "Babuk ransomware",
+            3
+          ],
+          [
+            "Zeus",
+            2
+          ]
+        ],
+        "GROUP": [
+          [
+            "E.K.P",
+            53
+          ],
+          [
+            "TA406",
+            18
+          ],
+          [
+            "CloudFall",
+            17
+          ],
+          [
+            "TA575",
+            15
+          ],
+          [
+            "Groove",
+            14
+          ],
+          [
+            "ShinyHunters",
+            10
+          ],
+          [
+            "Groove gang",
+            10
+          ],
+          [
+            "BlackMatter",
+            10
+          ],
+          [
+            "ReconHellcat",
+            6
+          ],
+          [
+            "DarkSide",
+            5
+          ]
+        ],
+        "ORG": [
+          [
+            "lab52",
+            96
+          ],
+          [
+            "Intel 471",
+            32
+          ],
+          [
+            "Zscaler",
+            17
+          ],
+          [
+            "Proofpoint",
+            14
+          ],
+          [
+            "Microsoft",
+            9
+          ],
+          [
+            "Lab52",
+            9
+          ],
+          [
+            "GitHub",
+            7
+          ],
+          [
+            "Google",
+            4
+          ],
+          [
+            "MS",
+            3
+          ],
+          [
+            "S2Grupo",
+            3
+          ]
+        ],
+        "LOC": [
+          [
+            "Russian",
+            17
+          ],
+          [
+            "French",
+            14
+          ],
+          [
+            "Nigerian",
+            8
+          ],
+          [
+            "German",
+            5
+          ],
+          [
+            "Spanish",
+            4
+          ],
+          [
+            "United States",
+            4
+          ],
+          [
+            "U.S .",
+            4
+          ],
+          [
+            "Arabic",
+            2
+          ],
+          [
+            "British",
+            2
+          ],
+          [
+            "Polish",
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "context_dev_transformers": [
+    {
+      "label": "roberta-base",
+      "source": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-consegna/outputs/aggregated/roberta_dev.json",
+      "n_runs": 5,
+      "f1_micro": {
+        "n": 5,
+        "mean": 0.6989276638043849,
+        "std": 0.017911323050651247,
+        "min": 0.6710526315789475,
+        "max": 0.7160178685386089,
+        "per_seed": {
+          "42": 0.7160178685386089,
+          "123": 0.6710526315789475,
+          "456": 0.6920103092783505,
+          "789": 0.7055837563451777,
+          "1024": 0.7099737532808398
+        }
+      },
+      "f1_macro": {
+        "n": 5,
+        "mean": 0.7133697441654047,
+        "std": 0.01854643203960491,
+        "min": 0.6829858966628226,
+        "max": 0.7267075138395305,
+        "per_seed": {
+          "42": 0.7243199244707592,
+          "123": 0.6829858966628226,
+          "456": 0.7081617906554682,
+          "789": 0.7246735951984424,
+          "1024": 0.7267075138395305
+        }
+      },
+      "per_class_f1": {
+        "MALWARE": {
+          "n": 5,
+          "mean": 0.5751317139880918,
+          "std": 0.07502413174037628,
+          "min": 0.4567307692307692,
+          "max": 0.6363636363636364,
+          "per_seed": {
+            "42": 0.634920634920635,
+            "123": 0.4567307692307692,
+            "456": 0.5496535796766744,
+            "789": 0.6363636363636364,
+            "1024": 0.5979899497487438
+          }
+        },
+        "GROUP": {
+          "n": 5,
+          "mean": 0.8074213394098851,
+          "std": 0.0317787415140085,
+          "min": 0.7731958762886598,
+          "max": 0.84375,
+          "per_seed": {
+            "42": 0.7731958762886598,
+            "123": 0.7772020725388601,
+            "456": 0.8105263157894737,
+            "789": 0.8324324324324325,
+            "1024": 0.84375
+          }
+        },
+        "ORG": {
+          "n": 5,
+          "mean": 0.684671859858789,
+          "std": 0.0216945032779592,
+          "min": 0.6523605150214593,
+          "max": 0.7092783505154638,
+          "per_seed": {
+            "42": 0.6981519507186857,
+            "123": 0.7092783505154638,
+            "456": 0.6859504132231405,
+            "789": 0.6523605150214593,
+            "1024": 0.677618069815195
+          }
+        },
+        "LOC": {
+          "n": 5,
+          "mean": 0.7862540634048527,
+          "std": 0.0051550613741141085,
+          "min": 0.7775377969762419,
+          "max": 0.7910112359550562,
+          "per_seed": {
+            "42": 0.7910112359550562,
+            "123": 0.7887323943661972,
+            "456": 0.7865168539325843,
+            "789": 0.7775377969762419,
+            "1024": 0.7874720357941833
+          }
+        }
+      }
+    },
+    {
+      "label": "ehsanaghaei/SecureBERT",
+      "source": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp-consegna/outputs/aggregated/securebert_dev.json",
+      "n_runs": 5,
+      "f1_micro": {
+        "n": 5,
+        "mean": 0.6470437104496118,
+        "std": 0.02171450755044081,
+        "min": 0.6243127672571777,
+        "max": 0.6769610870907967,
+        "per_seed": {
+          "42": 0.6769610870907967,
+          "123": 0.6621032980709396,
+          "456": 0.6243127672571777,
+          "789": 0.6361445783132531,
+          "1024": 0.6356968215158925
+        }
+      },
+      "f1_macro": {
+        "n": 5,
+        "mean": 0.672533679314435,
+        "std": 0.018382723143091504,
+        "min": 0.6529076135827027,
+        "max": 0.6994200873905176,
+        "per_seed": {
+          "42": 0.6994200873905176,
+          "123": 0.682241557148535,
+          "456": 0.6529076135827027,
+          "789": 0.6656978266729849,
+          "1024": 0.6624013117774347
+        }
+      },
+      "per_class_f1": {
+        "MALWARE": {
+          "n": 5,
+          "mean": 0.6269162847893461,
+          "std": 0.025061871896950184,
+          "min": 0.5978947368421053,
+          "max": 0.6651480637813212,
+          "per_seed": {
+            "42": 0.6651480637813212,
+            "123": 0.6171171171171171,
+            "456": 0.6197183098591549,
+            "789": 0.5978947368421053,
+            "1024": 0.6347031963470319
+          }
+        },
+        "GROUP": {
+          "n": 5,
+          "mean": 0.8154964755920432,
+          "std": 0.012586644071231445,
+          "min": 0.8,
+          "max": 0.8306010928961748,
+          "per_seed": {
+            "42": 0.8258706467661691,
+            "123": 0.8,
+            "456": 0.8085106382978724,
+            "789": 0.8306010928961748,
+            "1024": 0.8125
+          }
+        },
+        "ORG": {
+          "n": 5,
+          "mean": 0.6076778722670197,
+          "std": 0.066734571950354,
+          "min": 0.5386138613861386,
+          "max": 0.6797385620915033,
+          "per_seed": {
+            "42": 0.6797385620915033,
+            "123": 0.6781857451403889,
+            "456": 0.5386138613861386,
+            "789": 0.5803757828810021,
+            "1024": 0.5614754098360656
+          }
+        },
+        "LOC": {
+          "n": 5,
+          "mean": 0.6400440846093309,
+          "std": 0.010352381551792111,
+          "min": 0.6269230769230769,
+          "max": 0.6539196940726577,
+          "per_seed": {
+            "42": 0.6269230769230769,
+            "123": 0.6336633663366337,
+            "456": 0.6447876447876448,
+            "789": 0.6539196940726577,
+            "1024": 0.640926640926641
+          }
+        }
+      }
+    }
+  ],
+  "mapping_evidence": {
+    "generated_at": "2026-10-25T16:58:26.422020",
+    "script": "src.baseline.analyze_spacy_mapping",
+    "purpose": "Empirical check of the ORG->ORG and GPE+LOC->LOC mapping used by the baseline. Measured on train and dev; the test set is not used for this choice.",
+    "splits": [
+      "train",
+      "dev"
+    ],
+    "documents_analyzed": 86,
+    "spacy_model": {
+      "name": "en_core_web_lg",
+      "version": "3.8.0",
+      "spacy_version_requirement": ">=3.8.0,<3.9.0",
+      "pipeline_declared": [
+        "tok2vec",
+        "ner"
+      ],
+      "pipeline_active": [
+        "tok2vec",
+        "ner"
+      ]
+    },
+    "spacy_label_map": {
+      "ORG": "ORG",
+      "GPE": "LOC",
+      "LOC": "LOC"
+    },
+    "gold_to_spacy": {
+      "MALWARE": {
+        "n_gold": 1248,
+        "exact": {
+          "ORG": 304,
+          "NORP": 9,
+          "PERSON": 218,
+          "GPE": 22,
+          "LOC": 5,
+          "PRODUCT": 40,
+          "FAC": 8,
+          "WORK_OF_ART": 11,
+          "ORDINAL": 5,
+          "EVENT": 1
+        },
+        "partial": {
+          "PERSON": 35,
+          "MONEY": 6,
+          "FAC": 6,
+          "ORG": 59,
+          "NORP": 1,
+          "WORK_OF_ART": 10,
+          "PRODUCT": 30,
+          "GPE": 1,
+          "CARDINAL": 1
+        },
+        "none": 476
+      },
+      "GROUP": {
+        "n_gold": 500,
+        "exact": {
+          "ORG": 147,
+          "PERSON": 69,
+          "PRODUCT": 6,
+          "WORK_OF_ART": 14,
+          "FAC": 2,
+          "LOC": 1,
+          "NORP": 3,
+          "GPE": 1
+        },
+        "partial": {
+          "ORG": 34,
+          "PERSON": 1,
+          "MONEY": 6,
+          "CARDINAL": 7,
+          "DATE": 1,
+          "WORK_OF_ART": 1,
+          "PRODUCT": 1
+        },
+        "none": 206
+      },
+      "ORG": {
+        "n_gold": 1185,
+        "exact": {
+          "ORG": 492,
+          "PERSON": 27,
+          "PRODUCT": 5,
+          "GPE": 12,
+          "LOC": 2,
+          "NORP": 1,
+          "WORK_OF_ART": 1
+        },
+        "partial": {
+          "ORG": 251,
+          "PRODUCT": 8,
+          "WORK_OF_ART": 10,
+          "NORP": 48,
+          "PERSON": 22,
+          "MONEY": 13,
+          "EVENT": 2,
+          "GPE": 20,
+          "FAC": 3
+        },
+        "none": 268
+      },
+      "LOC": {
+        "n_gold": 965,
+        "exact": {
+          "NORP": 190,
+          "GPE": 476,
+          "LANGUAGE": 7,
+          "LOC": 44,
+          "PERSON": 7,
+          "ORG": 8,
+          "PRODUCT": 1,
+          "WORK_OF_ART": 1,
+          "CARDINAL": 1
+        },
+        "partial": {
+          "NORP": 3,
+          "LOC": 45,
+          "ORG": 41,
+          "GPE": 63,
+          "FAC": 2,
+          "MONEY": 2,
+          "WORK_OF_ART": 2,
+          "PERSON": 2,
+          "DATE": 1,
+          "EVENT": 2
+        },
+        "none": 67
+      }
+    },
+    "spacy_to_gold": {
+      "DATE": {
+        "n_spans": 1486,
+        "exact": {},
+        "partial": {
+          "GROUP": 1,
+          "LOC": 1
+        },
+        "none": 1484
+      },
+      "CARDINAL": {
+        "n_spans": 2370,
+        "exact": {
+          "LOC": 1
+        },
+        "partial": {
+          "GROUP": 7,
+          "ORG": 3,
+          "MALWARE": 1
+        },
+        "none": 2358
+      },
+      "ORG": {
+        "n_spans": 3264,
+        "exact": {
+          "ORG": 492,
+          "MALWARE": 304,
+          "GROUP": 147,
+          "LOC": 8
+        },
+        "partial": {
+          "ORG": 255,
+          "GROUP": 33,
+          "LOC": 31,
+          "MALWARE": 48
+        },
+        "none": 1946
+      },
+      "NORP": {
+        "n_spans": 363,
+        "exact": {
+          "LOC": 190,
+          "MALWARE": 9,
+          "GROUP": 3,
+          "ORG": 1
+        },
+        "partial": {
+          "LOC": 3,
+          "ORG": 49,
+          "MALWARE": 1
+        },
+        "none": 107
+      },
+      "LOC": {
+        "n_spans": 123,
+        "exact": {
+          "MALWARE": 5,
+          "LOC": 44,
+          "GROUP": 1,
+          "ORG": 2
+        },
+        "partial": {
+          "LOC": 45
+        },
+        "none": 26
+      },
+      "GPE": {
+        "n_spans": 737,
+        "exact": {
+          "LOC": 476,
+          "MALWARE": 22,
+          "ORG": 12,
+          "GROUP": 1
+        },
+        "partial": {
+          "ORG": 29,
+          "LOC": 61,
+          "MALWARE": 1
+        },
+        "none": 135
+      },
+      "WORK_OF_ART": {
+        "n_spans": 202,
+        "exact": {
+          "GROUP": 14,
+          "MALWARE": 11,
+          "ORG": 1,
+          "LOC": 1
+        },
+        "partial": {
+          "ORG": 10,
+          "MALWARE": 10,
+          "LOC": 1,
+          "GROUP": 1
+        },
+        "none": 153
+      },
+      "MONEY": {
+        "n_spans": 260,
+        "exact": {},
+        "partial": {
+          "ORG": 13,
+          "MALWARE": 6,
+          "GROUP": 6,
+          "LOC": 2
+        },
+        "none": 233
+      },
+      "ORDINAL": {
+        "n_spans": 196,
+        "exact": {
+          "MALWARE": 5
+        },
+        "partial": {},
+        "none": 191
+      },
+      "PRODUCT": {
+        "n_spans": 439,
+        "exact": {
+          "MALWARE": 40,
+          "ORG": 5,
+          "GROUP": 6,
+          "LOC": 1
+        },
+        "partial": {
+          "ORG": 8,
+          "MALWARE": 28,
+          "GROUP": 1
+        },
+        "none": 350
+      },
+      "PERSON": {
+        "n_spans": 973,
+        "exact": {
+          "MALWARE": 218,
+          "ORG": 27,
+          "LOC": 7,
+          "GROUP": 69
+        },
+        "partial": {
+          "MALWARE": 32,
+          "GROUP": 1,
+          "ORG": 21,
+          "LOC": 2
+        },
+        "none": 596
+      },
+      "PERCENT": {
+        "n_spans": 193,
+        "exact": {},
+        "partial": {},
+        "none": 193
+      },
+      "QUANTITY": {
+        "n_spans": 29,
+        "exact": {},
+        "partial": {},
+        "none": 29
+      },
+      "LANGUAGE": {
+        "n_spans": 15,
+        "exact": {
+          "LOC": 7
+        },
+        "partial": {},
+        "none": 8
+      },
+      "FAC": {
+        "n_spans": 48,
+        "exact": {
+          "MALWARE": 8,
+          "GROUP": 2
+        },
+        "partial": {
+          "MALWARE": 4,
+          "LOC": 2,
+          "ORG": 3
+        },
+        "none": 29
+      },
+      "TIME": {
+        "n_spans": 33,
+        "exact": {},
+        "partial": {},
+        "none": 33
+      },
+      "EVENT": {
+        "n_spans": 45,
+        "exact": {
+          "MALWARE": 1
+        },
+        "partial": {
+          "ORG": 2,
+          "LOC": 2
+        },
+        "none": 40
+      },
+      "LAW": {
+        "n_spans": 16,
+        "exact": {},
+        "partial": {
+          "ORG": 1
+        },
+        "none": 15
+      }
+    },
+    "mapping_recall_ceiling": {
+      "MALWARE": {
+        "n_gold": 1248,
+        "exact_match_with_mapped_label": 0,
+        "rate": 0.0,
+        "top_spacy_labels_exact": [
+          [
+            "ORG",
+            304
+          ],
+          [
+            "PERSON",
+            218
+          ],
+          [
+            "PRODUCT",
+            40
+          ],
+          [
+            "GPE",
+            22
+          ],
+          [
+            "WORK_OF_ART",
+            11
+          ]
+        ]
+      },
+      "GROUP": {
+        "n_gold": 500,
+        "exact_match_with_mapped_label": 0,
+        "rate": 0.0,
+        "top_spacy_labels_exact": [
+          [
+            "ORG",
+            147
+          ],
+          [
+            "PERSON",
+            69
+          ],
+          [
+            "WORK_OF_ART",
+            14
+          ],
+          [
+            "PRODUCT",
+            6
+          ],
+          [
+            "NORP",
+            3
+          ]
+        ]
+      },
+      "ORG": {
+        "n_gold": 1185,
+        "exact_match_with_mapped_label": 492,
+        "rate": 0.4152,
+        "top_spacy_labels_exact": [
+          [
+            "ORG",
+            492
+          ],
+          [
+            "PERSON",
+            27
+          ],
+          [
+            "GPE",
+            12
+          ],
+          [
+            "PRODUCT",
+            5
+          ],
+          [
+            "LOC",
+            2
+          ]
+        ]
+      },
+      "LOC": {
+        "n_gold": 965,
+        "exact_match_with_mapped_label": 520,
+        "rate": 0.5389,
+        "top_spacy_labels_exact": [
+          [
+            "GPE",
+            476
+          ],
+          [
+            "NORP",
+            190
+          ],
+          [
+            "LOC",
+            44
+          ],
+          [
+            "ORG",
+            8
+          ],
+          [
+            "LANGUAGE",
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "test_set_policy": "The test set is evaluated in this run. This does not break its freeze: the baseline has no parameters, checkpoints or thresholds that the test set could influence, and its design choices (mapping, conflicts, dictionaries) were made on train and dev or come from a source outside the dataset."
+}

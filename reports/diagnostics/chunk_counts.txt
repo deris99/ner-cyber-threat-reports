@@ -1,0 +1,28 @@
+
+=== roberta-base ===
+  dataset: outputs/processed/roberta-base
+
+  split   #doc  #chunk  chunk/doc  len min  len med  len max  checks    
+  --------------------------------------------------------------------------
+  train     70     548        7.8      131      512      512  OK        
+  dev       16     523       32.7      146      512      512  OK        
+  test      34     237        7.0      137      512      512  OK        
+
+=== ehsanaghaei/SecureBERT ===
+  dataset: outputs/processed/ehsanaghaei__SecureBERT
+
+  split   #doc  #chunk  chunk/doc  len min  len med  len max  checks    
+  --------------------------------------------------------------------------
+  train     70     552        7.9      135      512      512  OK        
+  dev       16     523       32.7      139      512      512  OK        
+  test      34     240        7.1      134      512      512  OK        
+
+=== Chunk count comparison (reference: roberta-base) ===
+
+  split            roberta-base             SecureBERT      delta
+  ---------------------------------------------------------------
+  train                     548                    552     +0.73%
+  dev                       523                    523     +0.00%
+  test                      237                    240     +1.27%
+
+VERDICT: all checks passed. The datasets on disk match the loader's gold labels and are ready for training.

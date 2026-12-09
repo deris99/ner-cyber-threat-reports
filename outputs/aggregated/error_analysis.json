@@ -1,0 +1,3569 @@
+{
+  "created_at": "2026-10-25T16:58:44.162494",
+  "environment": {
+    "python_version": "3.11.15",
+    "platform": "Linux-7.2.6-76070206-generic-x86_64-with-glibc2.39",
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "5.5.4",
+    "datasets_version": "4.8.4",
+    "seqeval_version": "1.2.2",
+    "accelerate_version": "1.13.0",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "gpu_vram_total_gb": 7.62
+  },
+  "config": {
+    "n_examples": 8,
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "context": "host sentence + 1 sentence before/after (bounds approximated on punctuation)"
+  },
+  "models": {
+    "RoBERTa-base": {
+      "seed": 1024,
+      "predictions_path": "outputs/predictions/roberta_seed1024_test.json"
+    },
+    "SecureBERT": {
+      "seed": 42,
+      "predictions_path": "outputs/predictions/securebert_seed42_test.json"
+    }
+  },
+  "examples_by_category": {
+    "RoBERTa-base": {
+      "type": [
+        {
+          "document_id": 3,
+          "gold_span": [
+            0,
+            0
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "TokyoX",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "TokyoX",
+          "context": "⟨GROUP: ⟦MALWARE: TokyoX⟧⟩: DLL side-loading an unknown artifact (Part 2) January 12, 2022 As we mentioned in [the previous post] (https: / / lab52.",
+          "diagnostic": "type: exact span, gold MALWARE predicted GROUP"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            79,
+            79
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "TokyoX",
+          "pred_span": [
+            79,
+            79
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "TokyoX",
+          "context": "lacking further information, we have not been able to identify it as a known threat. Thus, for the moment, we will keep referring to it as ⟨GROUP: ⟦MALWARE: TokyoX⟧⟩. This threat can only be found in memory, since it is encrypted on disk and its loading is performed as described in the previous post.",
+          "diagnostic": "type: exact span, gold MALWARE predicted GROUP"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            0,
+            0
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "CloudFall",
+          "context": "⟨MALWARE: ⟦GROUP: CloudFall⟧⟩ Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and Eastern Europe September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            143,
+            143
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": [
+            143,
+            143
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "CloudFall",
+          "context": "In the remainder of this blog, we'll share the technical details of the attack as well as threat attribution. We have named this threat actor ⟨MALWARE: ⟦GROUP: CloudFall⟧⟩ based on the network infrastructure used by them. There is also a strong overlap between this threat actor and the CloudAtlas APT group.",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            605,
+            605
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudAtlas",
+          "pred_span": [
+            605,
+            605
+          ],
+          "pred_type": "ORG",
+          "pred_text": "CloudAtlas",
+          "context": "CloudAtlas APT has targeted users in Central Asia and Eastern Europe in the past with documents sent in spear-phishing emails and downloaded remote templates. ⟨ORG: ⟦GROUP: CloudAtlas⟧⟩ has also abused legitimate cloud-based services, such as CloudMe, in the past and used domain names that spoof legitimate Microsoft services. The tactics, techniques, and",
+          "diagnostic": "type: exact span, gold GROUP predicted ORG"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            7,
+            7
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            7,
+            7
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "Here's how to guard your enterprise against ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ Aug 23, 2021 There is a group in the cybercriminal underground that is trying to collect troves of enterprise data the same way that millions of gamers collect Pokémon",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            53,
+            53
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            53,
+            53
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "to collect troves of enterprise data the same way that millions of gamers collect Pokémon. Since surfacing in April 2020, the group — which refers to itself as ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ — has been behind some of the most notable data breaches that have been made public. Those include breaches of [Microsoft ’ s GitHub account] (https",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            239,
+            239
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            239,
+            239
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "identifiable information that it took from telecom giant AT & T. With figures estimating the average data breach this year is approximately $4.4 million, we can estimate that ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ has cost companies tens of millions of dollars in damages this year. Primarily operating on Raid Forums, the collective ’ s moniker and motivation can partly be derived",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        }
+      ],
+      "boundary": [
+        {
+          "document_id": 0,
+          "gold_span": [
+            1235,
+            1236
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot.",
+          "pred_span": [
+            1235,
+            1235
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "Finally, the file is renamed from application1 \\ _ form.pdf to support.exe and executed. Here, support.exe is ⟨MALWARE: ⟦MALWARE: Trickbot⟩ .⟧!",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 0,
+          "gold_span": [
+            1948,
+            1949
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot |",
+          "pred_span": [
+            1948,
+            1948
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "/ dll / assistant.php blomsterhuset-villaflora.dk / assistant.php d15k2d11r6t6rl.cloudfront.net / public / users / beefree * * C & C: * * | Domain | Payload | | jolantagraban.pl | ⟨MALWARE: ⟦MALWARE: Trickbot⟩ |⟧ | glareestradad.com | BazarLoader | | francopublicg.com | BazarLoader |",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1568,
+            1568
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Lab52",
+          "pred_span": [
+            1568,
+            1569
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Lab52 ’",
+          "context": "| 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc | Dll | | 3493331e8f6151a37a48d11243e0fa32e756e8ca78a454912630865b48a43693 | TokyoX ciphered | | 6370aa86e4bd2079913553bf34a5fe983b54d4907d168b278d6fe3caaf278d13 | Zip File | | 31.192.107 [.] 187: 443 | C2 | Customers with ⟨ORG: ⟦ORG: Lab52⟧ ’⟩ s APT intelligence private feed service already have more tools and means of detection for this campaign. In case of having threat hunting service or being client of",
+          "diagnostic": "boundary: adds 1 word(s) on the right"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1615,
+            1615
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Lab52",
+          "pred_span": [
+            1615,
+            1616
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Lab52 ’",
+          "context": "In case of having threat hunting service or being client of S2Grupo CERT, this intelligence has already been applied. If you need more information about ⟨ORG: ⟦ORG: Lab52⟧ ’⟩ s private APT intelligence feed service, you can contact us through the [following link] (https: / / lab52. io / contact)",
+          "diagnostic": "boundary: adds 1 word(s) on the right"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            165,
+            166
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudAtlas APT",
+          "pred_span": [
+            165,
+            165
+          ],
+          "pred_type": "ORG",
+          "pred_text": "CloudAtlas",
+          "context": "We have named this threat actor CloudFall based on the network infrastructure used by them. There is also a strong overlap between this threat actor and the ⟨ORG: ⟦GROUP: CloudAtlas⟩ APT⟧ group. We will explain this in more detail in the threat attribution section of the blog.",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            575,
+            576
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudAtlas APT",
+          "pred_span": [
+            575,
+            575
+          ],
+          "pred_type": "ORG",
+          "pred_text": "CloudAtlas",
+          "context": "in the eastern part of the world. By combining all of the above observations, we can say with a moderate confidence level that there is an overlap with ⟨ORG: ⟦GROUP: CloudAtlas⟩ APT⟧ threat actor. CloudAtlas APT has targeted users in Central Asia and Eastern Europe in the past with documents sent in spear-phishing emails and downloaded remote templates.",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            580,
+            581
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudAtlas APT",
+          "pred_span": [
+            580,
+            580
+          ],
+          "pred_type": "ORG",
+          "pred_text": "CloudAtlas",
+          "context": "By combining all of the above observations, we can say with a moderate confidence level that there is an overlap with CloudAtlas APT threat actor. ⟨ORG: ⟦GROUP: CloudAtlas⟩ APT⟧ has targeted users in Central Asia and Eastern Europe in the past with documents sent in spear-phishing emails and downloaded remote templates. CloudAtlas has also abused legitimate cloud-based services",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            723,
+            727
+          ],
+          "gold_type": "ORG",
+          "gold_text": "German Federal Foreign Office.",
+          "pred_span": [
+            723,
+            726
+          ],
+          "pred_type": "ORG",
+          "pred_text": "German Federal Foreign Office",
+          "context": "completed in the MS Office Word application. For the document with MD5 hash: 4cf8b660a79fc1b7cc4ea6422a02347d, seen in Figure 1, the cover image is the logo of the ⟨ORG: ⟦ORG: German Federal Foreign Office⟩ .⟧!",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        }
+      ],
+      "missed": [
+        {
+          "document_id": 2,
+          "gold_span": [
+            580,
+            580
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "KPOT",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "anti-malware products. In October 2020, a known account on a well-known cybercrime forum linked to the REvil ransomware gang placed a bid for the source code to the ⟦MALWARE: KPOT⟧ info stealer. While Intel 471 cannot definitively say that the code was awarded to the account, it was the only bid placed and the auction was closed shortly",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1378,
+            1378
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "PlugX",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "fact of removing the MZ characters from the beginning of the binary and replacing them with another string. This last characteristic is very common in APT groups that use ⟦MALWARE: PlugX⟧ as the main threat, where instead of using “ tokyo ” to replace MZ, they usually add “ plug ” at the beginning, which has motivated the",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1425,
+            1425
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "PlugX",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "they usually add “ plug ” at the beginning, which has motivated the name of the threat. All of this explains [the attribution of this hash to ⟦MALWARE: PlugX⟧] (https: / / www.virustotal.com / gui / file / 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc / detection) by some antivirus engines, although as it has been observed in the post",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1471,
+            1471
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "plugx",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": ") by some antivirus engines, although as it has been observed in the post, it is a somewhat smaller threat, which is not developed in Delphi as ⟦MALWARE: plugx⟧ and that keeps a greater resemblance to HttpBrowser in terms of capabilities. However, HttpBrowser does not share code or style of command codes with this sample, so",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            53,
+            54
+          ],
+          "gold_type": "LOC",
+          "gold_text": "Eastern Europe",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": ", Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word to target users in Central Asia and ⟦LOC: Eastern Europe⟧. Based on the social engineering lures used in the decoy content, we conclude with a moderate confidence level that the targets of this campaign were scientists and researchers",
+          "diagnostic": "missed: gold LOC with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            753,
+            753
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "! [Figure 1] (/ cdn-cgi / image / format = auto / sites / default / files / images / blogs / ⟦GROUP: CloudFall⟧ / Picture% 201. png) * Figure 1: Cover image displayed in Stage - 1 document * All the cover images of the remaining documents are shared in Appendix I.",
+          "diagnostic": "missed: gold GROUP with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            843,
+            843
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "! [Figure 2] (/ cdn-cgi / image / format = auto / sites / default / files / images / blogs / ⟦GROUP: CloudFall⟧ / Picture% 202. png) * Figure 2: Text present inside the document behind the cover image * The text displayed contains information about the International Conference",
+          "diagnostic": "missed: gold GROUP with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            1063,
+            1063
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "* Variant #1 * *! [Figure 3] (/ cdn-cgi / image / format = auto / sites / default / files / images / blogs / ⟦GROUP: CloudFall⟧ / Picture% 203. jpg) * Figure 3: Attack-chain of first variant * # # # * * Technical analysis * * In this section, we",
+          "diagnostic": "missed: gold GROUP with no overlapping prediction"
+        }
+      ],
+      "spurious": [
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            192,
+            192
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "LNK",
+          "context": "* * Key Points: * * 1. Script and ⟨MALWARE: LNK⟩ files added evasion techniques to leverage Malware threats. 2.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            998,
+            998
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "LNK",
+          "context": "4b-Fre1xpoiUtL5H7m2v9LodTMT6rUlxJk47Vzj5Qr8937mmYNZcpAFhc3eSE7G4 = s0) * * * * Fig8: Zscaler Cloud Sandbox detection of Javascript Downloader * * * Trickbot spreading through LNK files * * Windows LNK (⟨MALWARE: LNK⟩) extensions are usually seen by users as shortcuts, and we have frequently observed cybercriminals using LNK files to download malicious files such as Trickbot. Trickbot hides the",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1132,
+            1132
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "LNK",
+          "context": "[Final LNK] (https: / / lh5. googleusercontent.com / 4kBHshm7MehqLjYwXNYH0ZgKdBB7cL9opZy_rDH_VnGSZFe9ZFaP1YlMa3oHUgF0HgAyEyblS5inBGyXMoiQiNQzrKX6NQf8yU7H0uFkd06oIoBs6WGyScV0QYt6WxjkqSV7x8Lp = s0) * Fig9: Code embedded in the properties section of ⟨MALWARE: LNK⟩ * *! [] (https: / / lh4.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1161,
+            1161
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "LNK",
+          "context": "googleusercontent.com / vOdC1AvGcwl5R0yWgxF0P2fs822HQa2DpWSq9WSuP6GKMvrefyf2Y5KgAAPL5ADyrIeNBYGnY8IJpn38vtffaafRHoydCCxlm_o0FFihhsDamJ3E7fttitbQmd2pitL2tYvt3kg1 = s0) * * * Downloading Trickbot: * * 1. ⟨MALWARE: LNK⟩ downloads the file from 45.148.121.227 / images / readytunes.png using a silent argument so that the user is not able to see any error message or progress action. 2.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1267,
+            1267
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "LNK",
+          "context": "[Lnk Sandbox] (https: / / lh3. googleusercontent.com / POlp0exS7G-TbRAn2 _ fHtTv6YAXBX4sKVtD39q_hVQN1D _ 61MDR1CnjGcjJBPzp_VLKOK0IWGJhJKcgEJvLHi6duWKt0jDUaagZJYNcjvVWSoi-iROG5L5N2vS3CLGJ13xKaVA8L = s0) * Fig10: Zscaler Cloud Sandbox detection of ⟨MALWARE: LNK⟩ Downloader * * * BazarLoader spreading through Office attachments * * This is one of the other techniques used in [TA551 APT] (https: / / malware.news",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1289,
+            1289
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "TA551",
+          "context": "* Fig10: Zscaler Cloud Sandbox detection of LNK Downloader * * * BazarLoader spreading through Office attachments * * This is one of the other techniques used in [⟨GROUP: TA551⟩ APT] (https: / / malware.news / t / continuously-changing-malicious-word-macro-being-distributed-trend-of-ta551 - 2 / 53142) aka Shathak. Malicious office documents drop the HTA file to * *",
+          "diagnostic": "spurious: no gold entity overlaps the predicted GROUP span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1308,
+            1308
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Shathak",
+          "context": "* This is one of the other techniques used in [TA551 APT] (https: / / malware.news / t / continuously-changing-malicious-word-macro-being-distributed-trend-of-ta551 - 2 / 53142) aka ⟨MALWARE: Shathak⟩. Malicious office documents drop the HTA file to * * “ C \\ ProgramData \\ sda.HTA ” * *.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 1,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            603,
+            603
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Pastebin",
+          "context": ", plus another two extra in the registry and in the programmed tasks of the system, causing that in each reboot, there are 4 scripts being downloaded from ⟨ORG: Pastebin⟩ and executed on the computer. The execution of each of the 4 scripts is preceded by one of the following identifiers “ * * id1 * *, *",
+          "diagnostic": "spurious: no gold entity overlaps the predicted ORG span"
+        }
+      ]
+    },
+    "SecureBERT": {
+      "type": [
+        {
+          "document_id": 5,
+          "gold_span": [
+            599,
+            599
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "OilRig",
+          "pred_span": [
+            599,
+            599
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "OilRig",
+          "context": "[Iran-linked threat actor group * APT34 *] (https: / / quointelligence.eu / 2020 / 12 / cyber-security-trends-in - 2021 /) (also known as * ⟨MALWARE: ⟦GROUP: OilRig⟧⟩ *) evolving tactics using DNS-over-HTTPS (DoH) as a channel for data exfiltration through an open-source tool. The evolution was first discovered in May 2020, when",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            609,
+            609
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            609,
+            609
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "However, tracking actors like this are crucial to preventing your enterprise from being hit with such an attack. The information ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ gathers is often turned around and sold on the same underground marketplaces where ransomware actors use it to launch their own attacks. If enterprises can move to detect activity",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            641,
+            641
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            641,
+            641
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "is often turned around and sold on the same underground marketplaces where ransomware actors use it to launch their own attacks. If enterprises can move to detect activity like ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩, they in turn can stop ransomware attacks before they are ever launched. * * APPENDIX: * * * * MITRE ATT & CK Techniques * * *",
+          "diagnostic": "type: exact span, gold GROUP predicted MALWARE"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            1125,
+            1125
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Mossad",
+          "pred_span": [
+            1125,
+            1125
+          ],
+          "pred_type": "LOC",
+          "pred_text": "Mossad",
+          "context": "— I ’ ve never revealed its name before and it ’ s never been mentioned directly in the media, but it does exist — we ’ re like ⟨LOC: ⟦ORG: Mossad⟧⟩ (we are few and aren ’ t hiring). It ’ s Groove whom the babuk ransomware needs to thank for its fame.",
+          "diagnostic": "type: exact span, gold ORG predicted LOC"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            2438,
+            2438
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            2438,
+            2438
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "The group ’ s comparison to Mossad is extremely doubtful at best, given the drama that has publicly played out. Groove claims several of ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ ’ s victims, including the Metropolitan Police Department, brought them a lot of attention. The several mentions to Babuk isn ’ t by mistake: we have",
+          "diagnostic": "type: exact span, gold MALWARE predicted GROUP"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            2460,
+            2460
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            2460,
+            2460
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "Groove claims several of Babuk ’ s victims, including the Metropolitan Police Department, brought them a lot of attention. The several mentions to ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ isn ’ t by mistake: we have evidence the two groups also have connections, which we ’ ve pieced together from examining the behavior of — and particularly",
+          "diagnostic": "type: exact span, gold MALWARE predicted GROUP"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            2621,
+            2621
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            2621,
+            2621
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "/ news / security / babuk-ransomware-is-back-uses-new-version-on-corporate-networks /) the builder for the old versions of its ransomware as it pivoted to a new one for themselves. The attention that ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ drew by hacking and extorting the Metropolitan Police Department meant their brand name became widely known. It also meant that more firms and agencies were interested in finding out",
+          "diagnostic": "type: exact span, gold MALWARE predicted GROUP"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3558,
+            3558
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            3558,
+            3558
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "/ sysinternals / downloads / psexec) to launch the ransomware. # # # Linking Groove to Babuk and BlackMatter As discussed above, there was a fallout within ⟨GROUP: ⟦MALWARE: Babuk⟧⟩. From that fallout, a part of the group stayed together to form Groove.",
+          "diagnostic": "type: exact span, gold MALWARE predicted GROUP"
+        }
+      ],
+      "boundary": [
+        {
+          "document_id": 0,
+          "gold_span": [
+            1235,
+            1236
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot.",
+          "pred_span": [
+            1235,
+            1235
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "Finally, the file is renamed from application1 \\ _ form.pdf to support.exe and executed. Here, support.exe is ⟨MALWARE: ⟦MALWARE: Trickbot⟩ .⟧!",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 0,
+          "gold_span": [
+            1948,
+            1949
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot |",
+          "pred_span": [
+            1948,
+            1948
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "/ dll / assistant.php blomsterhuset-villaflora.dk / assistant.php d15k2d11r6t6rl.cloudfront.net / public / users / beefree * * C & C: * * | Domain | Payload | | jolantagraban.pl | ⟨MALWARE: ⟦MALWARE: Trickbot⟩ |⟧ | glareestradad.com | BazarLoader | | francopublicg.com | BazarLoader |",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 2,
+          "gold_span": [
+            318,
+            319
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Cobalt Strike",
+          "pred_span": [
+            318,
+            318
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Cobalt",
+          "context": "Intercept data entered into forms in the browser and send them to a malware control server (data exfiltration) * Install other software for malicious use, such as ⟨MALWARE: ⟦MALWARE: Cobalt⟩ Strike⟧ (for lateral movement) * Perform distributed denial of service (DDoS) attacks against different resources, such as a domain or IP address (website downtime)",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 2,
+          "gold_span": [
+            318,
+            319
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Cobalt Strike",
+          "pred_span": [
+            319,
+            319
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Strike",
+          "context": "Intercept data entered into forms in the browser and send them to a malware control server (data exfiltration) * Install other software for malicious use, such as ⟦MALWARE: Cobalt ⟨MALWARE: Strike⟧⟩ (for lateral movement) * Perform distributed denial of service (DDoS) attacks against different resources, such as a domain or IP address (website downtime)",
+          "diagnostic": "boundary: loses 1 word(s) on the left"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            11,
+            12
+          ],
+          "gold_type": "LOC",
+          "gold_text": "Central Asia",
+          "pred_span": [
+            11,
+            11
+          ],
+          "pred_type": "LOC",
+          "pred_text": "Central",
+          "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in ⟨LOC: ⟦LOC: Central⟩ Asia⟧ and Eastern Europe September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            11,
+            12
+          ],
+          "gold_type": "LOC",
+          "gold_text": "Central Asia",
+          "pred_span": [
+            12,
+            12
+          ],
+          "pred_type": "LOC",
+          "pred_text": "Asia",
+          "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in ⟦LOC: Central ⟨LOC: Asia⟧⟩ and Eastern Europe September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of",
+          "diagnostic": "boundary: loses 1 word(s) on the left"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            14,
+            15
+          ],
+          "gold_type": "LOC",
+          "gold_text": "Eastern Europe",
+          "pred_span": [
+            14,
+            14
+          ],
+          "pred_type": "LOC",
+          "pred_text": "Eastern",
+          "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and ⟨LOC: ⟦LOC: Eastern⟩ Europe⟧ September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word",
+          "diagnostic": "boundary: loses 1 word(s) on the right"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            14,
+            15
+          ],
+          "gold_type": "LOC",
+          "gold_text": "Eastern Europe",
+          "pred_span": [
+            15,
+            15
+          ],
+          "pred_type": "LOC",
+          "pred_text": "Europe",
+          "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and ⟦LOC: Eastern ⟨LOC: Europe⟧⟩ September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word",
+          "diagnostic": "boundary: loses 1 word(s) on the left"
+        }
+      ],
+      "missed": [
+        {
+          "document_id": 1,
+          "gold_span": [
+            1054,
+            1054
+          ],
+          "gold_type": "ORG",
+          "gold_text": "MS",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "Net and without obfuscation whose only purpose is to drop in the system a. vbs file that disables a large number of system security policies, including those of Windows Defender and ⟦ORG: MS⟧ Office. *!",
+          "diagnostic": "missed: gold ORG with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1471,
+            1471
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "plugx",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": ") by some antivirus engines, although as it has been observed in the post, it is a somewhat smaller threat, which is not developed in Delphi as ⟦MALWARE: plugx⟧ and that keeps a greater resemblance to HttpBrowser in terms of capabilities. However, HttpBrowser does not share code or style of command codes with this sample, so",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1487,
+            1487
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "HttpBrowser",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "it is a somewhat smaller threat, which is not developed in Delphi as plugx and that keeps a greater resemblance to HttpBrowser in terms of capabilities. However, ⟦MALWARE: HttpBrowser⟧ does not share code or style of command codes with this sample, so it is most likely a different tool for the first infection stage. | aftdoslma |",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1546,
+            1546
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "TokyoX",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "aftdoslma | Mutex | | C: \\ Users \\ Public \\ Z46F4501 - F44G - 4DLS-AV8E - 4E4DFDY918FG-DL5F102TVSFG7 | Path | | 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc | Dll | | 3493331e8f6151a37a48d11243e0fa32e756e8ca78a454912630865b48a43693 | ⟦MALWARE: TokyoX⟧ ciphered | | 6370aa86e4bd2079913553bf34a5fe983b54d4907d168b278d6fe3caaf278d13 | Zip File | | 31.192.107 [.] 187: 443 | C2 | Customers with Lab52 ’ s APT intelligence private feed service already",
+          "diagnostic": "missed: gold MALWARE with no overlapping prediction"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1599,
+            1599
+          ],
+          "gold_type": "ORG",
+          "gold_text": "S2Grupo",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "’ s APT intelligence private feed service already have more tools and means of detection for this campaign. In case of having threat hunting service or being client of ⟦ORG: S2Grupo⟧ CERT, this intelligence has already been applied. If you need more information about Lab52 ’ s private APT intelligence feed service, you can contact us through the",
+          "diagnostic": "missed: gold ORG with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            143,
+            143
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "In the remainder of this blog, we'll share the technical details of the attack as well as threat attribution. We have named this threat actor ⟦GROUP: CloudFall⟧ based on the network infrastructure used by them. There is also a strong overlap between this threat actor and the CloudAtlas APT group.",
+          "diagnostic": "missed: gold GROUP with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            753,
+            753
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "! [Figure 1] (/ cdn-cgi / image / format = auto / sites / default / files / images / blogs / ⟦GROUP: CloudFall⟧ / Picture% 201. png) * Figure 1: Cover image displayed in Stage - 1 document * All the cover images of the remaining documents are shared in Appendix I.",
+          "diagnostic": "missed: gold GROUP with no overlapping prediction"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            843,
+            843
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": null,
+          "pred_type": null,
+          "pred_text": null,
+          "context": "! [Figure 2] (/ cdn-cgi / image / format = auto / sites / default / files / images / blogs / ⟦GROUP: CloudFall⟧ / Picture% 202. png) * Figure 2: Text present inside the document behind the cover image * The text displayed contains information about the International Conference",
+          "diagnostic": "missed: gold GROUP with no overlapping prediction"
+        }
+      ],
+      "spurious": [
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1289,
+            1289
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "TA551",
+          "context": "* Fig10: Zscaler Cloud Sandbox detection of LNK Downloader * * * BazarLoader spreading through Office attachments * * This is one of the other techniques used in [⟨GROUP: TA551⟩ APT] (https: / / malware.news / t / continuously-changing-malicious-word-macro-being-distributed-trend-of-ta551 - 2 / 53142) aka Shathak. Malicious office documents drop the HTA file to * *",
+          "diagnostic": "spurious: no gold entity overlaps the predicted GROUP span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1290,
+            1290
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "APT",
+          "context": "Fig10: Zscaler Cloud Sandbox detection of LNK Downloader * * * BazarLoader spreading through Office attachments * * This is one of the other techniques used in [TA551 ⟨GROUP: APT⟩] (https: / / malware.news / t / continuously-changing-malicious-word-macro-being-distributed-trend-of-ta551 - 2 / 53142) aka Shathak. Malicious office documents drop the HTA file to * * “",
+          "diagnostic": "spurious: no gold entity overlaps the predicted GROUP span"
+        },
+        {
+          "document_id": 0,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1308,
+            1308
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Shathak",
+          "context": "* This is one of the other techniques used in [TA551 APT] (https: / / malware.news / t / continuously-changing-malicious-word-macro-being-distributed-trend-of-ta551 - 2 / 53142) aka ⟨MALWARE: Shathak⟩. Malicious office documents drop the HTA file to * * “ C \\ ProgramData \\ sda.HTA ” * *.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted MALWARE span"
+        },
+        {
+          "document_id": 4,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            24,
+            24
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Zscaler",
+          "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and Eastern Europe September 09, 2021 In August 2021, ⟨ORG: Zscaler⟩ ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word to target users in Central Asia and Eastern Europe",
+          "diagnostic": "spurious: no gold entity overlaps the predicted ORG span"
+        },
+        {
+          "document_id": 4,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            381,
+            381
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Cloudflare",
+          "context": "* * Naming conventions of attacker-controlled C2 domains * *: We observed a consistent pattern across all the C2 domains used in this targeted campaign. All the C2 servers used ⟨ORG: Cloudflare⟩ Worker domains and most of the subdomain names were crafted to spoof Microsoft service names such as Office 365. office365.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted ORG span"
+        },
+        {
+          "document_id": 4,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            670,
+            670
+          ],
+          "pred_type": "ORG",
+          "pred_text": "MS",
+          "context": "are very unique in this instance so we cannot use them to specifically attribute to any threat actor. # # # * * Document decoy contents * * Each ⟨ORG: MS⟩ Office Word document in this targeted campaign displays an overlay image which will be replaced by text when the document load is completed in the MS Office Word application.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted ORG span"
+        },
+        {
+          "document_id": 4,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            696,
+            696
+          ],
+          "pred_type": "ORG",
+          "pred_text": "MS",
+          "context": "contents * * Each MS Office Word document in this targeted campaign displays an overlay image which will be replaced by text when the document load is completed in the ⟨ORG: MS⟩ Office Word application. For the document with MD5 hash: 4cf8b660a79fc1b7cc4ea6422a02347d, seen in Figure 1, the cover image is the logo of the German Federal Foreign Office",
+          "diagnostic": "spurious: no gold entity overlaps the predicted ORG span"
+        },
+        {
+          "document_id": 4,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1715,
+            1715
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Microsoft",
+          "context": "# # # * * Stage - 3: Persistence template * * The template file \" Main.dotm \" acts as a persistence template since it is loaded whenever the ⟨ORG: Microsoft⟩ Word application is started. Similar to Stage - 2, this is also a macro-based template.",
+          "diagnostic": "spurious: no gold entity overlaps the predicted ORG span"
+        }
+      ]
+    }
+  },
+  "breakdown_check": {
+    "RoBERTa-base": {
+      "per_entity_counts": {
+        "type": 67,
+        "boundary": 78,
+        "missed": 138,
+        "spurious": 222
+      },
+      "official_counts": {
+        "correct": 909,
+        "type": 67,
+        "boundary": 78,
+        "missed": 138,
+        "spurious": 222,
+        "total_errors": 505
+      }
+    },
+    "SecureBERT": {
+      "per_entity_counts": {
+        "type": 55,
+        "boundary": 194,
+        "missed": 107,
+        "spurious": 208
+      },
+      "official_counts": {
+        "correct": 910,
+        "type": 55,
+        "boundary": 194,
+        "missed": 107,
+        "spurious": 208,
+        "total_errors": 564
+      }
+    }
+  },
+  "confusion_examples": {
+    "RoBERTa-base": {
+      "GROUP_as_ORG": [
+        {
+          "document_id": 4,
+          "gold_span": [
+            605,
+            605
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudAtlas",
+          "pred_span": [
+            605,
+            605
+          ],
+          "pred_type": "ORG",
+          "pred_text": "CloudAtlas",
+          "context": "CloudAtlas APT has targeted users in Central Asia and Eastern Europe in the past with documents sent in spear-phishing emails and downloaded remote templates. ⟨ORG: ⟦GROUP: CloudAtlas⟧⟩ has also abused legitimate cloud-based services, such as CloudMe, in the past and used domain names that spoof legitimate Microsoft services. The tactics, techniques, and",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            2358,
+            2358
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            2358,
+            2358
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "\" Screenshot of Cassandra Crypter Service Plan & Pricing \") # # # # # Screenshots of the Cassandra Crypter Dashboard and the service ’ s pricing plans While ⟨ORG: ⟦GROUP: E.K.P⟧⟩ expedites the time spent preparing malware variants and malicious documents for the attack campaigns using different tools, they eventually get to the distribution part. Consequently, they will",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            2399,
+            2399
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            2399,
+            2399
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "Consequently, they will check with their manager again for the target details. ⟨ORG: ⟦GROUP: E.K.P⟧⟩ communicates with multiple contacts throughout the day and even uses * Sendspace *   – a free hosting site for instant file transfers – to receive and transfer documents for campaigns. [!",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 32,
+          "gold_span": [
+            1247,
+            1247
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "GRU",
+          "pred_span": [
+            1247,
+            1247
+          ],
+          "pred_type": "ORG",
+          "pred_text": "GRU",
+          "context": "least 2007, APT28 primarily targets government, military, and security organizations globally. Researchers have linked APT28 activity to Russia ’ s General Staff Main Intelligence Directorate (⟨ORG: ⟦GROUP: GRU⟧⟩) and 85th Main Special Service Center (GTsSS). In August 2020, we detected an ongoing APT28 campaign, which revealed correlations with a ReconHell / BlackWater",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        }
+      ],
+      "ORG_as_GROUP": [],
+      "MALWARE_as_GROUP": [
+        {
+          "document_id": 3,
+          "gold_span": [
+            0,
+            0
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "TokyoX",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "TokyoX",
+          "context": "⟨GROUP: ⟦MALWARE: TokyoX⟧⟩: DLL side-loading an unknown artifact (Part 2) January 12, 2022 As we mentioned in [the previous post] (https: / / lab52.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            79,
+            79
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "TokyoX",
+          "pred_span": [
+            79,
+            79
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "TokyoX",
+          "context": "lacking further information, we have not been able to identify it as a known threat. Thus, for the moment, we will keep referring to it as ⟨GROUP: ⟦MALWARE: TokyoX⟧⟩. This threat can only be found in memory, since it is encrypted on disk and its loading is performed as described in the previous post.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 10,
+          "gold_span": [
+            961,
+            961
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "AtomSilo",
+          "pred_span": [
+            961,
+            961
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "AtomSilo",
+          "context": "- 2. png) * Figure 4: Original vs Encrypted file * # # # * * Data Leak site * * According to their leak sites, ⟨GROUP: ⟦MALWARE: AtomSilo⟧⟩ actors won't attack the following types of organizations: * Hospitals. * Critical infrastructure facilities (nuclear power plants, power plants, water treatment facilities).",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 10,
+          "gold_span": [
+            1081,
+            1081
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "AtomSilo",
+          "pred_span": [
+            1081,
+            1081
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "AtomSilo",
+          "context": "AtomSilo% 20Ransomware / Atom-leak% 20page - 1% 20edited.png) * Figure 5: Data leak site * The first data leak was from a Brazilian Pharmaceutical company. ⟨GROUP: ⟦MALWARE: AtomSilo⟧⟩ published around 900 GB data as shown in the below screenshot:! [] (/ cdn-cgi / image / format = auto / sites / default / files",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            327,
+            327
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "REvil",
+          "pred_span": [
+            327,
+            327
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "REvil",
+          "context": "[] (https: / / d39ec1uo9ktrut.cloudfront.net / Figure - 2. png) Recruitment posting for ⟨GROUP: ⟦MALWARE: REvil⟧⟩ from 2020 [Experts often describe] (https: / / www.unodc.org / e4j / en / organized-crime / module - 7 / key-issues / hierarchical-model.html) the hierarchy",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            683,
+            683
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Conti",
+          "pred_span": [
+            683,
+            683
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Conti",
+          "context": "that, it ’ s only a matter of time before some individuals who believe they aren ’ t getting their fair share become unhappy. Recently, a former ⟨GROUP: ⟦MALWARE: Conti⟧⟩ affiliate was unhappy with their financial portion and decided to disclose the complete Conti attack playbook and their Cobalt Strike infrastructure online, as shown in the screenshot below.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            697,
+            697
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Conti",
+          "pred_span": [
+            697,
+            697
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Conti",
+          "context": "believe they aren ’ t getting their fair share become unhappy. Recently, a former Conti affiliate was unhappy with their financial portion and decided to disclose the complete ⟨GROUP: ⟦MALWARE: Conti⟧⟩ attack playbook and their Cobalt Strike infrastructure online, as shown in the screenshot below.!",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            731,
+            731
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Conti",
+          "pred_span": [
+            731,
+            731
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Conti",
+          "context": "[] (https: / / d39ec1uo9ktrut.cloudfront.net / Figure - 3. png) Disgruntled ⟨GROUP: ⟦MALWARE: Conti⟧⟩ affiliate In the past, ATR has been approached by individuals affiliated with certain RaaS groups expressing grudges with other RaaS members and admins, claiming they haven't been paid",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        }
+      ],
+      "GROUP_as_MALWARE": [
+        {
+          "document_id": 4,
+          "gold_span": [
+            0,
+            0
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "CloudFall",
+          "context": "⟨MALWARE: ⟦GROUP: CloudFall⟧⟩ Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and Eastern Europe September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            143,
+            143
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "CloudFall",
+          "pred_span": [
+            143,
+            143
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "CloudFall",
+          "context": "In the remainder of this blog, we'll share the technical details of the attack as well as threat attribution. We have named this threat actor ⟨MALWARE: ⟦GROUP: CloudFall⟧⟩ based on the network infrastructure used by them. There is also a strong overlap between this threat actor and the CloudAtlas APT group.",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            7,
+            7
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            7,
+            7
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "Here's how to guard your enterprise against ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ Aug 23, 2021 There is a group in the cybercriminal underground that is trying to collect troves of enterprise data the same way that millions of gamers collect Pokémon",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            53,
+            53
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            53,
+            53
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "to collect troves of enterprise data the same way that millions of gamers collect Pokémon. Since surfacing in April 2020, the group — which refers to itself as ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ — has been behind some of the most notable data breaches that have been made public. Those include breaches of [Microsoft ’ s GitHub account] (https",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            239,
+            239
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            239,
+            239
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "identifiable information that it took from telecom giant AT & T. With figures estimating the average data breach this year is approximately $4.4 million, we can estimate that ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ has cost companies tens of millions of dollars in damages this year. Primarily operating on Raid Forums, the collective ’ s moniker and motivation can partly be derived",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            313,
+            313
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            313,
+            313
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "Umbreon Pokémon] (https: / / twitter.com / sh \\ _ corp). As Pokémon players hunt and collect “ shiny ” characters in the game, ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ collects and resells user data. While the group ’ s targets are spread across different economic sectors, the methods by which they are obtaining organizational data follow a",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            347,
+            347
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            347,
+            347
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "While the group ’ s targets are spread across different economic sectors, the methods by which they are obtaining organizational data follow a consistent pattern. ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ tries to obtain legitimate credentials, most likely for a company's cloud services. From there, the group will seek to target database infrastructure to gather PII to be",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            389,
+            389
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            389,
+            389
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "From there, the group will seek to target database infrastructure to gather PII to be resold on marketplaces for profit. Intel 471 has also observed ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ targeting DevOps personnel or GitHub repository companies in order to steal valid OAuth credentials. These OAuth keys are used to access cloud infrastructure and bypass any two-factor authentication processes",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        }
+      ]
+    },
+    "SecureBERT": {
+      "GROUP_as_ORG": [
+        {
+          "document_id": 27,
+          "gold_span": [
+            342,
+            342
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            342,
+            342
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "[! [Malicious Word document that ⟨ORG: ⟦GROUP: E.K.P⟧⟩. used as attack lure] (data: image / gif; base64, R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw = = \" Malicious Word document that E.K.P.",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            366,
+            366
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            366,
+            366
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "[Malicious Word document that E.K.P. used as attack lure] (data: image / gif; base64, R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw = = \" Malicious Word document that ⟨ORG: ⟦GROUP: E.K.P⟧⟩. used as attack lure \")!",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            380,
+            380
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            380,
+            380
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "used as attack lure \")! [Malicious Word document that ⟨ORG: ⟦GROUP: E.K.P⟧⟩. used as attack lure] (https: / / quointelligence.eu / wp-content / uploads / 2021 / 06 / image1.",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            410,
+            410
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            410,
+            410
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "used as attack lure] (https: / / quointelligence.eu / wp-content / uploads / 2021 / 06 / image1. jpg \" Malicious Word document that ⟨ORG: ⟦GROUP: E.K.P⟧⟩. used as attack lure \")] (https: / / quointelligence.eu / wp-content / uploads / 2021 / 06 / image1.",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            442,
+            442
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            442,
+            442
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "used as attack lure \")] (https: / / quointelligence.eu / wp-content / uploads / 2021 / 06 / image1. jpg \" Malicious Word document that ⟨ORG: ⟦GROUP: E.K.P⟧⟩. used as attack lure \") [!",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            563,
+            563
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            563,
+            563
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "06 / image2 - 300x113. jpg \" Description and display of lure document \") # # # # # Word document titled * Azerbaijan-Turkey Military Negotiations.doc * that ⟨ORG: ⟦GROUP: E.K.P⟧⟩. used as lure for their recent attack E.K.P.",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            847,
+            847
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            847,
+            847
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "Its capabilities include keylogging and surveillance through audio and screenshots. Sir Pee and Day to Day Operations at eCrime gang ⟨ORG: ⟦GROUP: E.K.P⟧⟩. - - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": [
+            930,
+            930
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "E.K.P",
+          "pred_span": [
+            930,
+            930
+          ],
+          "pred_type": "ORG",
+          "pred_text": "E.K.P",
+          "context": "- - - - Based on what we have learned so far, we dubbed the cybercriminal gang E.K.P, and we understand that they are located in Nigeria. ⟨ORG: ⟦GROUP: E.K.P⟧⟩. starts the day by communicating with customers and its management to determine the needed actions for the day.",
+          "diagnostic": "gold GROUP classified as ORG (exact span)"
+        }
+      ],
+      "ORG_as_GROUP": [],
+      "MALWARE_as_GROUP": [
+        {
+          "document_id": 14,
+          "gold_span": [
+            2438,
+            2438
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            2438,
+            2438
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "The group ’ s comparison to Mossad is extremely doubtful at best, given the drama that has publicly played out. Groove claims several of ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ ’ s victims, including the Metropolitan Police Department, brought them a lot of attention. The several mentions to Babuk isn ’ t by mistake: we have",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            2460,
+            2460
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            2460,
+            2460
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "Groove claims several of Babuk ’ s victims, including the Metropolitan Police Department, brought them a lot of attention. The several mentions to ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ isn ’ t by mistake: we have evidence the two groups also have connections, which we ’ ve pieced together from examining the behavior of — and particularly",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            2621,
+            2621
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            2621,
+            2621
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "/ news / security / babuk-ransomware-is-back-uses-new-version-on-corporate-networks /) the builder for the old versions of its ransomware as it pivoted to a new one for themselves. The attention that ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ drew by hacking and extorting the Metropolitan Police Department meant their brand name became widely known. It also meant that more firms and agencies were interested in finding out",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3558,
+            3558
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            3558,
+            3558
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "/ sysinternals / downloads / psexec) to launch the ransomware. # # # Linking Groove to Babuk and BlackMatter As discussed above, there was a fallout within ⟨GROUP: ⟦MALWARE: Babuk⟧⟩. From that fallout, a part of the group stayed together to form Groove.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3578,
+            3578
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            3578,
+            3578
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "From that fallout, a part of the group stayed together to form Groove. The server that ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ used, which we will refer to as the “ wyyad ” server due to the ending of the onion URL, rebranded in late August 2021. The similarities can be seen in the two screenshots below.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3673,
+            3673
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            3673,
+            3673
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "/ / d39ec1uo9ktrut.cloudfront.net / Figure - 7 \\ _ 2. png) The changes to the landing page from Babuk to Groove Aside from this, data from old ⟨GROUP: ⟦MALWARE: Babuk⟧⟩ victims is still hosted on this server. The ATR team found, among others, leaks that belong to: * a major U.S.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3743,
+            3743
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Babuk",
+          "pred_span": [
+            3743,
+            3743
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "Babuk",
+          "context": "pharmaceutical company, * a major US police department, * a US based interior shop. All these victims have previously been claimed by (and attributed to) ⟨GROUP: ⟦MALWARE: Babuk⟧⟩. Another gang, known as BlackMatter, uses a variety of locations to host their extorted files, which can be done out of convenience or to avoid a",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        },
+        {
+          "document_id": 16,
+          "gold_span": [
+            525,
+            525
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "FiveHands",
+          "pred_span": [
+            525,
+            525
+          ],
+          "pred_type": "GROUP",
+          "pred_text": "FiveHands",
+          "context": "charge of breaching computer networks received access directly via a Cobalt Strike beacon session. * * * In September 2021 * *, an actor with ties to the ⟨GROUP: ⟦MALWARE: FiveHands⟧⟩ ransomware group claimed access to hundreds of companies, including a U.K. - based logistics company.",
+          "diagnostic": "gold MALWARE classified as GROUP (exact span)"
+        }
+      ],
+      "GROUP_as_MALWARE": [
+        {
+          "document_id": 5,
+          "gold_span": [
+            599,
+            599
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "OilRig",
+          "pred_span": [
+            599,
+            599
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "OilRig",
+          "context": "[Iran-linked threat actor group * APT34 *] (https: / / quointelligence.eu / 2020 / 12 / cyber-security-trends-in - 2021 /) (also known as * ⟨MALWARE: ⟦GROUP: OilRig⟧⟩ *) evolving tactics using DNS-over-HTTPS (DoH) as a channel for data exfiltration through an open-source tool. The evolution was first discovered in May 2020, when",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            609,
+            609
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            609,
+            609
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "However, tracking actors like this are crucial to preventing your enterprise from being hit with such an attack. The information ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩ gathers is often turned around and sold on the same underground marketplaces where ransomware actors use it to launch their own attacks. If enterprises can move to detect activity",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 6,
+          "gold_span": [
+            641,
+            641
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "ShinyHunters",
+          "pred_span": [
+            641,
+            641
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "ShinyHunters",
+          "context": "is often turned around and sold on the same underground marketplaces where ransomware actors use it to launch their own attacks. If enterprises can move to detect activity like ⟨MALWARE: ⟦GROUP: ShinyHunters⟧⟩, they in turn can stop ransomware attacks before they are ever launched. * * APPENDIX: * * * * MITRE ATT & CK Techniques * * *",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3573,
+            3573
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "Groove",
+          "pred_span": [
+            3573,
+            3573
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Groove",
+          "context": "Linking Groove to Babuk and BlackMatter As discussed above, there was a fallout within Babuk. From that fallout, a part of the group stayed together to form ⟨MALWARE: ⟦GROUP: Groove⟧⟩. The server that Babuk used, which we will refer to as the “ wyyad ” server due to the ending of the onion URL, rebranded in late",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3665,
+            3665
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "Groove",
+          "pred_span": [
+            3665,
+            3665
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Groove",
+          "context": "[] (https: / / d39ec1uo9ktrut.cloudfront.net / Figure - 7 \\ _ 2. png) The changes to the landing page from Babuk to ⟨MALWARE: ⟦GROUP: Groove⟧⟩ Aside from this, data from old Babuk victims is still hosted on this server. The ATR team found, among others, leaks that belong to: *",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3979,
+            3979
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "Groove",
+          "pred_span": [
+            3979,
+            3979
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Groove",
+          "context": "[] (https: / / d39ec1uo9ktrut.cloudfront.net / Figure - 9. png) Another ⟨MALWARE: ⟦GROUP: Groove⟧⟩ victim but stored on their own page The affected company does not meet BlackMatter ’ s “ requirements, ” the group has said it only goes after companies that",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            4547,
+            4547
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "Groove",
+          "pred_span": [
+            4547,
+            4547
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Groove",
+          "context": "he who controls the victim's networks. # # # MITRE TTPs We have compiled a list of TTPs based on older Babuk cases and some recent cases linked to ⟨MALWARE: ⟦GROUP: Groove⟧⟩: * T1190: Exploit Public-Facing Application (VPN services) * T1003: OS Credential Dumping * T1078.002: Valid Accounts: Domain Accounts * T1059: Command and",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        },
+        {
+          "document_id": 26,
+          "gold_span": [
+            258,
+            258
+          ],
+          "gold_type": "GROUP",
+          "gold_text": "DarkSide",
+          "pred_span": [
+            258,
+            258
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "DarkSide",
+          "context": ": / / lh5. googleusercontent.com / 8H7kJzvdlCu6g5EeWxRyvr0kw2eL1n9PG7X24yHUu1zciDmVVokUP41oAaRoPGr1pKj6IK \\ _ dbPRTymb5r8HTEUIxQ5rNkmj \\ _ y4nyia1OemRIYq421ncZP4yoRYaB \\ _ 2tCjTS8ALjb = s0) The most attack of the measured time period was the ⟨MALWARE: ⟦GROUP: DarkSide⟧⟩ ransomware attack against Colonial Pipeline in May 2021. That attack drew heavy attention to the impact these services could have on government organizations and supply chains.",
+          "diagnostic": "gold GROUP classified as MALWARE (exact span)"
+        }
+      ]
+    }
+  },
+  "spurious_origin": {
+    "RoBERTa-base": {
+      "by_original_annotation": {
+        "TOOL": 4,
+        "CON": 11,
+        "TACTIC": 25,
+        "TECHNIQUE": 5,
+        "SECTOR": 20,
+        "CodeSnippet": 0,
+        "DATE": 0,
+        "truly_spurious": 157
+      },
+      "examples_tool": [
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1091,
+            1091
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Necrobrowser",
+          "context": "Modliska graphical user interface (GUI). * Muraena / ⟨MALWARE: Necrobrowser⟩: Muraena / Necrobrowser is a two-part tool for phishing session cookies, credentials, and much more. Created in 2019 by Giuseppe Trotta and Michele Orrù, Muraena",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1095,
+            1095
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Necrobrowser",
+          "context": "Modliska graphical user interface (GUI). * Muraena / Necrobrowser: Muraena / ⟨MALWARE: Necrobrowser⟩ is a two-part tool for phishing session cookies, credentials, and much more. Created in 2019 by Giuseppe Trotta and Michele Orrù, Muraena runs server-side and uses",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1167,
+            1167
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Necrobrowser",
+          "context": "properly rewrite all the traffic needed to not alert the victim. Once the victim's credentials and session cookie has been harvested by the threat actor, they can deploy ⟨MALWARE: Necrobrowser⟩. Necrobrowser is a headless browser, which is a browser without a graphical user interface used for automation, that leverages the stolen session cookies to log into the",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1169,
+            1169
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Necrobrowser",
+          "context": "Once the victim's credentials and session cookie has been harvested by the threat actor, they can deploy Necrobrowser. ⟨MALWARE: Necrobrowser⟩ is a headless browser, which is a browser without a graphical user interface used for automation, that leverages the stolen session cookies to log into the target site",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        }
+      ]
+    },
+    "SecureBERT": {
+      "by_original_annotation": {
+        "TOOL": 12,
+        "CON": 11,
+        "TACTIC": 20,
+        "TECHNIQUE": 2,
+        "SECTOR": 28,
+        "CodeSnippet": 0,
+        "DATE": 0,
+        "truly_spurious": 135
+      },
+      "examples_tool": [
+        {
+          "document_id": 20,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1,
+            1
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "MultiloginBot",
+          "context": "New ⟨MALWARE: MultiloginBot⟩ Phishing Campaign October 22, 2021 Multilogin is an application designed to make it easier to log into multiple accounts on a single website or platform simultaneously. Recently, Zscaler ThreatLabz has come across a live phishing campaign that is targeting genuine Multilogin users by tricking the users into downloading a malicious installer.",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 20,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            147,
+            147
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "multilogin",
+          "context": "website layout to the url pattern used for downloading the application, in order to impersonate as the legitimate website. The malicious installer installs a stealer (named as ⟨MALWARE: multilogin⟩), written in Dotnet, on the compromised machine. This stealer gathers sensitive information from the victim's system and sends it to its telegrambot in a zip format",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1095,
+            1095
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Necrobrowser",
+          "context": "Modliska graphical user interface (GUI). * Muraena / Necrobrowser: Muraena / ⟨MALWARE: Necrobrowser⟩ is a two-part tool for phishing session cookies, credentials, and much more. Created in 2019 by Giuseppe Trotta and Michele Orrù, Muraena runs server-side and uses",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1167,
+            1167
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Necrobrowser",
+          "context": "properly rewrite all the traffic needed to not alert the victim. Once the victim's credentials and session cookie has been harvested by the threat actor, they can deploy ⟨MALWARE: Necrobrowser⟩. Necrobrowser is a headless browser, which is a browser without a graphical user interface used for automation, that leverages the stolen session cookies to log into the",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 21,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            1229,
+            1229
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Evilginx2",
+          "context": "site and do things such as change passwords, disable Google Workspace notifications, dump emails, change SSH session keys in GitHub, and download all code repositories. ⟨MALWARE: Evilginx2⟩: Evilginx2 is an easy to use, transparent reverse proxy written in Golang by security researcher and developer Kuba Gretzky (Figure 6). This is a popular",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            2008,
+            2008
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Cassandra",
+          "context": "obfuscation of the payloads, the threat actor used the online service known as   Cassandra Crypter. # # # Cassandra Crypter Service: Based on their website, ⟨MALWARE: Cassandra⟩ Crypter Service describes itself as: > > * A cloud crypter which is coded by the coder of PoisonCrypter, it will be updated daily twice or even thrice",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            2173,
+            2173
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Cassandra",
+          "context": "Screenshot of Cassandra Crypter Service] (data: image / gif; base64, R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw = = \" Screenshot of Cassandra Crypter Service \")! [Screenshot of ⟨MALWARE: Cassandra⟩ Crypter Service] (https: / / quointelligence.eu / wp-content / uploads / 2021 / 06 / image7 - 1024x815. jpg \" Screenshot of Cassandra Crypter Service \"",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        },
+        {
+          "document_id": 27,
+          "gold_span": null,
+          "gold_type": null,
+          "gold_text": null,
+          "pred_span": [
+            2273,
+            2273
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Cassandra",
+          "context": "& Pricing] (data: image / gif; base64, R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw = = \" Screenshot of Cassandra Crypter Service Plan & Pricing \")! [Screenshot of ⟨MALWARE: Cassandra⟩ Crypter Service Plan & Pricing] (https: / / quointelligence.eu / wp-content / uploads / 2021 / 06 / image8. jpg \" Screenshot of Cassandra Crypter Service",
+          "diagnostic": "predicted MALWARE, TOOL in the original annotation (class remapped to O)"
+        }
+      ]
+    }
+  },
+  "divergent": {
+    "securebert_right_roberta_wrong": [
+      {
+        "document_id": 2,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          580,
+          580
+        ],
+        "gold_text": "KPOT",
+        "roberta": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            580,
+            580
+          ],
+          "pred_text": "KPOT"
+        },
+        "context": "anti-malware products. In October 2020, a known account on a well-known cybercrime forum linked to the REvil ransomware gang placed a bid for the source code to the ⟦MALWARE: KPOT⟧ info stealer. While Intel 471 cannot definitively say that the code was awarded to the account, it was the only bid placed and the auction was closed shortly",
+        "diagnostic": "RoBERTa=missed, SecureBERT=correct"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          0,
+          0
+        ],
+        "gold_text": "TokyoX",
+        "roberta": {
+          "status": "type",
+          "pred_type": "GROUP",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_text": "TokyoX"
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_text": "TokyoX"
+        },
+        "context": "⟦MALWARE: TokyoX⟧: DLL side-loading an unknown artifact (Part 2) January 12, 2022 As we mentioned in [the previous post] (https: / / lab52.",
+        "diagnostic": "RoBERTa=type, SecureBERT=correct"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          79,
+          79
+        ],
+        "gold_text": "TokyoX",
+        "roberta": {
+          "status": "type",
+          "pred_type": "GROUP",
+          "pred_span": [
+            79,
+            79
+          ],
+          "pred_text": "TokyoX"
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            79,
+            79
+          ],
+          "pred_text": "TokyoX"
+        },
+        "context": "lacking further information, we have not been able to identify it as a known threat. Thus, for the moment, we will keep referring to it as ⟦MALWARE: TokyoX⟧. This threat can only be found in memory, since it is encrypted on disk and its loading is performed as described in the previous post.",
+        "diagnostic": "RoBERTa=type, SecureBERT=correct"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          1378,
+          1378
+        ],
+        "gold_text": "PlugX",
+        "roberta": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            1378,
+            1378
+          ],
+          "pred_text": "PlugX"
+        },
+        "context": "fact of removing the MZ characters from the beginning of the binary and replacing them with another string. This last characteristic is very common in APT groups that use ⟦MALWARE: PlugX⟧ as the main threat, where instead of using “ tokyo ” to replace MZ, they usually add “ plug ” at the beginning, which has motivated the",
+        "diagnostic": "RoBERTa=missed, SecureBERT=correct"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          1425,
+          1425
+        ],
+        "gold_text": "PlugX",
+        "roberta": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            1425,
+            1425
+          ],
+          "pred_text": "PlugX"
+        },
+        "context": "they usually add “ plug ” at the beginning, which has motivated the name of the threat. All of this explains [the attribution of this hash to ⟦MALWARE: PlugX⟧] (https: / / www.virustotal.com / gui / file / 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc / detection) by some antivirus engines, although as it has been observed in the post",
+        "diagnostic": "RoBERTa=missed, SecureBERT=correct"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "ORG",
+        "gold_span": [
+          1568,
+          1568
+        ],
+        "gold_text": "Lab52",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            1568,
+            1569
+          ],
+          "pred_text": "Lab52 ’"
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "ORG",
+          "pred_span": [
+            1568,
+            1568
+          ],
+          "pred_text": "Lab52"
+        },
+        "context": "| 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc | Dll | | 3493331e8f6151a37a48d11243e0fa32e756e8ca78a454912630865b48a43693 | TokyoX ciphered | | 6370aa86e4bd2079913553bf34a5fe983b54d4907d168b278d6fe3caaf278d13 | Zip File | | 31.192.107 [.] 187: 443 | C2 | Customers with ⟦ORG: Lab52⟧ ’ s APT intelligence private feed service already have more tools and means of detection for this campaign. In case of having threat hunting service or being client of",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=correct"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "ORG",
+        "gold_span": [
+          1615,
+          1615
+        ],
+        "gold_text": "Lab52",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            1615,
+            1616
+          ],
+          "pred_text": "Lab52 ’"
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "ORG",
+          "pred_span": [
+            1615,
+            1615
+          ],
+          "pred_text": "Lab52"
+        },
+        "context": "In case of having threat hunting service or being client of S2Grupo CERT, this intelligence has already been applied. If you need more information about ⟦ORG: Lab52⟧ ’ s private APT intelligence feed service, you can contact us through the [following link] (https: / / lab52. io / contact)",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=correct"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "GROUP",
+        "gold_span": [
+          0,
+          0
+        ],
+        "gold_text": "CloudFall",
+        "roberta": {
+          "status": "type",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_text": "CloudFall"
+        },
+        "securebert": {
+          "status": "correct",
+          "pred_type": "GROUP",
+          "pred_span": [
+            0,
+            0
+          ],
+          "pred_text": "CloudFall"
+        },
+        "context": "⟦GROUP: CloudFall⟧ Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and Eastern Europe September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word",
+        "diagnostic": "RoBERTa=type, SecureBERT=correct"
+      }
+    ],
+    "roberta_right_securebert_wrong": [
+      {
+        "document_id": 1,
+        "gold_type": "ORG",
+        "gold_span": [
+          1054,
+          1054
+        ],
+        "gold_text": "MS",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "ORG",
+          "pred_span": [
+            1054,
+            1054
+          ],
+          "pred_text": "MS"
+        },
+        "securebert": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "context": "Net and without obfuscation whose only purpose is to drop in the system a. vbs file that disables a large number of system security policies, including those of Windows Defender and ⟦ORG: MS⟧ Office. *!",
+        "diagnostic": "RoBERTa=correct, SecureBERT=missed"
+      },
+      {
+        "document_id": 2,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          318,
+          319
+        ],
+        "gold_text": "Cobalt Strike",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            318,
+            319
+          ],
+          "pred_text": "Cobalt Strike"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            318,
+            318
+          ],
+          "pred_text": "Cobalt"
+        },
+        "context": "Intercept data entered into forms in the browser and send them to a malware control server (data exfiltration) * Install other software for malicious use, such as ⟦MALWARE: Cobalt Strike⟧ (for lateral movement) * Perform distributed denial of service (DDoS) attacks against different resources, such as a domain or IP address (website downtime)",
+        "diagnostic": "RoBERTa=correct, SecureBERT=boundary"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          1487,
+          1487
+        ],
+        "gold_text": "HttpBrowser",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            1487,
+            1487
+          ],
+          "pred_text": "HttpBrowser"
+        },
+        "securebert": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "context": "it is a somewhat smaller threat, which is not developed in Delphi as plugx and that keeps a greater resemblance to HttpBrowser in terms of capabilities. However, ⟦MALWARE: HttpBrowser⟧ does not share code or style of command codes with this sample, so it is most likely a different tool for the first infection stage. | aftdoslma |",
+        "diagnostic": "RoBERTa=correct, SecureBERT=missed"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          1546,
+          1546
+        ],
+        "gold_text": "TokyoX",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            1546,
+            1546
+          ],
+          "pred_text": "TokyoX"
+        },
+        "securebert": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "context": "aftdoslma | Mutex | | C: \\ Users \\ Public \\ Z46F4501 - F44G - 4DLS-AV8E - 4E4DFDY918FG-DL5F102TVSFG7 | Path | | 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc | Dll | | 3493331e8f6151a37a48d11243e0fa32e756e8ca78a454912630865b48a43693 | ⟦MALWARE: TokyoX⟧ ciphered | | 6370aa86e4bd2079913553bf34a5fe983b54d4907d168b278d6fe3caaf278d13 | Zip File | | 31.192.107 [.] 187: 443 | C2 | Customers with Lab52 ’ s APT intelligence private feed service already",
+        "diagnostic": "RoBERTa=correct, SecureBERT=missed"
+      },
+      {
+        "document_id": 3,
+        "gold_type": "ORG",
+        "gold_span": [
+          1599,
+          1599
+        ],
+        "gold_text": "S2Grupo",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "ORG",
+          "pred_span": [
+            1599,
+            1599
+          ],
+          "pred_text": "S2Grupo"
+        },
+        "securebert": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "context": "’ s APT intelligence private feed service already have more tools and means of detection for this campaign. In case of having threat hunting service or being client of ⟦ORG: S2Grupo⟧ CERT, this intelligence has already been applied. If you need more information about Lab52 ’ s private APT intelligence feed service, you can contact us through the",
+        "diagnostic": "RoBERTa=correct, SecureBERT=missed"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "LOC",
+        "gold_span": [
+          11,
+          12
+        ],
+        "gold_text": "Central Asia",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "LOC",
+          "pred_span": [
+            11,
+            12
+          ],
+          "pred_text": "Central Asia"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "LOC",
+          "pred_span": [
+            11,
+            11
+          ],
+          "pred_text": "Central"
+        },
+        "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in ⟦LOC: Central Asia⟧ and Eastern Europe September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of",
+        "diagnostic": "RoBERTa=correct, SecureBERT=boundary"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "LOC",
+        "gold_span": [
+          14,
+          15
+        ],
+        "gold_text": "Eastern Europe",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "LOC",
+          "pred_span": [
+            14,
+            15
+          ],
+          "pred_text": "Eastern Europe"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "LOC",
+          "pred_span": [
+            14,
+            14
+          ],
+          "pred_text": "Eastern"
+        },
+        "context": "CloudFall Targets Researchers and Scientists Invited to International Military Conferences in Central Asia and ⟦LOC: Eastern Europe⟧ September 09, 2021 In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word",
+        "diagnostic": "RoBERTa=correct, SecureBERT=boundary"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "LOC",
+        "gold_span": [
+          50,
+          51
+        ],
+        "gold_text": "Central Asia",
+        "roberta": {
+          "status": "correct",
+          "pred_type": "LOC",
+          "pred_span": [
+            50,
+            51
+          ],
+          "pred_text": "Central Asia"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "LOC",
+          "pred_span": [
+            50,
+            50
+          ],
+          "pred_text": "Central"
+        },
+        "context": "In August 2021, Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word to target users in ⟦LOC: Central Asia⟧ and Eastern Europe. Based on the social engineering lures used in the decoy content, we conclude with a moderate confidence level that the targets of this campaign were",
+        "diagnostic": "RoBERTa=correct, SecureBERT=boundary"
+      }
+    ],
+    "both_wrong_differently": [
+      {
+        "document_id": 4,
+        "gold_type": "LOC",
+        "gold_span": [
+          53,
+          54
+        ],
+        "gold_text": "Eastern Europe",
+        "roberta": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "LOC",
+          "pred_span": [
+            53,
+            53
+          ],
+          "pred_text": "Eastern"
+        },
+        "context": ", Zscaler ThreatLabz identified several malicious Microsoft Word documents which used a multi-stage attack-chain abusing Cloudflare Workers and features of MS Office Word to target users in Central Asia and ⟦LOC: Eastern Europe⟧. Based on the social engineering lures used in the decoy content, we conclude with a moderate confidence level that the targets of this campaign were scientists and researchers",
+        "diagnostic": "RoBERTa=missed, SecureBERT=boundary"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "GROUP",
+        "gold_span": [
+          143,
+          143
+        ],
+        "gold_text": "CloudFall",
+        "roberta": {
+          "status": "type",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            143,
+            143
+          ],
+          "pred_text": "CloudFall"
+        },
+        "securebert": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "context": "In the remainder of this blog, we'll share the technical details of the attack as well as threat attribution. We have named this threat actor ⟦GROUP: CloudFall⟧ based on the network infrastructure used by them. There is also a strong overlap between this threat actor and the CloudAtlas APT group.",
+        "diagnostic": "RoBERTa=type, SecureBERT=missed"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "GROUP",
+        "gold_span": [
+          165,
+          166
+        ],
+        "gold_text": "CloudAtlas APT",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            165,
+            165
+          ],
+          "pred_text": "CloudAtlas"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "GROUP",
+          "pred_span": [
+            165,
+            165
+          ],
+          "pred_text": "CloudAtlas"
+        },
+        "context": "We have named this threat actor CloudFall based on the network infrastructure used by them. There is also a strong overlap between this threat actor and the ⟦GROUP: CloudAtlas APT⟧ group. We will explain this in more detail in the threat attribution section of the blog.",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=boundary"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "GROUP",
+        "gold_span": [
+          575,
+          576
+        ],
+        "gold_text": "CloudAtlas APT",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            575,
+            575
+          ],
+          "pred_text": "CloudAtlas"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "GROUP",
+          "pred_span": [
+            575,
+            575
+          ],
+          "pred_text": "CloudAtlas"
+        },
+        "context": "in the eastern part of the world. By combining all of the above observations, we can say with a moderate confidence level that there is an overlap with ⟦GROUP: CloudAtlas APT⟧ threat actor. CloudAtlas APT has targeted users in Central Asia and Eastern Europe in the past with documents sent in spear-phishing emails and downloaded remote templates.",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=boundary"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "GROUP",
+        "gold_span": [
+          580,
+          581
+        ],
+        "gold_text": "CloudAtlas APT",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            580,
+            580
+          ],
+          "pred_text": "CloudAtlas"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "GROUP",
+          "pred_span": [
+            580,
+            580
+          ],
+          "pred_text": "CloudAtlas"
+        },
+        "context": "By combining all of the above observations, we can say with a moderate confidence level that there is an overlap with CloudAtlas APT threat actor. ⟦GROUP: CloudAtlas APT⟧ has targeted users in Central Asia and Eastern Europe in the past with documents sent in spear-phishing emails and downloaded remote templates. CloudAtlas has also abused legitimate cloud-based services",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=boundary"
+      },
+      {
+        "document_id": 4,
+        "gold_type": "ORG",
+        "gold_span": [
+          723,
+          727
+        ],
+        "gold_text": "German Federal Foreign Office.",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            723,
+            726
+          ],
+          "pred_text": "German Federal Foreign Office"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "LOC",
+          "pred_span": [
+            723,
+            723
+          ],
+          "pred_text": "German"
+        },
+        "context": "completed in the MS Office Word application. For the document with MD5 hash: 4cf8b660a79fc1b7cc4ea6422a02347d, seen in Figure 1, the cover image is the logo of the ⟦ORG: German Federal Foreign Office .⟧!",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=boundary"
+      },
+      {
+        "document_id": 6,
+        "gold_type": "ORG",
+        "gold_span": [
+          1046,
+          1048
+        ],
+        "gold_text": "Amazon Web Services",
+        "roberta": {
+          "status": "missed",
+          "pred_type": null,
+          "pred_span": null,
+          "pred_text": null
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "ORG",
+          "pred_span": [
+            1046,
+            1046
+          ],
+          "pred_text": "Amazon"
+        },
+        "context": "https: / / attack.mitre.org / techniques / T1580)] - Reset passwords for accounts with access to the victim organization ’ s GitHub software repository system and sought ⟦ORG: Amazon Web Services⟧ (AWS) keys. * * Lateral Movement * * [[TA0008] (https: / / attack.mitre.org / tactics / TA0008)] * Exploitation of",
+        "diagnostic": "RoBERTa=missed, SecureBERT=boundary"
+      },
+      {
+        "document_id": 8,
+        "gold_type": "MALWARE",
+        "gold_span": [
+          2719,
+          2721
+        ],
+        "gold_text": "Cobalt Strike beacon",
+        "roberta": {
+          "status": "boundary",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            2719,
+            2720
+          ],
+          "pred_text": "Cobalt Strike"
+        },
+        "securebert": {
+          "status": "boundary",
+          "pred_type": "MALWARE",
+          "pred_span": [
+            2719,
+            2719
+          ],
+          "pred_text": "Cobalt"
+        },
+        "context": "with the MD5 hash 116301FD453397FDF3CB291341924147. This file is packed and decrypted in memory to produce a Cobalt Strike stager with the MD5 hash 38DB72B33ABCEA250F5B7CB5AB514B2C, which further downloads the ⟦MALWARE: Cobalt Strike beacon⟧. Figure 11 below shows interesting strings in the Cobalt Strike stager that impersonates a [jQuery request] (https: / / github.com / threatexpress / malleable-c2 /",
+        "diagnostic": "RoBERTa=boundary, SecureBERT=boundary"
+      }
+    ]
+  },
+  "casing": {
+    "RoBERTa-base": {
+      "all": {
+        "lower": {
+          "recognized": 96,
+          "total": 108,
+          "recall": 88.89
+        },
+        "cased": {
+          "recognized": 813,
+          "total": 1087,
+          "recall": 74.79
+        }
+      },
+      "MALWARE": {
+        "lower": {
+          "recognized": 0,
+          "total": 6,
+          "recall": 0.0
+        },
+        "cased": {
+          "recognized": 336,
+          "total": 415,
+          "recall": 80.96
+        }
+      },
+      "GROUP": {
+        "lower": {
+          "recognized": 0,
+          "total": 0,
+          "recall": null
+        },
+        "cased": {
+          "recognized": 87,
+          "total": 213,
+          "recall": 40.85
+        }
+      },
+      "examples_lower_cyber": [
+        {
+          "document_id": 3,
+          "gold_type": "MALWARE",
+          "gold_text": "plugx",
+          "recognized": false,
+          "status": "missed",
+          "context": ") by some antivirus engines, although as it has been observed in the post, it is a somewhat smaller threat, which is not developed in Delphi as ⟦MALWARE: plugx⟧ and that keeps a greater resemblance to HttpBrowser in terms of capabilities. However, HttpBrowser does not share code or style of command codes with this sample, so"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "the media, but it does exist — we ’ re like Mossad (we are few and aren ’ t hiring). It ’ s Groove whom the ⟦MALWARE: babuk⟧ ransomware needs to thank for its fame. > Groove rocks, and babuk stinks:) > Challenge: Using a PHP stack + MYSQL + Bootstrap, code"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "It ’ s Groove whom the babuk ransomware needs to thank for its fame. > Groove rocks, and ⟦MALWARE: babuk⟧ stinks:) > Challenge: Using a PHP stack + MYSQL + Bootstrap, code a standard ransomware operators ’ blog in THE RUSSIAN LANGUAGE with the following pages"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "> 2) Groove has never had a ransomware product, nor will that ever change. > 3) The ⟦MALWARE: babuk⟧ team doesn ’ t exist. We rented the ransomware from a coder who could not shoulder the responsibility, got too scared and decided to leave an error in"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "and decided to leave an error in the ESX builder — naturally, to give us a reason to chuck him out (his motives.Fxxx if I know) > ⟦MALWARE: babuk⟧ 2.0, which hit the headlines, is not to be taken seriously and must be regarded as nothing but a very stupid joke > 4) GROOVE is first"
+        },
+        {
+          "document_id": 32,
+          "gold_type": "MALWARE",
+          "gold_text": "justice-department-russian-hackers-notpetya-ukraine",
+          "recognized": false,
+          "status": "missed",
+          "context": "They also sanctioned Russia for attacks against critical infrastructures, such as the [NotPetya cyberattack] (https: / / techcrunch.com / 2020 / 10 / 19 / ⟦MALWARE: justice-department-russian-hackers-notpetya-ukraine⟧ /? guccounter = 1& guce_referrer = aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8& guce_referrer_sig = AQAAAFXn - - JNuclTXDb9t4x95CjUylGBRD3UKgxstdiu_pgbDM4vc1N6oe_wSrLwGqSbmzwoyYf0Y7ZjYIYmSPY07Mc6odFQCMp9s78gvWrdQiEIWAWW-Lz3pL1Ct2nJeKLL5ljr8SiG_gIYtDHm90O0XyaixAYL4 - 9TPtIUOXx3VPkU) affecting Ukraine ’ s power grid back in 2015."
+        }
+      ]
+    },
+    "SecureBERT": {
+      "all": {
+        "lower": {
+          "recognized": 98,
+          "total": 108,
+          "recall": 90.74
+        },
+        "cased": {
+          "recognized": 812,
+          "total": 1087,
+          "recall": 74.7
+        }
+      },
+      "MALWARE": {
+        "lower": {
+          "recognized": 1,
+          "total": 6,
+          "recall": 16.67
+        },
+        "cased": {
+          "recognized": 319,
+          "total": 415,
+          "recall": 76.87
+        }
+      },
+      "GROUP": {
+        "lower": {
+          "recognized": 0,
+          "total": 0,
+          "recall": null
+        },
+        "cased": {
+          "recognized": 111,
+          "total": 213,
+          "recall": 52.11
+        }
+      },
+      "examples_lower_cyber": [
+        {
+          "document_id": 3,
+          "gold_type": "MALWARE",
+          "gold_text": "plugx",
+          "recognized": false,
+          "status": "missed",
+          "context": ") by some antivirus engines, although as it has been observed in the post, it is a somewhat smaller threat, which is not developed in Delphi as ⟦MALWARE: plugx⟧ and that keeps a greater resemblance to HttpBrowser in terms of capabilities. However, HttpBrowser does not share code or style of command codes with this sample, so"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": true,
+          "status": "correct",
+          "context": "the media, but it does exist — we ’ re like Mossad (we are few and aren ’ t hiring). It ’ s Groove whom the ⟦MALWARE: babuk⟧ ransomware needs to thank for its fame. > Groove rocks, and babuk stinks:) > Challenge: Using a PHP stack + MYSQL + Bootstrap, code"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "It ’ s Groove whom the babuk ransomware needs to thank for its fame. > Groove rocks, and ⟦MALWARE: babuk⟧ stinks:) > Challenge: Using a PHP stack + MYSQL + Bootstrap, code a standard ransomware operators ’ blog in THE RUSSIAN LANGUAGE with the following pages"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "> 2) Groove has never had a ransomware product, nor will that ever change. > 3) The ⟦MALWARE: babuk⟧ team doesn ’ t exist. We rented the ransomware from a coder who could not shoulder the responsibility, got too scared and decided to leave an error in"
+        },
+        {
+          "document_id": 14,
+          "gold_type": "MALWARE",
+          "gold_text": "babuk",
+          "recognized": false,
+          "status": "missed",
+          "context": "and decided to leave an error in the ESX builder — naturally, to give us a reason to chuck him out (his motives.Fxxx if I know) > ⟦MALWARE: babuk⟧ 2.0, which hit the headlines, is not to be taken seriously and must be regarded as nothing but a very stupid joke > 4) GROOVE is first"
+        },
+        {
+          "document_id": 32,
+          "gold_type": "MALWARE",
+          "gold_text": "justice-department-russian-hackers-notpetya-ukraine",
+          "recognized": false,
+          "status": "missed",
+          "context": "They also sanctioned Russia for attacks against critical infrastructures, such as the [NotPetya cyberattack] (https: / / techcrunch.com / 2020 / 10 / 19 / ⟦MALWARE: justice-department-russian-hackers-notpetya-ukraine⟧ /? guccounter = 1& guce_referrer = aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8& guce_referrer_sig = AQAAAFXn - - JNuclTXDb9t4x95CjUylGBRD3UKgxstdiu_pgbDM4vc1N6oe_wSrLwGqSbmzwoyYf0Y7ZjYIYmSPY07Mc6odFQCMp9s78gvWrdQiEIWAWW-Lz3pL1Ct2nJeKLL5ljr8SiG_gIYtDHm90O0XyaixAYL4 - 9TPtIUOXx3VPkU) affecting Ukraine ’ s power grid back in 2015."
+        }
+      ]
+    }
+  },
+  "multitoken": {
+    "RoBERTa-base": {
+      "single": {
+        "counts": {
+          "correct": 818,
+          "type": 65,
+          "boundary": 19,
+          "missed": 125
+        },
+        "total": 1027,
+        "pct": {
+          "correct": 79.65,
+          "type": 6.33,
+          "boundary": 1.85,
+          "missed": 12.17
+        }
+      },
+      "multi": {
+        "counts": {
+          "correct": 91,
+          "type": 2,
+          "boundary": 62,
+          "missed": 13
+        },
+        "total": 168,
+        "pct": {
+          "correct": 54.17,
+          "type": 1.19,
+          "boundary": 36.9,
+          "missed": 7.74
+        }
+      },
+      "per_class": {
+        "MALWARE": {
+          "single": {
+            "counts": {
+              "correct": 317,
+              "type": 23,
+              "boundary": 0,
+              "missed": 30
+            },
+            "total": 370,
+            "pct": {
+              "correct": 85.68,
+              "type": 6.22,
+              "boundary": 0.0,
+              "missed": 8.11
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 19,
+              "type": 0,
+              "boundary": 22,
+              "missed": 10
+            },
+            "total": 51,
+            "pct": {
+              "correct": 37.25,
+              "type": 0.0,
+              "boundary": 43.14,
+              "missed": 19.61
+            }
+          }
+        },
+        "GROUP": {
+          "single": {
+            "counts": {
+              "correct": 78,
+              "type": 39,
+              "boundary": 0,
+              "missed": 63
+            },
+            "total": 180,
+            "pct": {
+              "correct": 43.33,
+              "type": 21.67,
+              "boundary": 0.0,
+              "missed": 35.0
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 9,
+              "type": 2,
+              "boundary": 22,
+              "missed": 0
+            },
+            "total": 33,
+            "pct": {
+              "correct": 27.27,
+              "type": 6.06,
+              "boundary": 66.67,
+              "missed": 0.0
+            }
+          }
+        },
+        "ORG": {
+          "single": {
+            "counts": {
+              "correct": 283,
+              "type": 2,
+              "boundary": 8,
+              "missed": 20
+            },
+            "total": 313,
+            "pct": {
+              "correct": 90.42,
+              "type": 0.64,
+              "boundary": 2.56,
+              "missed": 6.39
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 42,
+              "type": 0,
+              "boundary": 15,
+              "missed": 2
+            },
+            "total": 59,
+            "pct": {
+              "correct": 71.19,
+              "type": 0.0,
+              "boundary": 25.42,
+              "missed": 3.39
+            }
+          }
+        },
+        "LOC": {
+          "single": {
+            "counts": {
+              "correct": 140,
+              "type": 1,
+              "boundary": 11,
+              "missed": 12
+            },
+            "total": 164,
+            "pct": {
+              "correct": 85.37,
+              "type": 0.61,
+              "boundary": 6.71,
+              "missed": 7.32
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 21,
+              "type": 0,
+              "boundary": 3,
+              "missed": 1
+            },
+            "total": 25,
+            "pct": {
+              "correct": 84.0,
+              "type": 0.0,
+              "boundary": 12.0,
+              "missed": 4.0
+            }
+          }
+        }
+      }
+    },
+    "SecureBERT": {
+      "single": {
+        "counts": {
+          "correct": 875,
+          "type": 55,
+          "boundary": 1,
+          "missed": 96
+        },
+        "total": 1027,
+        "pct": {
+          "correct": 85.2,
+          "type": 5.36,
+          "boundary": 0.1,
+          "missed": 9.35
+        }
+      },
+      "multi": {
+        "counts": {
+          "correct": 35,
+          "type": 0,
+          "boundary": 122,
+          "missed": 11
+        },
+        "total": 168,
+        "pct": {
+          "correct": 20.83,
+          "type": 0.0,
+          "boundary": 72.62,
+          "missed": 6.55
+        }
+      },
+      "per_class": {
+        "MALWARE": {
+          "single": {
+            "counts": {
+              "correct": 320,
+              "type": 10,
+              "boundary": 0,
+              "missed": 40
+            },
+            "total": 370,
+            "pct": {
+              "correct": 86.49,
+              "type": 2.7,
+              "boundary": 0.0,
+              "missed": 10.81
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 0,
+              "type": 0,
+              "boundary": 44,
+              "missed": 7
+            },
+            "total": 51,
+            "pct": {
+              "correct": 0.0,
+              "type": 0.0,
+              "boundary": 86.27,
+              "missed": 13.73
+            }
+          }
+        },
+        "GROUP": {
+          "single": {
+            "counts": {
+              "correct": 111,
+              "type": 34,
+              "boundary": 0,
+              "missed": 35
+            },
+            "total": 180,
+            "pct": {
+              "correct": 61.67,
+              "type": 18.89,
+              "boundary": 0.0,
+              "missed": 19.44
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 0,
+              "type": 0,
+              "boundary": 32,
+              "missed": 1
+            },
+            "total": 33,
+            "pct": {
+              "correct": 0.0,
+              "type": 0.0,
+              "boundary": 96.97,
+              "missed": 3.03
+            }
+          }
+        },
+        "ORG": {
+          "single": {
+            "counts": {
+              "correct": 287,
+              "type": 9,
+              "boundary": 0,
+              "missed": 17
+            },
+            "total": 313,
+            "pct": {
+              "correct": 91.69,
+              "type": 2.88,
+              "boundary": 0.0,
+              "missed": 5.43
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 35,
+              "type": 0,
+              "boundary": 21,
+              "missed": 3
+            },
+            "total": 59,
+            "pct": {
+              "correct": 59.32,
+              "type": 0.0,
+              "boundary": 35.59,
+              "missed": 5.08
+            }
+          }
+        },
+        "LOC": {
+          "single": {
+            "counts": {
+              "correct": 157,
+              "type": 2,
+              "boundary": 1,
+              "missed": 4
+            },
+            "total": 164,
+            "pct": {
+              "correct": 95.73,
+              "type": 1.22,
+              "boundary": 0.61,
+              "missed": 2.44
+            }
+          },
+          "multi": {
+            "counts": {
+              "correct": 0,
+              "type": 0,
+              "boundary": 25,
+              "missed": 0
+            },
+            "total": 25,
+            "pct": {
+              "correct": 0.0,
+              "type": 0.0,
+              "boundary": 100.0,
+              "missed": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "boundary_punctuation": {
+    "RoBERTa-base": {
+      "total_boundary": 78,
+      "punct_only": 14,
+      "punct_only_pct": 17.95,
+      "gold_carries_punct": 4,
+      "examples": [
+        {
+          "document_id": 0,
+          "gold_span": [
+            1235,
+            1236
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot.",
+          "pred_span": [
+            1235,
+            1235
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "Finally, the file is renamed from application1 \\ _ form.pdf to support.exe and executed. Here, support.exe is ⟨MALWARE: ⟦MALWARE: Trickbot⟩ .⟧!",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 0,
+          "gold_span": [
+            1948,
+            1949
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot |",
+          "pred_span": [
+            1948,
+            1948
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "/ dll / assistant.php blomsterhuset-villaflora.dk / assistant.php d15k2d11r6t6rl.cloudfront.net / public / users / beefree * * C & C: * * | Domain | Payload | | jolantagraban.pl | ⟨MALWARE: ⟦MALWARE: Trickbot⟩ |⟧ | glareestradad.com | BazarLoader | | francopublicg.com | BazarLoader |",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1568,
+            1568
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Lab52",
+          "pred_span": [
+            1568,
+            1569
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Lab52 ’",
+          "context": "| 382b3d3bb1be4f14dbc1e82a34946a52795288867ed86c6c43e4f981729be4fc | Dll | | 3493331e8f6151a37a48d11243e0fa32e756e8ca78a454912630865b48a43693 | TokyoX ciphered | | 6370aa86e4bd2079913553bf34a5fe983b54d4907d168b278d6fe3caaf278d13 | Zip File | | 31.192.107 [.] 187: 443 | C2 | Customers with ⟨ORG: ⟦ORG: Lab52⟧ ’⟩ s APT intelligence private feed service already have more tools and means of detection for this campaign. In case of having threat hunting service or being client of",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 3,
+          "gold_span": [
+            1615,
+            1615
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Lab52",
+          "pred_span": [
+            1615,
+            1616
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Lab52 ’",
+          "context": "In case of having threat hunting service or being client of S2Grupo CERT, this intelligence has already been applied. If you need more information about ⟨ORG: ⟦ORG: Lab52⟧ ’⟩ s private APT intelligence feed service, you can contact us through the [following link] (https: / / lab52. io / contact)",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 4,
+          "gold_span": [
+            723,
+            727
+          ],
+          "gold_type": "ORG",
+          "gold_text": "German Federal Foreign Office.",
+          "pred_span": [
+            723,
+            726
+          ],
+          "pred_type": "ORG",
+          "pred_text": "German Federal Foreign Office",
+          "context": "completed in the MS Office Word application. For the document with MD5 hash: 4cf8b660a79fc1b7cc4ea6422a02347d, seen in Figure 1, the cover image is the logo of the ⟨ORG: ⟦ORG: German Federal Foreign Office⟩ .⟧!",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 5,
+          "gold_span": [
+            1052,
+            1052
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Google",
+          "pred_span": [
+            1052,
+            1053
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Google ’",
+          "context": "thereafter, [ProofPoint researchers] (https: / / www.proofpoint.com / us / threat-insight / post / psixbot-now-using-google-dns-over-https-and-possible-new-sexploitation-module) detailed a new variant of the PsiXBot malware incorporating ⟨ORG: ⟦ORG: Google⟧ ’⟩ s DoH service. Malware authors implement DoH in their attack operations because a victim ’ s DNS traffic will mostly bypass the organization ’ s DNS infrastructure,",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 8,
+          "gold_span": [
+            2678,
+            2679
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "SquirrelWaffle.",
+          "pred_span": [
+            2678,
+            2678
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "SquirrelWaffle",
+          "context": "r * * This second-stage payload will be written to a filename that consists of eleven random alphanumeric characters appended with a. txt extension, and then executed by ⟨MALWARE: ⟦MALWARE: SquirrelWaffle⟩ .⟧ Zscaler ThreatLabz has observed Squirrelwaffle deliver an executable file with the MD5 hash 116301FD453397FDF3CB291341924147.",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 10,
+          "gold_span": [
+            161,
+            161
+          ],
+          "gold_type": "ORG",
+          "gold_text": "Atlassian",
+          "pred_span": [
+            161,
+            162
+          ],
+          "pred_type": "ORG",
+          "pred_text": "Atlassian ’",
+          "context": "their tactics including exfiltrating and publishing their first victim's data. We'll break down one of their attacks, which started with initial access through exploiting a vulnerability in [⟨ORG: ⟦ORG: Atlassian⟧ ’⟩ s Confluence collaboration software] (https: / / news.sophos.com / en-us / 2021 / 10 / 04 / atom-silo-ransomware-actors-use-confluence-exploit-dll-side-load-for-stealthy-attack /). The ransomware operators planted a",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        }
+      ]
+    },
+    "SecureBERT": {
+      "total_boundary": 194,
+      "punct_only": 7,
+      "punct_only_pct": 3.61,
+      "gold_carries_punct": 7,
+      "examples": [
+        {
+          "document_id": 0,
+          "gold_span": [
+            1235,
+            1236
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot.",
+          "pred_span": [
+            1235,
+            1235
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "Finally, the file is renamed from application1 \\ _ form.pdf to support.exe and executed. Here, support.exe is ⟨MALWARE: ⟦MALWARE: Trickbot⟩ .⟧!",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 0,
+          "gold_span": [
+            1948,
+            1949
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "Trickbot |",
+          "pred_span": [
+            1948,
+            1948
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "Trickbot",
+          "context": "/ dll / assistant.php blomsterhuset-villaflora.dk / assistant.php d15k2d11r6t6rl.cloudfront.net / public / users / beefree * * C & C: * * | Domain | Payload | | jolantagraban.pl | ⟨MALWARE: ⟦MALWARE: Trickbot⟩ |⟧ | glareestradad.com | BazarLoader | | francopublicg.com | BazarLoader |",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 8,
+          "gold_span": [
+            2678,
+            2679
+          ],
+          "gold_type": "MALWARE",
+          "gold_text": "SquirrelWaffle.",
+          "pred_span": [
+            2678,
+            2678
+          ],
+          "pred_type": "MALWARE",
+          "pred_text": "SquirrelWaffle",
+          "context": "r * * This second-stage payload will be written to a filename that consists of eleven random alphanumeric characters appended with a. txt extension, and then executed by ⟨MALWARE: ⟦MALWARE: SquirrelWaffle⟩ .⟧ Zscaler ThreatLabz has observed Squirrelwaffle deliver an executable file with the MD5 hash 116301FD453397FDF3CB291341924147.",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 14,
+          "gold_span": [
+            3698,
+            3699
+          ],
+          "gold_type": "LOC",
+          "gold_text": "U.S.",
+          "pred_span": [
+            3698,
+            3698
+          ],
+          "pred_type": "LOC",
+          "pred_text": "U.S",
+          "context": "this, data from old Babuk victims is still hosted on this server. The ATR team found, among others, leaks that belong to: * a major ⟨LOC: ⟦LOC: U.S⟩ .⟧ sports team, * a British IT service provider, * an Italian pharmaceutical company, * a major US police department, * a US based interior shop.",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 16,
+          "gold_span": [
+            929,
+            930
+          ],
+          "gold_type": "LOC",
+          "gold_text": "U.S.",
+          "pred_span": [
+            929,
+            929
+          ],
+          "pred_type": "LOC",
+          "pred_text": "U.S",
+          "context": ": / / www.cnn.com / 2021 / 09 / 23 / politics / suspected-foreign-hack-houston / index.html) at the Port of Houston, one of the largest ports on the ⟨LOC: ⟦LOC: U.S⟩ .⟧ Gulf Coast.",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 26,
+          "gold_span": [
+            373,
+            374
+          ],
+          "gold_type": "LOC",
+          "gold_text": "U.S.",
+          "pred_span": [
+            373,
+            373
+          ],
+          "pred_type": "LOC",
+          "pred_text": "U.S",
+          "context": "organizations. These changes were short lived: by June 2021 the REvil RaaS operators lifted previous bans and promised additional benefits to affiliates who were willing to attack any ⟨LOC: ⟦LOC: U.S⟩ .⟧ - based company or organization, which likely included government entities.",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        },
+        {
+          "document_id": 26,
+          "gold_span": [
+            665,
+            666
+          ],
+          "gold_type": "LOC",
+          "gold_text": "U.S.",
+          "pred_span": [
+            665,
+            665
+          ],
+          "pred_type": "LOC",
+          "pred_text": "U.S",
+          "context": "someone access to municipalities in Eastern Europe. In April 2021, we observed another actor offer to sell information about an SQLi vulnerability allegedly impacting resources belonging to a ⟨LOC: ⟦LOC: U.S⟩ .⟧ - based government entity in Colorado.",
+          "diagnostic": "boundary error that differs only by edge punctuation"
+        }
+      ]
+    }
+  },
+  "cyber_vs_context": {
+    "per_model": {
+      "RoBERTa-base": {
+        "micro": {
+          "mean": 74.36,
+          "std": 0.81
+        },
+        "per_class": {
+          "MALWARE": {
+            "mean": 72.92,
+            "std": 0.3,
+            "support": 421
+          },
+          "GROUP": {
+            "mean": 46.11,
+            "std": 2.79,
+            "support": 213
+          },
+          "ORG": {
+            "mean": 82.92,
+            "std": 1.85,
+            "support": 372
+          },
+          "LOC": {
+            "mean": 84.83,
+            "std": 1.27,
+            "support": 189
+          }
+        }
+      },
+      "SecureBERT": {
+        "micro": {
+          "mean": 68.59,
+          "std": 1.97
+        },
+        "per_class": {
+          "MALWARE": {
+            "mean": 67.51,
+            "std": 1.78,
+            "support": 421
+          },
+          "GROUP": {
+            "mean": 54.56,
+            "std": 3.19,
+            "support": 213
+          },
+          "ORG": {
+            "mean": 75.92,
+            "std": 5.53,
+            "support": 372
+          },
+          "LOC": {
+            "mean": 68.39,
+            "std": 1.2,
+            "support": 189
+          }
+        }
+      }
+    },
+    "paper_reference": {
+      "ORG": 86,
+      "LOC": 84,
+      "MALWARE": 69,
+      "GROUP": 49
+    }
+  }
+}

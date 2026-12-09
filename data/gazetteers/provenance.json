@@ -1,0 +1,370 @@
+{
+  "generated_at": "2026-07-18T12:14:17.208159",
+  "script": "src.baseline.build_gazetteers",
+  "repository": "https://github.com/mitre/cti",
+  "commit": {
+    "requested_ref": "master",
+    "sha": "ea1adfe1a68ca3dcfe2dd883180b8cf10a988824",
+    "committed_at": "2026-06-08T14:09:39Z",
+    "api_url": "https://api.github.com/repos/mitre/cti/commits/master",
+    "resolution_error": null
+  },
+  "domains": [
+    "enterprise-attack"
+  ],
+  "sources": {
+    "enterprise-attack": {
+      "origin": "https://raw.githubusercontent.com/mitre/cti/ea1adfe1a68ca3dcfe2dd883180b8cf10a988824/enterprise-attack/enterprise-attack.json",
+      "bytes": 47450483,
+      "sha256": "fc783039f17fba646f79448f1322996457c658a9474f6d14c3bc924a2cf1c97d",
+      "bundle_id": "bundle--6a1237ca-4d75-413b-90d1-afacde81fed0",
+      "spec_version": "2.0",
+      "attack_collection": {
+        "name": null,
+        "version": null,
+        "modified": null
+      }
+    }
+  },
+  "extraction": {
+    "class_to_stix_type": {
+      "MALWARE": "malware",
+      "GROUP": "intrusion-set"
+    },
+    "alias_fields": {
+      "malware": "x_mitre_aliases",
+      "intrusion-set": "aliases"
+    },
+    "filters": [
+      "type='tool' excluded from the MALWARE gazetteer: ATT&CK keeps malware and tools apart, and the dataset annotates TOOL as a separate class that the project remaps to 'O'. Including them would produce systematic false positives.",
+      "objects with revoked=true excluded",
+      "objects with x_mitre_deprecated=true excluded",
+      "all aliases included besides the canonical name"
+    ]
+  },
+  "collisions": {
+    "policy": "A surface form found in both classes is assigned to the class where it is the canonical name, if that holds for one class only. If it is canonical in both or an alias in both, it is excluded from both gazetteers: without context a matcher cannot disambiguate it, and picking one at random would add a systematic error. The rule uses only information from the source and never looks at the dataset annotations.",
+    "n_keys_in_both": 19,
+    "n_resolved_by_canonical": 4,
+    "n_excluded_ambiguous": 15,
+    "resolved_by_canonical": [
+      {
+        "key": "ixeshe",
+        "surfaces": [
+          "IXESHE",
+          "Ixeshe"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0015"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0005"
+        ],
+        "winner": "MALWARE"
+      },
+      {
+        "key": "keyboy",
+        "surfaces": [
+          "KeyBoy"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0387"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0081"
+        ],
+        "winner": "MALWARE"
+      },
+      {
+        "key": "play",
+        "surfaces": [
+          "Play"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S1162"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G1040"
+        ],
+        "winner": "GROUP"
+      },
+      {
+        "key": "strongpity",
+        "surfaces": [
+          "StrongPity"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0491"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0056"
+        ],
+        "winner": "MALWARE"
+      }
+    ],
+    "excluded_ambiguous": [
+      {
+        "key": "akira",
+        "surfaces": [
+          "Akira"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S1129"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G1024"
+        ],
+        "winner": null
+      },
+      {
+        "key": "anunak",
+        "surfaces": [
+          "Anunak"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0030"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0008"
+        ],
+        "winner": null
+      },
+      {
+        "key": "applejeus",
+        "surfaces": [
+          "AppleJeus"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0584"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G1049"
+        ],
+        "winner": null
+      },
+      {
+        "key": "carbanak",
+        "surfaces": [
+          "Carbanak"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0030"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G0008"
+        ],
+        "winner": null
+      },
+      {
+        "key": "cozybear",
+        "surfaces": [
+          "Cozy Bear",
+          "CozyBear"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0046"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0016"
+        ],
+        "winner": null
+      },
+      {
+        "key": "cozyduke",
+        "surfaces": [
+          "CozyDuke"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0046"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0016"
+        ],
+        "winner": null
+      },
+      {
+        "key": "evilnum",
+        "surfaces": [
+          "EVILNUM",
+          "Evilnum"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0568"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G0120"
+        ],
+        "winner": null
+      },
+      {
+        "key": "machete",
+        "surfaces": [
+          "Machete"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0409"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G0095"
+        ],
+        "winner": null
+      },
+      {
+        "key": "pirpi",
+        "surfaces": [
+          "Pirpi"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0063"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0022"
+        ],
+        "winner": null
+      },
+      {
+        "key": "projectsauron",
+        "surfaces": [
+          "ProjectSauron"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0125"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0041"
+        ],
+        "winner": null
+      },
+      {
+        "key": "rtm",
+        "surfaces": [
+          "RTM"
+        ],
+        "malware_is_canonical": true,
+        "malware_attack_ids": [
+          "S0148"
+        ],
+        "group_is_canonical": true,
+        "group_attack_ids": [
+          "G0048"
+        ],
+        "winner": null
+      },
+      {
+        "key": "sednit",
+        "surfaces": [
+          "Sednit"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0044"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0007"
+        ],
+        "winner": null
+      },
+      {
+        "key": "snake",
+        "surfaces": [
+          "Snake"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0022"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0010"
+        ],
+        "winner": null
+      },
+      {
+        "key": "sofacy",
+        "surfaces": [
+          "Sofacy"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0137"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0007"
+        ],
+        "winner": null
+      },
+      {
+        "key": "whitebear",
+        "surfaces": [
+          "WhiteBear"
+        ],
+        "malware_is_canonical": false,
+        "malware_attack_ids": [
+          "S0168"
+        ],
+        "group_is_canonical": false,
+        "group_attack_ids": [
+          "G0010"
+        ],
+        "winner": null
+      }
+    ]
+  },
+  "counts": {
+    "source_objects": {
+      "MALWARE": 726,
+      "GROUP": 174
+    },
+    "keys_before_collision_resolution": {
+      "MALWARE": 984,
+      "GROUP": 589
+    },
+    "keys_after_collision_resolution": {
+      "MALWARE": 968,
+      "GROUP": 571
+    },
+    "surface_forms_written": {
+      "MALWARE": 973,
+      "GROUP": 572
+    }
+  },
+  "files": {
+    "MALWARE": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/data/gazetteers/malware.txt",
+    "GROUP": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/data/gazetteers/groups.txt",
+    "ambiguous_excluded": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/data/gazetteers/ambiguous_excluded.txt"
+  },
+  "reproducibility": {
+    "note": "ATT&CK is updated continuously: rebuilding the gazetteers from the repository tip at another time gives different dictionaries and therefore different metrics. The command below rebuilds exactly these files. The .txt files are versioned in the repository anyway, which is the definitive freeze.",
+    "rebuild_command": "python -m src.baseline.build_gazetteers --ref ea1adfe1a68ca3dcfe2dd883180b8cf10a988824 --domains enterprise-attack"
+  }
+}

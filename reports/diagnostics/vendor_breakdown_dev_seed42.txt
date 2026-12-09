@@ -1,0 +1,63 @@
+Building the doc_id -> vendor map from data/anno-ctr-lrec-coling-2024/AnnoCTR/text/dev
+
+doc_id -> vendor map:
+  doc   0: QuoIntelligence
+  doc   1: Lab52
+  doc   2: Intel471
+  doc   3: ProofPoint
+  doc   4: Intel471
+  doc   5: ZScaler
+  doc   6: ProofPoint
+  doc   7: ZScaler
+  doc   8: Lab52
+  doc   9: Intel471
+  doc  10: ZScaler
+  doc  11: Lab52
+  doc  12: Intel471
+  doc  13: ProofPoint
+  doc  14: ProofPoint
+  doc  15: ZScaler
+
+=== Summary per vendor (strict entity-level F1 per class) ===
+Vendor              #doc     #tok |  MALWARE    GROUP      ORG      LOC    Micro
+--------------------------------------------------------------------------------
+Intel471               4     4917 |   41.67     0.00    85.71    45.90     50.53
+ProofPoint             4     8293 |   69.72    97.39    76.19    76.42     77.83
+ZScaler                4    33311 |   62.67    44.44    54.84    93.33     60.40
+Lab52                  3     5114 |   56.00    76.92    64.86    90.57     81.14
+QuoIntelligence        1     3022 |    0.00*   66.67    72.73    70.59     71.43
+  (* = class absent from gold and pred for the vendor)
+
+=== Detailed counts (gold / pred / exact matches) per vendor ===
+
+  Intel471 (4 documents, 4917 tokens):
+    MALWARE : gold=  15  pred=  33  match=  10  miss=   5  spurious=  23
+    GROUP   : gold=  17  pred=   8  match=   0  miss=  17  spurious=   8
+    ORG     : gold=  28  pred=  28  match=  24  miss=   4  spurious=   4
+    LOC     : gold=  41  pred=  20  match=  14  miss=  27  spurious=   6
+
+  ProofPoint (4 documents, 8293 tokens):
+    MALWARE : gold= 122  pred=  96  match=  76  miss=  46  spurious=  20
+    GROUP   : gold=  57  pred=  58  match=  56  miss=   1  spurious=   2
+    ORG     : gold= 101  pred=  88  match=  72  miss=  29  spurious=  16
+    LOC     : gold=  70  pred=  53  match=  47  miss=  23  spurious=   6
+
+  ZScaler (4 documents, 33311 tokens):
+    MALWARE : gold=  62  pred=  88  match=  47  miss=  15  spurious=  41
+    GROUP   : gold=   5  pred=   4  match=   2  miss=   3  spurious=   2
+    ORG     : gold=  60  pred=  64  match=  34  miss=  26  spurious=  30
+    LOC     : gold=   7  pred=   8  match=   7  miss=   0  spurious=   1
+
+  Lab52 (3 documents, 5114 tokens):
+    MALWARE : gold=  15  pred=  10  match=   7  miss=   8  spurious=   3
+    GROUP   : gold=  18  pred=  21  match=  15  miss=   3  spurious=   6
+    ORG     : gold=  46  pred=  28  match=  24  miss=  22  spurious=   4
+    LOC     : gold= 100  pred= 112  match=  96  miss=   4  spurious=  16
+
+  QuoIntelligence (1 documents, 3022 tokens):
+    MALWARE : gold=   0  pred=   0  match=   0  miss=   0  spurious=   0
+    GROUP   : gold=   2  pred=   4  match=   2  miss=   0  spurious=   2
+    ORG     : gold=  22  pred=  22  match=  16  miss=   6  spurious=   6
+    LOC     : gold=  15  pred=  19  match=  12  miss=   3  spurious=   7
+
+[sanity] total aggregated gold entities: 803, total pred: 764

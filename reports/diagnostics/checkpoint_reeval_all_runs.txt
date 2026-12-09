@@ -1,0 +1,240 @@
+=== Re-evaluation of roberta_seed42 ===
+  model      : roberta-base (seed 42)
+  checkpoint : outputs/runs/roberta_seed42/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/roberta-base
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17238.41it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              71.6018     71.6018   +0.0000
+  F1 macro              72.4320     72.4320   +0.0000
+  Precision micro       73.4293     73.4293   +0.0000
+  Recall micro          69.8630     69.8630   +0.0000
+  F1 MALWARE            63.4921     63.4921   +0.0000
+  F1 GROUP              77.3196     77.3196   +0.0000
+  F1 ORG                69.8152     69.8152   +0.0000
+  F1 LOC                79.1011     79.1011   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of roberta_seed123 ===
+  model      : roberta-base (seed 123)
+  checkpoint : outputs/runs/roberta_seed123/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/roberta-base
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14777.04it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              67.1053     67.1053   +0.0000
+  F1 macro              68.2986     68.2986   +0.0000
+  Precision micro       71.1297     71.1297   +0.0000
+  Recall micro          63.5118     63.5118   +0.0000
+  F1 MALWARE            45.6731     45.6731   +0.0000
+  F1 GROUP              77.7202     77.7202   +0.0000
+  F1 ORG                70.9278     70.9278   +0.0000
+  F1 LOC                78.8732     78.8732   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of roberta_seed456 ===
+  model      : roberta-base (seed 456)
+  checkpoint : outputs/runs/roberta_seed456/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/roberta-base
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15335.80it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              69.2010     69.2010   +0.0000
+  F1 macro              70.8162     70.8162   +0.0000
+  Precision micro       71.6956     71.6956   +0.0000
+  Recall micro          66.8742     66.8742   +0.0000
+  F1 MALWARE            54.9654     54.9654   +0.0000
+  F1 GROUP              81.0526     81.0526   +0.0000
+  F1 ORG                68.5950     68.5950   +0.0000
+  F1 LOC                78.6517     78.6517   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of roberta_seed789 ===
+  model      : roberta-base (seed 789)
+  checkpoint : outputs/runs/roberta_seed789/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/roberta-base
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14015.29it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              70.5584     70.5584   +0.0000
+  F1 macro              72.4674     72.4674   +0.0000
+  Precision micro       71.9276     71.9276   +0.0000
+  Recall micro          69.2403     69.2403   +0.0000
+  F1 MALWARE            63.6364     63.6364   +0.0000
+  F1 GROUP              83.2432     83.2432   +0.0000
+  F1 ORG                65.2361     65.2361   +0.0000
+  F1 LOC                77.7538     77.7538   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of roberta_seed1024 ===
+  model      : roberta-base (seed 1024)
+  checkpoint : outputs/runs/roberta_seed1024/checkpoint-245
+  split      : dev
+  dataset    : outputs/processed/roberta-base
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11269.68it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              70.9974     70.9974   +0.0000
+  F1 macro              72.6708     72.6708   +0.0000
+  Precision micro       75.0347     75.0347   +0.0000
+  Recall micro          67.3724     67.3724   +0.0000
+  F1 MALWARE            59.7990     59.7990   +0.0000
+  F1 GROUP              84.3750     84.3750   +0.0000
+  F1 ORG                67.7618     67.7618   +0.0000
+  F1 LOC                78.7472     78.7472   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of securebert_seed42 ===
+  model      : ehsanaghaei/SecureBERT (seed 42)
+  checkpoint : outputs/runs/securebert_seed42/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/ehsanaghaei__SecureBERT
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14416.40it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              67.6961     67.6961   +0.0000
+  F1 macro              69.9420     69.9420   +0.0000
+  Precision micro       67.1569     67.1569   +0.0000
+  Recall micro          68.2441     68.2441   +0.0000
+  F1 MALWARE            66.5148     66.5148   +0.0000
+  F1 GROUP              82.5871     82.5871   +0.0000
+  F1 ORG                67.9739     67.9739   +0.0000
+  F1 LOC                62.6923     62.6923   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of securebert_seed123 ===
+  model      : ehsanaghaei/SecureBERT (seed 123)
+  checkpoint : outputs/runs/securebert_seed123/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/ehsanaghaei__SecureBERT
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26349.29it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              66.2103     66.2103   +0.0000
+  F1 macro              68.2242     68.2242   +0.0000
+  Precision micro       66.1692     66.1692   +0.0000
+  Recall micro          66.2516     66.2516   +0.0000
+  F1 MALWARE            61.7117     61.7117   +0.0000
+  F1 GROUP              80.0000     80.0000   +0.0000
+  F1 ORG                67.8186     67.8186   +0.0000
+  F1 LOC                63.3663     63.3663   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of securebert_seed456 ===
+  model      : ehsanaghaei/SecureBERT (seed 456)
+  checkpoint : outputs/runs/securebert_seed456/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/ehsanaghaei__SecureBERT
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12206.30it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              62.4313     62.4313   +0.0000
+  F1 macro              65.2908     65.2908   +0.0000
+  Precision micro       61.2710     61.2710   +0.0000
+  Recall micro          63.6364     63.6364   +0.0000
+  F1 MALWARE            61.9718     61.9718   +0.0000
+  F1 GROUP              80.8511     80.8511   +0.0000
+  F1 ORG                53.8614     53.8614   +0.0000
+  F1 LOC                64.4788     64.4788   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of securebert_seed789 ===
+  model      : ehsanaghaei/SecureBERT (seed 789)
+  checkpoint : outputs/runs/securebert_seed789/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/ehsanaghaei__SecureBERT
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12427.10it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              63.6145     63.6145   +0.0000
+  F1 macro              66.5698     66.5698   +0.0000
+  Precision micro       61.6103     61.6103   +0.0000
+  Recall micro          65.7534     65.7534   +0.0000
+  F1 MALWARE            59.7895     59.7895   +0.0000
+  F1 GROUP              83.0601     83.0601   +0.0000
+  F1 ORG                58.0376     58.0376   +0.0000
+  F1 LOC                65.3920     65.3920   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).
+=== Re-evaluation of securebert_seed1024 ===
+  model      : ehsanaghaei/SecureBERT (seed 1024)
+  checkpoint : outputs/runs/securebert_seed1024/checkpoint-280
+  split      : dev
+  dataset    : outputs/processed/ehsanaghaei__SecureBERT
+  mode       : read-only
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14978.85it/s]
+
+  Document-level evaluation on 16 documents (523 chunks)...
+
+  Metric                recorded   recomputed     delta
+  -----------------------------------------------------
+  F1 micro              63.5697     63.5697   +0.0000
+  F1 macro              66.2401     66.2401   +0.0000
+  Precision micro       62.4250     62.4250   +0.0000
+  Recall micro          64.7572     64.7572   +0.0000
+  F1 MALWARE            63.4703     63.4703   +0.0000
+  F1 GROUP              81.2500     81.2500   +0.0000
+  F1 ORG                56.1475     56.1475   +0.0000
+  F1 LOC                64.0927     64.0927   +0.0000
+
+  VERDICT: identical metrics (max delta 0.00e+00 points). The model evaluated during the run was the declared checkpoint.
+
+  No file modified (read-only mode).

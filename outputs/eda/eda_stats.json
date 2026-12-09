@@ -1,0 +1,146 @@
+{
+  "split_sizes": {
+    "train": {
+      "n_documents": 70,
+      "n_tokens": 148940
+    },
+    "dev": {
+      "n_documents": 16,
+      "n_tokens": 54657
+    },
+    "test": {
+      "n_documents": 34,
+      "n_tokens": 64822
+    }
+  },
+  "entity_counts": {
+    "train": {
+      "MALWARE": 1034,
+      "GROUP": 401,
+      "ORG": 928,
+      "LOC": 732
+    },
+    "dev": {
+      "MALWARE": 214,
+      "GROUP": 99,
+      "ORG": 257,
+      "LOC": 233
+    },
+    "test": {
+      "MALWARE": 421,
+      "GROUP": 213,
+      "ORG": 372,
+      "LOC": 189
+    }
+  },
+  "word_length_stats": {
+    "train": {
+      "mean": 2127.714285714286,
+      "median": 1919.0,
+      "max": 5391,
+      "p95": 4770.049999999999,
+      "p99": 5327.52
+    },
+    "dev": {
+      "mean": 3416.0625,
+      "median": 1372.5,
+      "max": 23865,
+      "p95": 9903.0,
+      "p99": 21072.599999999995
+    },
+    "test": {
+      "mean": 1906.5294117647059,
+      "median": 1604.5,
+      "max": 4644,
+      "p95": 4586.2,
+      "p99": 4627.5
+    }
+  },
+  "subtoken_length_stats": {
+    "train_roberta": {
+      "mean": 2925.1714285714284,
+      "max": 9640,
+      "p95": 7243.899999999996,
+      "p99": 8868.580000000002,
+      "pct_over_512": 98.57142857142858
+    },
+    "train_securebert": {
+      "mean": 2941.9714285714285,
+      "max": 9503,
+      "p95": 7223.549999999996,
+      "p99": 8716.400000000003,
+      "pct_over_512": 97.14285714285714
+    },
+    "dev_roberta": {
+      "mean": 12446.6875,
+      "max": 156619,
+      "p95": 44778.25,
+      "p99": 134250.84999999995,
+      "pct_over_512": 100.0
+    },
+    "dev_securebert": {
+      "mean": 12392.5625,
+      "max": 155614,
+      "p95": 44449.75,
+      "p99": 133381.14999999994,
+      "pct_over_512": 100.0
+    },
+    "test_roberta": {
+      "mean": 2649.9411764705883,
+      "max": 6976,
+      "p95": 5982.999999999999,
+      "p99": 6725.530000000002,
+      "pct_over_512": 100.0
+    },
+    "test_securebert": {
+      "mean": 2633.6470588235293,
+      "max": 7100,
+      "p95": 5939.199999999999,
+      "p99": 6843.920000000001,
+      "pct_over_512": 100.0
+    }
+  },
+  "tokenizer_equivalence": {
+    "vocab_size_roberta": 50265,
+    "vocab_size_securebert": 50265,
+    "vocab_sizes_equal": true
+  },
+  "train_test_overlap": [
+    {
+      "class": "MALWARE",
+      "train_unique": 124,
+      "test_unique": 53,
+      "overlap_unique": 23,
+      "% test_unique_seen_in_train": 43.4,
+      "test_occurrences": 421,
+      "% test_occurrences_seen": 45.6
+    },
+    {
+      "class": "GROUP",
+      "train_unique": 80,
+      "test_unique": 42,
+      "overlap_unique": 12,
+      "% test_unique_seen_in_train": 28.6,
+      "test_occurrences": 213,
+      "% test_occurrences_seen": 21.6
+    },
+    {
+      "class": "ORG",
+      "train_unique": 180,
+      "test_unique": 64,
+      "overlap_unique": 22,
+      "% test_unique_seen_in_train": 34.4,
+      "test_occurrences": 372,
+      "% test_occurrences_seen": 81.7
+    },
+    {
+      "class": "LOC",
+      "train_unique": 187,
+      "test_unique": 62,
+      "overlap_unique": 41,
+      "% test_unique_seen_in_train": 66.1,
+      "test_occurrences": 189,
+      "% test_occurrences_seen": 85.2
+    }
+  ]
+}

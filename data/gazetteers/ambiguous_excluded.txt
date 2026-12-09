@@ -1,0 +1,23 @@
+# Surface forms listed both as malware and as groups in ATT&CK
+# and excluded from both gazetteers because they cannot be told
+# apart without context (canonical in both classes, or an alias
+# in both). See provenance.json for the full rule.
+#
+# format: <surface> <TAB> <ATT&CK malware id> <TAB> <ATT&CK group id>
+Akira	S1129	G1024
+Anunak	S0030	G0008
+AppleJeus	S0584	G1049
+Carbanak	S0030	G0008
+Cozy Bear	S0046	G0016
+CozyBear	S0046	G0016
+CozyDuke	S0046	G0016
+EVILNUM	S0568	G0120
+Evilnum	S0568	G0120
+Machete	S0409	G0095
+Pirpi	S0063	G0022
+ProjectSauron	S0125	G0041
+RTM	S0148	G0048
+Sednit	S0044	G0007
+Snake	S0022	G0010
+Sofacy	S0137	G0007
+WhiteBear	S0168	G0010

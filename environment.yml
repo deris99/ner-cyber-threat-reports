@@ -1,0 +1,41 @@
+name: progetto-nlp
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11.15
+  - pip
+
+  - pip:
+      # PyTorch with CUDA 12.4, official PyTorch wheels
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.6.0
+      - torchvision==0.21.0
+      - torchaudio==2.6.0
+
+      # Scientific stack
+      - numpy==2.4.3
+      - pandas==3.0.2
+      - scikit-learn==1.8.0
+      - matplotlib==3.10.8
+      - tqdm==4.67.3
+
+      # Notebook
+      - jupyter==1.1.1
+      - ipykernel==7.2.0
+
+      # NLP / Hugging Face
+      - transformers==5.5.4
+      - datasets==4.8.4
+      - evaluate==0.4.6
+      - seqeval==1.2.2
+      - accelerate==1.13.0
+
+      # Non-transformer baseline (off-the-shelf NER for ORG/LOC)
+      - spacy==3.8.14
+      # The spaCy model is not on PyPI and installs from the official release.
+      # Pinning it here, instead of `python -m spacy download`, fixes the exact
+      # model version, which shapes the baseline results as much as the library.
+      - https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl

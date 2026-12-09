@@ -1,0 +1,72 @@
+{
+  "run": {
+    "name": "securebert_seed42",
+    "model_name": "ehsanaghaei/SecureBERT",
+    "seed": 42,
+    "evaluated_at": "2026-07-18T17:56:22.847932",
+    "split": "test",
+    "checkpoint": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/runs/securebert_seed42/checkpoint-280",
+    "processed_dir": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/processed/ehsanaghaei__SecureBERT",
+    "batch_size": 8
+  },
+  "dev_selection": {
+    "metric_for_best_model": "f1",
+    "best_metric_value_dev_chunk_level": 0.6776379477250727,
+    "best_checkpoint_path": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/runs/securebert_seed42/checkpoint-280",
+    "source_metrics_json": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/runs/securebert_seed42/metrics.json",
+    "note": "The checkpoint was chosen during training by maximizing the chunk-level entity-level F1 on the dev set (metric_for_best_model). The test evaluation here had no influence on this choice."
+  },
+  "test_metrics_document_level": {
+    "precision": 0.6656912948061449,
+    "recall": 0.7615062761506276,
+    "f1": 0.7103825136612022,
+    "precision_macro": 0.6574783248612192,
+    "recall_macro": 0.7443752502442895,
+    "f1_macro": 0.691190066537574,
+    "support": 1195,
+    "per_class": {
+      "MALWARE": {
+        "precision": 0.6349206349206349,
+        "recall": 0.7600950118764845,
+        "f1": 0.6918918918918919,
+        "support": 421
+      },
+      "GROUP": {
+        "precision": 0.6529411764705882,
+        "recall": 0.5211267605633803,
+        "f1": 0.5796344647519581,
+        "support": 213
+      },
+      "ORG": {
+        "precision": 0.7648456057007126,
+        "recall": 0.8655913978494624,
+        "f1": 0.8121059268600251,
+        "support": 372
+      },
+      "LOC": {
+        "precision": 0.5772058823529411,
+        "recall": 0.8306878306878307,
+        "f1": 0.6811279826464207,
+        "support": 189
+      }
+    }
+  },
+  "n_documents": 34,
+  "n_chunks": 240,
+  "predictions_path": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/predictions/securebert_seed42_test.json",
+  "environment": {
+    "python_version": "3.11.15",
+    "platform": "Linux-7.0.11-76070011-generic-x86_64-with-glibc2.39",
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "5.5.4",
+    "datasets_version": "4.8.4",
+    "seqeval_version": "1.2.2",
+    "accelerate_version": "1.13.0",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "gpu_vram_total_gb": 7.62
+  },
+  "note": "Final evaluation on the test set. The test set is frozen: no choice of model or hyperparameters has been or is to be made on these numbers. The evaluated checkpoint is the one selected on the dev set and recorded in 'dev_selection'. Reloading that checkpoint with from_pretrained gives the same numbers again, without retraining."
+}

@@ -1,0 +1,582 @@
+# Gazetteer GROUP: canonical names and aliases.
+# Source: MITRE ATT&CK, repository https://github.com/mitre/cti
+# Domains: enterprise-attack
+# Commit: ea1adfe1a68ca3dcfe2dd883180b8cf10a988824 (2026-06-08T14:09:39Z)
+# Generated on: 2026-07-18T12:14:17
+# Revoked and deprecated objects excluded. ATT&CK 'tool' objects are not included among the malware.
+# Full provenance and criteria: data/gazetteers/provenance.json
+# One surface form per line. Matching ignores case and whitespace;
+# word boundaries are respected (matches cover whole windows of words).
+# Surface forms: 572, normalized keys: 571
+ACTINIUM
+admin@338
+Agonizing Serpens
+Agrius
+AguilaCiega
+Ajax Security Team
+AjaxTM
+AMERICIUM
+Andariel
+Aoqin Dragon
+APT-C-00
+APT-C-23
+APT-C-36
+APT-C-43
+APT-Q-98
+APT1
+APT10
+APT12
+APT15
+APT16
+APT17
+APT18
+APT19
+APT2
+APT27
+APT28
+APT29
+APT3
+APT30
+APT31
+APT32
+APT33
+APT34
+APT35
+APT36
+APT37
+APT38
+APT39
+APT40
+APT41
+APT42
+APT43
+APT44
+APT5
+Aqua Blizzard
+Aquatic Panda
+Arid Viper
+Armageddon
+Ashen Lepus
+Axiom
+BackdoorDiplomacy
+Bahamut
+BANISHED KITTEN
+BARIUM
+BeagleBoyz
+Beijing Group
+BELUGASTURGEON
+Berserk Bear
+Big Bang APT
+Bilbug
+BISMUTH
+BITTER
+Black Banshee
+Black Vine
+BlackByte
+BlackEnergy (Group)
+Blackfly
+BlackOasis
+BlackShadow
+BlackTech
+Bleeding Bear
+Blind Eagle
+Blue Kitsune
+Blue Mockingbird
+Bluenoroff
+Brass Typhoon
+BROMINE
+BRONZE BUTLER
+BRONZE FLEETWOOD
+BRONZE HIGHLAND
+BRONZE HUNTLEY
+BRONZE MOHAWK
+BRONZE PRESIDENT
+BRONZE RIVERSIDE
+BRONZE SILHOUETTE
+BRONZE STARLIGHT
+BRONZE UNION
+Buckeye
+C0d0so0
+CactusPete
+Cadet Blizzard
+Callisto Group
+CAMARO DRAGON
+Camouflage Tempest
+Canvas Cyclone
+Carbon Spider
+Chafer
+Charcoal Typhoon
+Charming Kitten
+CHIMBORAZO
+Chimera
+Chinastrats
+CHROMIUM
+Cicada
+Cinnamon Tempest
+Citrine Sleet
+Cleaver
+Cloud Atlas
+ClumsyToad
+COBALT DICKENS
+Cobalt Gang
+Cobalt Group
+COBALT GYPSY
+COBALT ILLUSION
+COBALT MYSTIQUE
+Cobalt Spider
+Codoso
+Codoso Team
+COLDRIVER
+Comment Crew
+Comment Group
+Comment Panda
+Confucius
+Confucius APT
+Contagious Interview
+ControlX
+COPERNICIUM
+COPPER FIELDSTONE
+CopyKittens
+Cosmic Wolf
+Crambus
+Crimson Sandstorm
+Crouching Yeti
+CURIUM
+CVNX
+Daggerfly
+Dark Caracal
+Dark Halo
+Darkhotel
+DarkHydrus
+DarkVishnya
+DazedToad
+DeceptiveDevelopment
+Deep Panda
+Deputy Dog
+Desert Falcon
+DEV#POPPER
+DEV-0157
+DEV-0193
+DEV-0206
+DEV-0237
+DEV-0243
+DEV-0391
+DEV-0401
+DEV-0500
+DEV-0537
+DEV-0586
+Diamond Sleet
+DNSCALC
+DRAGONFISH
+Dragonfly
+DragonOK
+Dropping Elephant
+DUBNIUM
+DustSquad
+DYMALLOY
+Dynamite Panda
+DynCalc
+Earth Akhlut
+Earth Kasha
+Earth Kumiho
+Earth Lusca
+EARTH PRETA
+Earth Simnavaz
+Earth Smilodon
+Earth Vetala
+El Machete
+ELBRUS
+Elderwood
+Elderwood Gang
+ELECTRUM
+Elephant Beetle
+Elfin
+Ember Bear
+Emerald Sleet
+Emissary Panda
+Emperor Dragonfly
+Energetic Bear
+Equation
+EUROPIUM
+Evasive Panda
+Evasive Serpens
+Evil Corp
+EXOTIC LILY
+Fancy Bear
+Ferocious Kitten
+FIN10
+FIN12
+FIN13
+FIN4
+FIN5
+FIN6
+FIN7
+FIN8
+FIREANT
+Flying Kitten
+Forest Blizzard
+Fox Kitten
+FROZENBARENTS
+FROZENLAKE
+Frozenvista
+Gadolinium
+GALLIUM
+Gallmaker
+Gamaredon Group
+Gaza Cybergang
+GCMAN
+Ghost Blizzard
+Gingham Typhoon
+Gleaming Pisces
+GOLD BLACKBURN
+GOLD CABIN
+GOLD FEATHER
+GOLD IONIC
+GOLD KINGSWOOD
+GOLD NIAGARA
+GOLD PRELUDE
+GOLD SAHARA
+GOLD SOUTHFIELD
+Gorgon Group
+Gothic Panda
+Granite Typhoon
+GREF
+Grey Karkadann
+Grim Spider
+Group 72
+Group 74
+Group 88
+Group123
+Group5
+GruesomeLarch
+Guardians of Peace
+Gwisin Gang
+HAFNIUM
+Handala Hack
+Hangover Group
+Hazel Sandstorm
+Hecamede
+Helix Kitten
+HEXANE
+HIDDEN COBRA
+Higaisa
+Hive0065
+HIVE0154
+HOGFISH
+HOLMIUM
+Homeland Justice
+Howling Scorpius
+INC Ransom
+Inception
+Inception Framework
+IndigoZebra
+Indrik Spider
+InkySquid
+Insidious Taurus
+IRIDIUM
+IRN2
+IRON HEMLOCK
+IRON HUNTER
+IRON LIBERTY
+IRON RITUAL
+Iron Tiger
+IRON TILDEN
+IRON TWILIGHT
+IRON VIKING
+ITG07
+ITG08
+ITG13
+ITG14
+ITG18
+ITG23
+Karma
+Karma Panda
+Karmabelow80
+Ke3chang
+Keyhole Panda
+Kimsuky
+Krypton
+Kryptonite Panda
+KungFu Kittens
+Labyrinth Chollima
+LAPSUS$
+Lazarus Group
+LazyScripter
+Leafminer
+Lebanese Cedar
+Lemon Sandstorm
+Leviathan
+Linen Typhoon
+Lorec53
+Lotus Blossom
+LuckyMouse
+LUMINOUS MOTH
+LuminousMoth
+Lyceum
+Magecart Group 6
+Magic Hound
+Malteiro
+Manatee Tempest
+MANGANESE
+Mango Sandstorm
+Mantis
+Marbled Dust
+Marigold Sandstorm
+Medusa Group
+menuPass
+MERCURY
+Metador
+Midnight Blizzard
+Mint Sandstorm
+Mirage
+MirrorFace
+Moafee
+Mofang
+Molerats
+MONSOON
+Moonstone Sleet
+Moses Staff
+MoustachedBouncer
+MSUpdater
+MUDCARP
+MuddyKrill
+MuddyWater
+Mulberry Typhoon
+Mustang Panda
+Mustard Tempest
+Mythic Leopard
+Naikon
+NastyShrew
+NEODYMIUM
+Newscaster
+NICKEL
+NICKEL ACADEMY
+NICKEL GLADSTONE
+NOBELIUM
+NobleBaron
+Nomadic Octopus
+Numbered Panda
+Nylon Typhoon
+OceanLotus
+Octo Tempest
+OilRig
+Onyx Sleet
+Operation Exchange Marauder
+Operation Hangover
+Operation Molerats
+Operation Saffron Rose
+Operation Woolen-Goldfish
+Orangeworm
+Palmerworm
+Parisite
+Patchwork
+PatheticSlug
+Pawn Storm
+Peach Sandstorm
+Periwinkle Tempest
+Phosphorus
+Pinchy Spider
+Pink Sandstorm
+PinkPanther
+Pioneer Kitten
+Pirate Panda
+Pistachio Tempest
+PittyTiger
+Plaid Rain
+PLATINUM
+Play
+Playful Dragon
+PLUTONIUM
+POLONIUM
+Poseidon Group
+POTASSIUM
+Primitive Bear
+ProjectM
+PROMETHIUM
+PUNK SPIDER
+PurpleBravo
+Putter Panda
+Quedagh
+RADIUM
+Rancor
+Raspberry Typhoon
+Raspite
+Rattlesnake
+Reaper
+Red Apollo
+Red Lich
+Red Sandstorm
+REDBALDKNIGHT
+RedCurl
+RedDelta
+RedEcho
+Remix Kitten
+Ricochet Chollima
+Roasted 0ktapus
+Rocke
+Rocket Kitten
+RoyalAPT
+RUBIDIUM
+Saint Bear
+Salt Typhoon
+Sandworm Team
+Sangria Tempest
+Sapphire Sleet
+ScarCruft
+Scarlet Mimic
+Scattered Spider
+Sea Turtle
+SEABORGIUM
+SeaLotus
+Seashell Blizzard
+Secret Blizzard
+Seedworm
+Shathak
+Shell Crew
+Shuckworm
+Siamesekitten
+SideCopy
+Sidewinder
+Silence
+Silent Chollima
+Silent Librarian
+SILICON
+Silk Typhoon
+SilverTerrier
+Skeleton Spider
+SNAKEMACKEREL
+Sneaky Panda
+SolarStorm
+Sowbug
+Spandex Tempest
+Spirlin
+Spring Dragon
+Springtail
+Star Blizzard
+Stardust Chollima
+STATELY TAURUS
+Static Kitten
+Stealth Falcon
+Stone Panda
+Storm-0501
+Storm-0587
+Storm-0875
+Storm-1789
+Storm-1811
+Strawberry Tempest
+Strider
+STRONTIUM
+Suckfly
+Sunshop Group
+Swallowtail
+Syssphinx
+T-APT-04
+T-APT-17
+TA2541
+TA407
+TA416
+TA427
+TA446
+TA450
+TA452
+TA453
+TA456
+TA459
+TA471
+TA473
+TA505
+TA551
+TA569
+TA577
+TA578
+TAAL
+TAG-121
+TAG-144
+TAG-22
+TAG-63
+TANTALUM
+Teal Kurma
+TeamTNT
+Telebots
+TEMP.Hex
+TEMP.Isotope
+TEMP.Jumper
+TEMP.MixMaster
+TEMP.Periscope
+TEMP.Reaper
+TEMP.Veles
+TEMP.Zagros
+Tenacious Pungsan
+TG-0110
+TG-0416
+TG-1314
+TG-2889
+TG-3390
+TG-4127
+TG-4192
+THALLIUM
+The Dukes
+The White Company
+Threat Group 2889
+Threat Group-0110
+Threat Group-0416
+Threat Group-1314
+Threat Group-3390
+Threat Group-4127
+Thrip
+Tick
+ToddyCat
+Tonto Team
+Tortoise Shell
+Transparent Tribe
+Tropic Trooper
+Tsar Team
+Turla
+TWILL TYPHOON
+Two-tailed Scorpion
+UAC-0056
+UAC-0114
+UNC1543
+UNC1720
+UNC1878
+UNC2165
+UNC2452
+UNC2589
+UNC2630
+UNC3236
+UNC3524
+UNC3886
+UNC3944
+UNC4736
+UNC6384
+UNC757
+UPS Team
+Vanguard Panda
+Velvet Ant
+Velvet Chollima
+Venomous Bear
+Violet Typhoon
+Vixen Panda
+VOID MANTICORE
+Volatile Cedar
+Volt Typhoon
+Voltzite
+Voodoo Bear
+Water Galura
+Waterbug
+WebMasters
+Whisper Spider
+Whitefly
+Wicked Panda
+Windigo
+Windshift
+Winnti Group
+Winter Vivern
+WIRTE
+Wizard Spider
+XENOTIME
+Yellow Liderc
+YTTRIUM
+Zigzag Hail
+ZINC
+ZIRCONIUM

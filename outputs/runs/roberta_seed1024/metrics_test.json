@@ -1,0 +1,72 @@
+{
+  "run": {
+    "name": "roberta_seed1024",
+    "model_name": "roberta-base",
+    "seed": 1024,
+    "evaluated_at": "2026-07-18T17:56:15.363851",
+    "split": "test",
+    "checkpoint": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/runs/roberta_seed1024/checkpoint-245",
+    "processed_dir": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/processed/roberta-base",
+    "batch_size": 8
+  },
+  "dev_selection": {
+    "metric_for_best_model": "f1",
+    "best_metric_value_dev_chunk_level": 0.7067357512953366,
+    "best_checkpoint_path": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/runs/roberta_seed1024/checkpoint-245",
+    "source_metrics_json": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/runs/roberta_seed1024/metrics.json",
+    "note": "The checkpoint was chosen during training by maximizing the chunk-level entity-level F1 on the dev set (metric_for_best_model). The test evaluation here had no influence on this choice."
+  },
+  "test_metrics_document_level": {
+    "precision": 0.7123824451410659,
+    "recall": 0.7606694560669456,
+    "f1": 0.73573452043707,
+    "precision_macro": 0.7077489904788858,
+    "recall_macro": 0.7330145581315018,
+    "f1_macro": 0.7134206937150941,
+    "support": 1195,
+    "per_class": {
+      "MALWARE": {
+        "precision": 0.672,
+        "recall": 0.7980997624703088,
+        "f1": 0.7296416938110749,
+        "support": 421
+      },
+      "GROUP": {
+        "precision": 0.5958904109589042,
+        "recall": 0.4084507042253521,
+        "f1": 0.4846796657381616,
+        "support": 213
+      },
+      "ORG": {
+        "precision": 0.7540603248259861,
+        "recall": 0.8736559139784946,
+        "f1": 0.8094645080946451,
+        "support": 372
+      },
+      "LOC": {
+        "precision": 0.8090452261306532,
+        "recall": 0.8518518518518519,
+        "f1": 0.8298969072164948,
+        "support": 189
+      }
+    }
+  },
+  "n_documents": 34,
+  "n_chunks": 237,
+  "predictions_path": "/home/deris/Documents/Workspace/UNI/NLP_projects/progetto-nlp/outputs/predictions/roberta_seed1024_test.json",
+  "environment": {
+    "python_version": "3.11.15",
+    "platform": "Linux-7.0.11-76070011-generic-x86_64-with-glibc2.39",
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "5.5.4",
+    "datasets_version": "4.8.4",
+    "seqeval_version": "1.2.2",
+    "accelerate_version": "1.13.0",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "gpu_vram_total_gb": 7.62
+  },
+  "note": "Final evaluation on the test set. The test set is frozen: no choice of model or hyperparameters has been or is to be made on these numbers. The evaluated checkpoint is the one selected on the dev set and recorded in 'dev_selection'. Reloading that checkpoint with from_pretrained gives the same numbers again, without retraining."
+}
